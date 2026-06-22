@@ -99,7 +99,7 @@ export default function EventsPage() {
       <section className="border-b border-border bg-paper py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-muted-foreground mb-4">Calendar</p>
-          <h1 className="display text-[2.6rem] lg:text-[3.2rem] text-ink mb-4 leading-[1.08]">
+          <h1 className="display text-[2rem] sm:text-[2.6rem] lg:text-[3.2rem] text-ink mb-4 leading-[1.08]">
             SNHS Events
           </h1>
           <p className="text-muted-foreground max-w-lg leading-relaxed">
@@ -135,7 +135,7 @@ export default function EventsPage() {
                     }
                   >
                     <div>
-                      <p className="font-serif text-[2.8rem] text-ink leading-none">
+                      <p className="font-serif text-[2rem] sm:text-[2.8rem] text-ink leading-none">
                         {event.day}
                       </p>
                       <p className="eyebrow text-[0.62rem] text-muted-foreground">

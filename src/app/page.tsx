@@ -53,7 +53,7 @@ export default function HomePage() {
             <p className="eyebrow text-white/40 mb-5">
               Center Grove High School · Chapter #1042 · Est. 2018
             </p>
-            <h1 className="display text-[2.8rem] sm:text-[3.4rem] lg:text-[4rem] text-white mb-6 leading-[1.05]">
+            <h1 className="display text-[2rem] sm:text-[3.4rem] lg:text-[4rem] text-white mb-6 leading-[1.05]">
               Science National<br />
               Honor Society
             </h1>
@@ -136,7 +136,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] border border-border rounded-lg overflow-hidden bg-white hover:border-primary/30 hover:shadow-sm transition-all duration-200">
               {/* Date panel */}
               <div
-                className="relative flex flex-col justify-between p-8 lg:p-10 photo-hatch"
+                className="relative flex flex-col justify-between p-6 sm:p-8 lg:p-10 photo-hatch"
                 style={{ background: "oklch(0.35 0.13 145)" }}
               >
                 <div>
@@ -144,7 +144,7 @@ export default function HomePage() {
                     Outreach Event
                   </p>
                   <div>
-                    <p className="font-serif text-[5rem] text-white leading-none mb-1">
+                    <p className="font-serif text-[3.5rem] sm:text-[5rem] text-white leading-none mb-1">
                       14
                     </p>
                     <p className="eyebrow text-white/60">February 2025</p>
@@ -159,7 +159,7 @@ export default function HomePage() {
               </div>
 
               {/* Info panel */}
-              <div className="p-8 lg:p-10 flex flex-col justify-between">
+              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
                 <div>
                   <h2 className="display text-[1.7rem] text-ink mb-4 leading-[1.15]">
                     Elementary School<br />Science Lab Night

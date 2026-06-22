@@ -419,7 +419,7 @@ export default function LabNightPage() {
             </div>
 
             {/* Right: form */}
-            <div className="bg-white border border-border rounded-lg p-7 lg:p-8">
+            <div className="bg-white border border-border rounded-lg p-5 sm:p-7 lg:p-8">
               <p className="font-medium text-ink mb-1">Register Your Interest</p>
               <p className="text-xs text-muted-foreground mb-6">
                 An SNHS officer will confirm your spot and station assignment

@@ -63,7 +63,7 @@ export default function DonatePage() {
       <section className="border-b border-border bg-paper py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-muted-foreground mb-4">Support</p>
-          <h1 className="display text-[2.6rem] lg:text-[3.2rem] text-ink mb-4 leading-[1.08] max-w-xl">
+          <h1 className="display text-[2rem] sm:text-[2.6rem] lg:text-[3.2rem] text-ink mb-4 leading-[1.08] max-w-xl">
             Support Science NHS
           </h1>
           <p className="text-muted-foreground max-w-lg leading-relaxed">

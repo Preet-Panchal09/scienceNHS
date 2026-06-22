@@ -67,7 +67,7 @@ export function DonateForm() {
         <label className="eyebrow text-[0.65rem] text-muted-foreground block mb-2">
           Contribution Amount
         </label>
-        <div className="grid grid-cols-4 gap-2 mb-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
           {presets.map((p) => (
             <button
               key={p}

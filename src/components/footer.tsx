@@ -55,7 +55,7 @@ export function Footer() {
               <li>
                 <a
                   href="mailto:shenderson@centergrove.k12.in.us"
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors break-all"
                 >
                   shenderson@centergrove.k12.in.us
                 </a>
