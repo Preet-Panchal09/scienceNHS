@@ -7,30 +7,29 @@ import { Footer } from "@/components/footer";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Science National Honor Society at Center Grove High School — our mission, leadership, achievements, and how to get involved.",
+    "Learn about Science National Honor Society at Center Grove High School — recognizing excellence in science and providing students with opportunities to lead, serve, and inspire.",
 };
 
 const leadership = [
-  { role: "President", name: "Arjun Patel", grade: "12th" },
-  { role: "Vice President", name: "Sophia Chen", grade: "12th" },
-  { role: "Secretary", name: "Marcus Johnson", grade: "11th" },
-  { role: "Treasurer", name: "Priya Ramaswamy", grade: "11th" },
-  { role: "Outreach Coordinator", name: "Ethan Williams", grade: "12th" },
-  { role: "Faculty Advisor", name: "Ms. Sarah Henderson", grade: "" },
+  { role: "President", name: "Katie Nyguen", grade: "" },
+  { role: "Vice President", name: "Marlow Brink", grade: "" },
+  { role: "President Elect", name: "Brodie Webb", grade: "" },
+  { role: "Secretary", name: "Preet Panchal", grade: "" },
+  { role: "Treasurer", name: "Kanish Munjaal", grade: "" },
+  { role: "Community Outreach Officer", name: "Alaina Tedrow", grade: "" },
 ];
 
 const gallery = [
   { label: "Lab Night 2024", sublabel: "CGES Gymnasium", shade: "oklch(0.35 0.13 145)", aspect: "aspect-[16/9]" },
-  { label: "STEM Fair Prep", sublabel: "March 2024", shade: "oklch(0.28 0.10 145)", aspect: "aspect-[3/4]" },
-  { label: "Science Bowl", sublabel: "Regional — 2nd Place", shade: "oklch(0.22 0.07 145)", aspect: "aspect-square" },
-  { label: "Elementary Outreach", sublabel: "White River Elementary", shade: "oklch(0.42 0.12 145)", aspect: "aspect-[16/9]" },
+  { label: "Elementary Outreach", sublabel: "White River Elementary", shade: "oklch(0.42 0.12 145)", aspect: "aspect-[3/4]" },
+  { label: "Peer Tutoring", sublabel: "Biology & Chemistry", shade: "oklch(0.22 0.07 145)", aspect: "aspect-square" },
+  { label: "Outreach Prep", sublabel: "Station setup — March 2024", shade: "oklch(0.28 0.10 145)", aspect: "aspect-[16/9]" },
   { label: "Award Ceremony", sublabel: "Chapter of Excellence 2024", shade: "oklch(0.50 0.10 145)", aspect: "aspect-[3/4]" },
   { label: "Induction Night", sublabel: "23 new members — Fall 2024", shade: "oklch(0.30 0.09 145)", aspect: "aspect-square" },
 ];
 
 const achievements = [
   { label: "State Chapter of Excellence Award", year: "2024" },
-  { label: "District Science Competition Champions", year: "2023 · 2024" },
   { label: "500+ Community Service Hours Logged", year: "2023–24" },
   { label: "National Recognition — Third Consecutive Year", year: "2024" },
   { label: "STEM Outreach Partner: IPS School District", year: "Ongoing" },
@@ -39,27 +38,27 @@ const achievements = [
 const volunteerRoles = [
   {
     icon: Heart,
-    role: "Lab Night Station Leader",
-    desc: "Guide elementary students through hands-on experiments. Training and all materials provided by SNHS.",
-    commitment: "4 hrs / event",
+    role: "Outreach Event Volunteer",
+    desc: "Help run science fairs, lab nights, and elementary or middle school outreach events. Training and all materials provided — no experience needed.",
+    commitment: "Per event",
   },
   {
     icon: Users,
-    role: "STEM Peer Tutor",
-    desc: "Lead weekly tutoring sessions in biology, chemistry, or physics for students who need academic support.",
-    commitment: "2 hrs / week",
-  },
-  {
-    icon: Trophy,
-    role: "Science Bowl Coach",
-    desc: "Help prepare junior SNHS members for regional Science Bowl competition with organized practice sessions.",
+    role: "Science Peer Tutor",
+    desc: "Tutor fellow CGHS students in biology, chemistry, or physics. SNHS members can also use tutoring sessions to get help in their own science courses.",
     commitment: "Flexible",
   },
   {
     icon: Calendar,
-    role: "Event Photographer",
-    desc: "Document SNHS outreach events, competitions, and community activities for our records and website.",
+    role: "Community Service Helper",
+    desc: "Participate in SNHS community service initiatives — Earth Day clean-ups, toy and hygiene drives, and other service opportunities throughout the year.",
     commitment: "Per event",
+  },
+  {
+    icon: Trophy,
+    role: "Activity & Event Organizer",
+    desc: "Help plan and lead fun after-school science activities and monthly meetings. A great way to build leadership and event-planning skills.",
+    commitment: "Flexible",
   },
 ];
 
@@ -76,7 +75,7 @@ export default function AboutPage() {
             Science National<br />Honor Society
           </h1>
           <p className="text-muted-foreground max-w-lg leading-relaxed">
-            Chapter #1042 · Founded 2018 · Center Grove High School ·
+            Chapter #1042 · Founded 2024 · Center Grove High School ·
             Greenwood, Indiana
           </p>
         </div>
@@ -91,12 +90,12 @@ export default function AboutPage() {
               <p className="eyebrow text-muted-foreground mb-6">Quick Facts</p>
               <div className="space-y-0">
                 {[
-                  { label: "Founded", value: "2018" },
+                  { label: "Founded", value: "2024" },
                   { label: "Chapter", value: "#1042" },
-                  { label: "Members", value: "85 Active" },
-                  { label: "Meetings", value: "Tuesdays, 3:30 PM" },
+                  { label: "Members", value: "117 Active" },
+                  { label: "Meetings", value: "Tuesdays, 7:30 AM" },
                   { label: "Room", value: "Science Wing, 214" },
-                  { label: "Faculty Advisor", value: "Ms. Sarah Henderson" },
+                  { label: "Sponsor", value: "Ms. Alisha Milligan" },
                   { label: "National Body", value: "SNHS National" },
                 ].map((row) => (
                   <div
@@ -117,22 +116,21 @@ export default function AboutPage() {
             {/* Mission text */}
             <div>
               <blockquote className="display text-[1.2rem] sm:text-[1.5rem] lg:text-[2rem] text-ink leading-[1.2] mb-8">
-                "Every experiment we run, every student we tutor, every
-                elementary school we visit — is part of a larger mission to
-                make science accessible to all."
+                "A platform for students who are passionate about science to
+                lead, serve, and share that passion with everyone around them."
               </blockquote>
               <p className="text-muted-foreground leading-relaxed mb-5">
-                The Science National Honor Society at Center Grove High School
-                connects high-achieving science students with real-world
-                opportunities to serve, lead, and inspire. Members participate
-                in STEM outreach events at local elementary schools, coach
-                science competition teams, and run peer tutoring programs for
-                students who need support.
+                The Science National Honor Society recognizes and encourages
+                excellence in science among high school students. At Center
+                Grove, that means giving students who love science a real place
+                to channel it — through outreach events, peer tutoring, guest
+                speaker panels, community service, and after-school activities.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                We believe scientific literacy is a community responsibility.
-                Our chapter doesn&apos;t just recognize excellence — it puts
-                that excellence to work.
+                SNHS at CGHS doesn&apos;t just celebrate academic achievement.
+                It develops the leadership and collaboration skills members need
+                to organize meaningful events and contribute to scientific
+                education in our community.
               </p>
             </div>
           </div>
@@ -244,7 +242,7 @@ export default function AboutPage() {
             Volunteer with SNHS
           </h2>
           <p className="text-muted-foreground text-sm mb-10 max-w-lg">
-            All CGHS students are eligible to volunteer. We provide all
+            All CGHS students are welcome to get involved. SNHS provides
             training and materials — no science background required.
           </p>
 

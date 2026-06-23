@@ -197,7 +197,7 @@ export default function SNHSPage() {
               <p className="eyebrow text-muted-foreground mb-6">Mission</p>
               <div className="space-y-4">
                 {[
-                  { label: "Founded", value: "2018" },
+                  { label: "Founded", value: "2024" },
                   { label: "Chapter", value: "#1042" },
                   { label: "Meetings", value: "Tuesdays, 3:30 PM" },
                   { label: "Room", value: "Science Wing, 214" },

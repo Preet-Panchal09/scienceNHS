@@ -19,7 +19,7 @@ export function Footer() {
             <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
               Chapter #1042 · Center Grove High School · Greenwood, Indiana.
               Promoting scientific excellence through education and community
-              service since 2018.
+              service since 2024.
             </p>
           </div>
 
@@ -50,14 +50,14 @@ export function Footer() {
             <p className="eyebrow text-muted-foreground mb-4">Contact</p>
             <ul className="space-y-2.5">
               <li className="text-sm text-muted-foreground">
-                Ms. Sarah Henderson
+                Ms. Alisha Milligan
               </li>
               <li>
                 <a
-                  href="mailto:shenderson@centergrove.k12.in.us"
+                  href="mailto:amilligan@centergrove.k12.in.us"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors break-all"
                 >
-                  shenderson@centergrove.k12.in.us
+                  amilligan@centergrove.k12.in.us
                 </a>
               </li>
               <li className="text-sm text-muted-foreground">

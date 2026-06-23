@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen, Trophy } from "lucide-react";
+import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { Progress } from "@/components/ui/progress";
 
 const stats = [
-  { value: "85", label: "Active Members" },
+  { value: "117", label: "Active Members" },
   { value: "12", label: "Events Hosted" },
   { value: "500+", label: "Students Reached" },
   { value: "320", label: "Volunteer Hours" },
@@ -14,18 +14,18 @@ const stats = [
 const pillars = [
   {
     icon: FlaskConical,
-    title: "STEM Outreach",
-    desc: "We bring hands-on science to elementary schools across the district — sparking curiosity before it has a chance to dim.",
+    title: "Scientific Outreach",
+    desc: "Members run outreach events at local elementary and middle schools — science fairs, lab nights, and hands-on activities that foster a love for science in younger students.",
   },
   {
     icon: BookOpen,
     title: "Peer Tutoring",
-    desc: "Weekly tutoring sessions in biology, chemistry, and physics, connecting students who need support with those who've mastered the material.",
+    desc: "Students both receive help and tutor others in biology, chemistry, and physics — deepening engagement and interest in science courses across CGHS.",
   },
   {
-    icon: Trophy,
-    title: "Science Competitions",
-    desc: "From regional Science Bowl to the state STEM Fair, our members compete — and win — at every level.",
+    icon: Users,
+    title: "Leadership & Scholarships",
+    desc: "SNHS develops leadership through organizing events and community service initiatives, and provides access to scholarship opportunities for dedicated members.",
   },
 ];
 
@@ -51,16 +51,16 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-16 lg:pt-28 lg:pb-24">
           <div className="max-w-2xl">
             <p className="eyebrow text-white/40 mb-5">
-              Center Grove High School · Chapter #1042 · Est. 2018
+              Center Grove High School · Chapter #1042 · Est. 2024
             </p>
             <h1 className="display text-[2rem] sm:text-[3.4rem] lg:text-[4rem] text-white mb-6 leading-[1.05]">
               Science National<br />
               Honor Society
             </h1>
             <p className="text-white/70 text-lg leading-relaxed mb-10 max-w-lg">
-              Promoting scientific excellence, responsible leadership, and
-              meaningful community outreach through STEM education and service
-              at Center Grove High School.
+              Recognizing excellence in science and providing CGHS students
+              with opportunities to lead, serve, and share their passion for
+              science with the broader community.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -206,8 +206,8 @@ export default function HomePage() {
                 Help fund STEM outreach<br />in our community.
               </h2>
               <p className="text-muted-foreground text-sm leading-relaxed mb-8 max-w-lg">
-                Every dollar raised supports Lab Night supplies, competition
-                entry fees, and tutoring materials for students across the
+                Every dollar raised supports Lab Night supplies, outreach
+                materials, and tutoring resources for students across the
                 Center Grove district.
               </p>
               <Link
@@ -237,7 +237,7 @@ export default function HomePage() {
                 {[
                   { amount: "$10", desc: "Supplies for 2 Lab Night students" },
                   { amount: "$25", desc: "Full experiment kit for one station" },
-                  { amount: "$50", desc: "Science Bowl competition entry" },
+                  { amount: "$50", desc: "Outreach supplies for one station" },
                 ].map((t) => (
                   <div key={t.amount} className="flex items-center gap-3">
                     <span className="font-mono text-xs font-medium text-primary w-8">
