@@ -40,8 +40,8 @@ const sponsors = [
 ];
 
 const tierColors: Record<string, { bg: string; text: string }> = {
-  Gold: { bg: "oklch(0.90 0.08 82)", text: "oklch(0.45 0.12 82)" },
-  Silver: { bg: "oklch(0.88 0.012 145)", text: "oklch(0.40 0.08 145)" },
+  Gold:   { bg: "oklch(0.90 0.08 82)", text: "oklch(0.45 0.12 82)" },
+  Silver: { bg: "#e8e8e8", text: "#555555" },
   Bronze: { bg: "oklch(0.90 0.04 50)", text: "oklch(0.45 0.08 50)" },
 };
 
@@ -176,7 +176,7 @@ export default function DonatePage() {
                 {/* Form header */}
                 <div
                   className="px-7 py-5 border-b border-border"
-                  style={{ background: "oklch(0.94 0.010 145)" }}
+                  style={{ background: "#fdf5f5" }}
                 >
                   <p className="font-medium text-ink">Make a Contribution</p>
                   <p className="text-xs text-muted-foreground mt-0.5">

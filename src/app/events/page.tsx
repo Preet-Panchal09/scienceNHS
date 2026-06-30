@@ -149,10 +149,10 @@ const events = [
 ];
 
 const typeColors: Record<string, { bg: string; text: string }> = {
-  Outreach:  { bg: "oklch(0.94 0.010 145)", text: "oklch(0.35 0.13 145)" },
-  Internal:  { bg: "oklch(0.95 0.008 145)", text: "oklch(0.50 0.020 145)" },
-  Community: { bg: "oklch(0.92 0.006 200)", text: "oklch(0.40 0.08 200)" },
-  Fundraiser:{ bg: "oklch(0.95 0.06 82)",   text: "oklch(0.45 0.12 82)"  },
+  Outreach:   { bg: "#fdf5f5", text: "#c8102e" },
+  Internal:   { bg: "#f9f9f9", text: "#555555" },
+  Community:  { bg: "#f0f4ff", text: "#3b5bdb" },
+  Fundraiser: { bg: "oklch(0.95 0.06 82)", text: "oklch(0.45 0.12 82)" },
 };
 
 export default function EventsPage() {
@@ -192,8 +192,8 @@ export default function EventsPage() {
                   className="px-5 py-5 border-b border-border"
                   style={
                     event.featured
-                      ? { background: "oklch(0.94 0.010 145)" }
-                      : { background: "oklch(0.98 0.004 145)" }
+                      ? { background: "#fdf5f5" }
+                      : { background: "#ffffff" }
                   }
                 >
                   <div className="flex items-start justify-between gap-2 mb-3">
@@ -208,8 +208,8 @@ export default function EventsPage() {
                     <span
                       className="text-[0.6rem] font-medium px-2.5 py-1 rounded-full shrink-0"
                       style={{
-                        background: typeColors[event.type]?.bg ?? "oklch(0.94 0.010 145)",
-                        color: typeColors[event.type]?.text ?? "oklch(0.35 0.13 145)",
+                        background: typeColors[event.type]?.bg ?? "#fdf5f5",
+                        color: typeColors[event.type]?.text ?? "#c8102e",
                       }}
                     >
                       {event.type}
@@ -268,7 +268,7 @@ export default function EventsPage() {
           </div>
           <Link
             href="/events/lab-night#volunteer"
-            className="inline-flex items-center gap-2 h-10 px-5 rounded-md bg-primary text-primary-foreground text-sm font-medium transition-all hover:bg-green-deep shrink-0"
+            className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold transition-all hover:bg-red-700 shrink-0"
           >
             Register Interest
             <ArrowRight className="h-4 w-4" />

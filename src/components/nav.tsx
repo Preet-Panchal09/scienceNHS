@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, FlaskConical } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -21,8 +22,8 @@ export function Nav() {
       <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <FlaskConical className="h-4 w-4" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-md overflow-hidden bg-white">
+            <Image src="/trojan-logo.png" alt="Center Grove Trojans" width={32} height={32} className="object-contain" />
           </div>
           <div>
             <p className="font-serif text-[1.05rem] leading-none text-ink tracking-tight">
@@ -57,10 +58,10 @@ export function Nav() {
           <Link
             href="/donate"
             className={cn(
-              "hidden md:inline-flex items-center h-9 px-4 rounded-md text-sm font-medium transition-all duration-150",
+              "hidden md:inline-flex items-center h-9 px-5 rounded-full text-sm font-semibold transition-all duration-150",
               pathname === "/donate"
                 ? "bg-gold text-white"
-                : "bg-primary text-primary-foreground hover:bg-green-deep"
+                : "bg-primary text-primary-foreground hover:bg-red-700"
             )}
           >
             Support SNHS
@@ -96,7 +97,7 @@ export function Nav() {
           <Link
             href="/donate"
             onClick={() => setOpen(false)}
-            className="mt-2 flex items-center justify-center h-10 px-4 rounded-md bg-primary text-primary-foreground text-sm font-medium"
+            className="mt-2 flex items-center justify-center h-10 px-4 rounded-full bg-primary text-primary-foreground text-sm font-semibold"
           >
             Support SNHS
           </Link>

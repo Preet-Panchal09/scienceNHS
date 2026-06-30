@@ -34,9 +34,9 @@ const activities = [
     grades: "K–5",
     description:
       "Students combine glue, borax, and water to create non-Newtonian fluids, exploring how polymer chains form and behave.",
-    color: "oklch(0.35 0.13 145)",
-    lightColor: "oklch(0.94 0.010 145)",
-    textColor: "oklch(0.26 0.018 145)",
+    color: "#c8102e",
+    lightColor: "#fdf5f5",
+    textColor: "#111111",
   },
   {
     icon: Zap,
@@ -56,9 +56,9 @@ const activities = [
     grades: "K–3",
     description:
       "Students layer seven liquids of different densities — honey, corn syrup, dish soap, water, vegetable oil, rubbing alcohol, and lamp oil — into a rainbow tower.",
-    color: "oklch(0.50 0.14 145)",
-    lightColor: "oklch(0.92 0.012 145)",
-    textColor: "oklch(0.30 0.10 145)",
+    color: "#e8535e",
+    lightColor: "#fdf5f5",
+    textColor: "#111111",
   },
   {
     icon: Rocket,
@@ -67,9 +67,9 @@ const activities = [
     grades: "2–5",
     description:
       "Learning Newton's Third Law firsthand: students thread a balloon onto a string and watch thrust propel it across the gymnasium.",
-    color: "oklch(0.28 0.10 145)",
-    lightColor: "oklch(0.94 0.010 145)",
-    textColor: "oklch(0.26 0.018 145)",
+    color: "#333333",
+    lightColor: "#f9f9f9",
+    textColor: "#111111",
   },
   {
     icon: Cog,
@@ -78,9 +78,9 @@ const activities = [
     grades: "3–5",
     description:
       "An engineering challenge: students design, build, and test a mini popsicle-stick catapult, then iterate based on launch distance.",
-    color: "oklch(0.22 0.07 145)",
-    lightColor: "oklch(0.94 0.010 145)",
-    textColor: "oklch(0.26 0.018 145)",
+    color: "#111111",
+    lightColor: "#f9f9f9",
+    textColor: "#111111",
   },
 ];
 
@@ -142,12 +142,8 @@ export default function LabNightPage() {
       </div>
 
       {/* ── EVENT HERO ── */}
-      <section className="grain relative overflow-hidden bg-green-deep">
-        {/* Background pattern */}
-        <div className="photo-hatch absolute inset-0 opacity-30" style={{ background: "oklch(0.35 0.13 145)" }} />
-        <div className="absolute inset-0 bg-gradient-to-br from-green-deep via-green-deep/90 to-transparent" />
-
-        <div className="relative mx-auto max-w-7xl px-6 pt-16 pb-14 lg:pt-24 lg:pb-20">
+      <section className="bg-white pt-16 pb-16 lg:pt-24 lg:pb-20 border-b border-border">
+        <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-3xl">
             {/* Status badge */}
             <div className="flex items-center gap-2 mb-6">
@@ -157,12 +153,12 @@ export default function LabNightPage() {
               </span>
             </div>
 
-            <p className="eyebrow text-white/40 mb-4">
+            <p className="eyebrow text-muted-foreground mb-4">
               Annual Outreach Event · Science National Honor Society
             </p>
-            <h1 className="display text-[2.4rem] sm:text-[3rem] lg:text-[3.4rem] text-white mb-6 leading-[1.06]">
+            <h1 className="display text-[2.4rem] sm:text-[3rem] lg:text-[3.4rem] text-ink mb-6 leading-[1.06]">
               Elementary School<br />
-              Science Lab Night
+              <span className="text-primary">Science Lab Night</span>
             </h1>
 
             {/* Event meta */}
@@ -178,9 +174,9 @@ export default function LabNightPage() {
               ].map((item) => (
                 <span
                   key={item.text}
-                  className="flex items-center gap-2 text-white/70 text-sm"
+                  className="flex items-center gap-2 text-muted-foreground text-sm"
                 >
-                  <item.icon className="h-4 w-4 text-white/40 shrink-0" />
+                  <item.icon className="h-4 w-4 text-muted-foreground/60 shrink-0" />
                   {item.text}
                 </span>
               ))}
@@ -188,7 +184,7 @@ export default function LabNightPage() {
 
             <Link
               href="#volunteer"
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-md bg-white text-ink text-sm font-medium transition-all duration-150 hover:bg-green-pale"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-semibold transition-all duration-150 hover:bg-red-700"
             >
               Sign Up to Volunteer
               <ChevronRight className="h-4 w-4" />
@@ -196,6 +192,7 @@ export default function LabNightPage() {
           </div>
         </div>
       </section>
+      <div className="h-1 bg-primary" />
 
       {/* ── OVERVIEW ── */}
       <section className="py-20 border-b border-border">
@@ -340,23 +337,23 @@ export default function LabNightPage() {
       </section>
 
       {/* ── COMMUNITY IMPACT ── */}
-      <section className="py-20" style={{ background: "oklch(0.22 0.07 145)" }}>
+      <section className="py-20 bg-foreground">
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-white/40 mb-3">Impact</p>
           <h2 className="display text-[1.9rem] text-white mb-12">
             By the Numbers
           </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {impact.map((item) => (
               <div key={item.label}>
                 <p
-                  className="font-serif text-[2.8rem] text-white leading-none mb-1.5"
+                  className="font-serif text-[2.8rem] text-primary leading-none mb-1.5"
                   style={{ fontVariantNumeric: "tabular-nums" }}
                 >
                   {item.value}
                 </p>
-                <p className="text-white/90 text-sm font-medium mb-0.5">
+                <p className="text-white/80 text-sm font-medium mb-0.5">
                   {item.label}
                 </p>
                 <p className="eyebrow text-white/40 text-[0.6rem]">{item.sub}</p>

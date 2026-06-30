@@ -196,7 +196,7 @@ export function DonateForm() {
       {/* Submit */}
       <button
         type="submit"
-        className="w-full flex items-center justify-center gap-2 h-11 rounded-md bg-primary text-primary-foreground text-sm font-medium transition-all duration-150 hover:bg-green-deep"
+        className="w-full flex items-center justify-center gap-2 h-11 rounded-full bg-primary text-primary-foreground text-sm font-semibold transition-all duration-150 hover:bg-red-700"
       >
         <Lock className="h-4 w-4" />
         Complete {displayAmount} Contribution

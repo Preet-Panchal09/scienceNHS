@@ -151,7 +151,7 @@ export function VolunteerForm() {
 
       <button
         type="submit"
-        className="w-full sm:w-auto flex sm:inline-flex items-center justify-center gap-2 h-10 px-5 rounded-md bg-primary text-primary-foreground text-sm font-medium transition-all duration-150 hover:bg-green-deep"
+        className="w-full sm:w-auto flex sm:inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold transition-all duration-150 hover:bg-red-700"
       >
         <Send className="h-4 w-4" />
         Register Interest
