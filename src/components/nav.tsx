@@ -6,12 +6,9 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { clubInfo } from "@/data/club-info";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/events", label: "Events" },
-  { href: "/about", label: "About" },
-];
+const links = clubInfo.navigation.filter(l => l.label !== "Support SNHS");
 
 export function Nav() {
   const pathname = usePathname();
@@ -23,14 +20,14 @@ export function Nav() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="flex h-8 w-8 items-center justify-center rounded-md overflow-hidden bg-white">
-            <Image src="/trojan-logo.png" alt="Center Grove Trojans" width={32} height={32} className="object-contain" />
+            <Image src={clubInfo.logoPath} alt="Center Grove Trojans" width={32} height={32} className="object-contain" />
           </div>
           <div>
             <p className="font-serif text-[1.05rem] leading-none text-ink tracking-tight">
-              Science NHS
+              {clubInfo.shortName}
             </p>
             <p className="eyebrow text-[0.58rem] text-muted-foreground leading-none mt-0.5">
-              Center Grove High School
+              {clubInfo.school}
             </p>
           </div>
         </Link>
@@ -64,7 +61,7 @@ export function Nav() {
                 : "bg-primary text-primary-foreground hover:bg-red-700"
             )}
           >
-            Support SNHS
+            Support {clubInfo.shortName}
           </Link>
           <button
             onClick={() => setOpen(!open)}
@@ -99,7 +96,7 @@ export function Nav() {
             onClick={() => setOpen(false)}
             className="mt-2 flex items-center justify-center h-10 px-4 rounded-full bg-primary text-primary-foreground text-sm font-semibold"
           >
-            Support SNHS
+            Support {clubInfo.shortName}
           </Link>
         </div>
       )}

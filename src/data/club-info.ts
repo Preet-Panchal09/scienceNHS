@@ -5,6 +5,73 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 
+// ── TYPES ────────────────────────────────────────────────────────────────────
+
+export interface EventGalleryItem {
+  image: string;
+  label: string;
+  sublabel: string;
+}
+
+export interface Event {
+  id: string;
+  day: string;
+  month: string;
+  year: number;
+  name: string;
+  type: "Outreach" | "Internal" | "Community" | "Fundraiser";
+  description: string;
+  purpose?: string;
+  details?: string;
+  location: string;
+  address: string;
+  time: string;
+  volunteers: string | null;
+  href: string;
+  image: string;
+  featured: boolean;
+  gallery?: EventGalleryItem[];
+  // Optional rich content fields for detailed event pages
+  activities?: EventActivity[];
+  goals?: EventGoal[];
+  impact?: EventImpact[];
+  timeline?: EventTimelineItem[];
+  statusBadge?: {
+    label: string;
+    color: string; // e.g., "bg-gold/20 border-gold/30 text-gold"
+    dotColor: string; // e.g., "bg-gold"
+  };
+  volunteerForm?: boolean;
+}
+
+export interface EventActivity {
+  icon: string; // lucide-react icon name as string
+  name: string;
+  concept: string;
+  grades: string;
+  description: string;
+  color: string;
+  lightColor: string;
+  textColor: string;
+}
+
+export interface EventGoal {
+  icon: string;
+  title: string;
+  desc: string;
+}
+
+export interface EventImpact {
+  value: string;
+  label: string;
+  sub: string;
+}
+
+export interface EventTimelineItem {
+  time: string;
+  label: string;
+}
+
 // ── BASIC INFO ────────────────────────────────────────────────────────────────
 
 export const clubInfo = {
@@ -21,6 +88,35 @@ export const clubInfo = {
   nationalBody: "SNHS National",
   email: "shenderson@centergrove.k12.in.us",
   instagram: "", // e.g. @cghs_snhs
+  logoPath: "/trojan-logo.png",
+  contact: {
+    sponsorName: "Ms. Alisha Milligan",
+    sponsorEmail: "amilligan@centergrove.k12.in.us",
+    sponsorLocation: "Room 214 · Science Wing",
+  },
+  navigation: [
+    { href: "/", label: "Home" },
+    { href: "/events", label: "Events" },
+    { href: "/about", label: "About" },
+    { href: "/donate", label: "Support SNHS" },
+  ],
+  leadershipYear: "2024–25",
+  copyrightYear: "2024–25",
+  eventColors: {
+    Outreach:   { bg: "#fdf5f5", text: "#c8102e" },
+    Internal:   { bg: "#f9f9f9", text: "#555555" },
+    Community:  { bg: "#f0f4ff", text: "#3b5bdb" },
+    Fundraiser: { bg: "oklch(0.95 0.06 82)", text: "oklch(0.45 0.12 82)" },
+  },
+};
+
+// ── FUNDRAISING ───────────────────────────────────────────────────────────────
+
+export const fundraising = {
+  goal: 2000,    // dollars
+  raised: 850,   // dollars — update as donations come in
+  note: "3 months remaining",
+  currency: "USD",
 };
 
 // ── STATS (shown on hero and stats strip) ────────────────────────────────────
@@ -47,7 +143,7 @@ export const leadership = [
 // ── UPCOMING EVENTS ──────────────────────────────────────────────────────────
 // Add events in chronological order. isNext is computed automatically.
 
-export const rawEvents = [
+export const rawEvents: Event[] = [
   {
     id: "elementary-science-lab-night",
     day: "14",
@@ -61,10 +157,104 @@ export const rawEvents = [
     location: "CG Elementary Gymnasium",
     address: "5355 S Morgantown Rd, Greenwood, IN 46143",
     time: "5:00 – 8:00 PM",
-    volunteers: "25 spots open",
+    volunteers: null,
     href: "/events/elementary-science-lab-night",
     image: "/photos/events/lab-night.jpg",
     featured: true,
+    gallery: [
+      { image: "/photos/events/lab-night-1.jpg", label: "Slime Making", sublabel: "Hands-on Polymer Science" },
+      { image: "/photos/events/lab-night-2.jpg", label: "Chemical Reactions", sublabel: "Safe & Fun Demonstrations" },
+      { image: "/photos/events/lab-night-3.jpg", label: "Density Towers", sublabel: "Exploring Liquid Layers" },
+    ],
+    statusBadge: {
+      label: "Open for Volunteers",
+      color: "bg-gold/20 border-gold/30 text-gold",
+      dotColor: "bg-gold",
+    },
+    activities: [
+      {
+        icon: "FlaskConical",
+        name: "Slime Lab",
+        concept: "Polymer Science",
+        grades: "K–5",
+        description: "Students combine glue, borax, and water to create non-Newtonian fluids, exploring how polymer chains form and behave.",
+        color: "#c8102e",
+        lightColor: "#fdf5f5",
+        textColor: "#111111",
+      },
+      {
+        icon: "Zap",
+        name: "Elephant Toothpaste",
+        concept: "Chemical Reactions",
+        grades: "3–5",
+        description: "A dramatic decomposition of hydrogen peroxide catalyzed by yeast — one of the night's most popular and visually exciting stations.",
+        color: "oklch(0.72 0.15 82)",
+        lightColor: "oklch(0.95 0.05 82)",
+        textColor: "oklch(0.45 0.10 82)",
+      },
+      {
+        icon: "Layers",
+        name: "Density Towers",
+        concept: "Liquid Density",
+        grades: "K–3",
+        description: "Students layer seven liquids of different densities — honey, corn syrup, dish soap, water, vegetable oil, rubbing alcohol, and lamp oil — into a rainbow tower.",
+        color: "#e8535e",
+        lightColor: "#fdf5f5",
+        textColor: "#111111",
+      },
+      {
+        icon: "Rocket",
+        name: "Balloon Rockets",
+        concept: "Newton's Laws",
+        grades: "2–5",
+        description: "Learning Newton's Third Law firsthand: students thread a balloon onto a string and watch thrust propel it across the gymnasium.",
+        color: "#333333",
+        lightColor: "#f9f9f9",
+        textColor: "#111111",
+      },
+      {
+        icon: "Cog",
+        name: "Build a Catapult",
+        concept: "Engineering Principles",
+        grades: "3–5",
+        description: "An engineering challenge: students design, build, and test a mini popsicle-stick catapult, then iterate based on launch distance.",
+        color: "#111111",
+        lightColor: "#f9f9f9",
+        textColor: "#111111",
+      },
+    ],
+    goals: [
+      {
+        icon: "GraduationCap",
+        title: "Spark Early STEM Interest",
+        desc: "Expose elementary students to the excitement of science before preconceptions form. Research shows that interest in STEM solidifies before middle school.",
+      },
+      {
+        icon: "Building2",
+        title: "Build Community Bridges",
+        desc: "Connect Center Grove High School with the elementary schools that feed into it — building relationships that follow students through graduation.",
+      },
+      {
+        icon: "Heart",
+        title: "Develop Student Leaders",
+        desc: "Give SNHS members real teaching experience, public speaking skills, and the satisfaction of mentoring younger students.",
+      },
+    ],
+    impact: [
+      { value: "150+", label: "Students Expected", sub: "From 3 partner schools" },
+      { value: "25", label: "SNHS Volunteers", sub: "Trained station leaders" },
+      { value: "5", label: "Experiments", sub: "Hands-on stations" },
+      { value: "3", label: "Partner Schools", sub: "Within the district" },
+    ],
+    timeline: [
+      { time: "5:00 PM", label: "Doors Open — Registration & Welcome" },
+      { time: "5:15 PM", label: "Opening Remarks by SNHS President" },
+      { time: "5:30 PM", label: "Station Rotations Begin (4 rotations)" },
+      { time: "7:00 PM", label: "Free Exploration & Bonus Demos" },
+      { time: "7:45 PM", label: "Closing Ceremony — Certificates & Prizes" },
+      { time: "8:00 PM", label: "Event Concludes" },
+    ],
+    volunteerForm: true,
   },
   {
     id: "spring-stem-fair",
@@ -83,6 +273,10 @@ export const rawEvents = [
     href: "/events/spring-stem-fair",
     image: "/photos/events/stem-fair.jpg",
     featured: false,
+    gallery: [
+      { image: "/photos/events/stem-fair-1.jpg", label: "Research Booths", sublabel: "Student-Led Exploration" },
+      { image: "/photos/events/stem-fair-2.jpg", label: "Community Engagement", sublabel: "Sharing Science with Families" },
+    ],
   },
   {
     id: "regional-science-bowl",
@@ -101,6 +295,10 @@ export const rawEvents = [
     href: "/events/regional-science-bowl",
     image: "/photos/events/science-bowl.jpg",
     featured: false,
+    gallery: [
+      { image: "/photos/events/science-bowl-1.jpg", label: "Competition Day", sublabel: "Representing Center Grove" },
+      { image: "/photos/events/science-bowl-2.jpg", label: "Buzzer Round", sublabel: "Quick Thinking in Action" },
+    ],
   },
   {
     id: "egg-drop-activity",
@@ -119,6 +317,10 @@ export const rawEvents = [
     href: "/events/egg-drop-activity",
     image: "/photos/events/Egg-Drop.jpg",
     featured: false,
+    gallery: [
+      { image: "/photos/events/egg-drop-1.jpg", label: "Engineering Challenge", sublabel: "Building Protective Structures" },
+      { image: "/photos/events/egg-drop-2.jpg", label: "The Big Drop", sublabel: "Testing Momentum & Impact" },
+    ],
   },
 ];
 
@@ -145,7 +347,7 @@ export const sponsors = [
 // aspect: "aspect-[16/9]" | "aspect-[3/4]" | "aspect-square"
 // shade: fallback background color shown while image loads or if image is missing
 
-export const gallery = [
+export const aboutGallery = [
   {
     label: "Lab Night 2024",
     sublabel: "CGES Gymnasium",
@@ -189,12 +391,3 @@ export const gallery = [
     image: "/photos/gallery/induction-night.jpg",
   },
 ];
-
-// ── FUNDRAISING ───────────────────────────────────────────────────────────────
-
-export const fundraising = {
-  goal: 2000,    // dollars
-  raised: 850,   // dollars — update as donations come in
-  note: "3 months remaining",
-  currency: "USD",
-};

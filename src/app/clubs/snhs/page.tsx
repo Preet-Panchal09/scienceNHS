@@ -17,7 +17,7 @@ import {
   leadership,
   upcomingEvents,
   sponsors,
-  gallery,
+  aboutGallery,
   fundraising,
 } from "@/data/club-info";
 
@@ -108,9 +108,9 @@ export default function SNHSPage() {
 
             <div>
               <blockquote className="display text-[1.7rem] lg:text-[2rem] text-ink leading-[1.2] mb-8">
-                "Every experiment we run, every student we tutor, every
+                &quot;Every experiment we run, every student we tutor, every
                 elementary school we visit — is part of a larger mission to make
-                science accessible to all."
+                science accessible to all.&quot;
               </blockquote>
               <p className="text-muted-foreground leading-relaxed mb-6">
                 The Science National Honor Society at Center Grove High School
@@ -223,7 +223,7 @@ export default function SNHSPage() {
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {gallery.map((item, i) => (
+            {aboutGallery.map((item, i) => (
               <div
                 key={i}
                 className={`relative overflow-hidden rounded-lg ${item.image ? "" : "photo-hatch"} ${item.aspect}`}
@@ -367,7 +367,7 @@ export default function SNHSPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/events/lab-night"
+              href="/events/elementary-science-lab-night"
               className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-primary-foreground text-sm font-semibold transition-all hover:bg-red-700"
             >
               View Lab Night

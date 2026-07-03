@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { clubInfo } from "@/data/club-info";
 
 export function Footer() {
   return (
@@ -10,16 +11,16 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5 mb-4">
               <div className="flex h-7 w-7 items-center justify-center rounded-md overflow-hidden bg-white">
-                <Image src="/trojan-logo.png" alt="Center Grove Trojans" width={28} height={28} className="object-contain" />
+                <Image src={clubInfo.logoPath} alt="Center Grove Trojans" width={28} height={28} className="object-contain" />
               </div>
               <span className="font-serif text-white text-[1rem]">
-                Science National Honor Society
+                {clubInfo.name}
               </span>
             </div>
             <p className="text-sm text-white/40 max-w-xs leading-relaxed">
-              Chapter #1042 · Center Grove High School · Greenwood, Indiana.
+              Chapter {clubInfo.chapter} · {clubInfo.school} · {clubInfo.city}.
               Promoting scientific excellence through education and community
-              service since 2024.
+              service since {clubInfo.founded}.
             </p>
           </div>
 
@@ -27,12 +28,7 @@ export function Footer() {
           <div>
             <p className="eyebrow text-white/40 mb-4">Navigate</p>
             <ul className="space-y-2.5">
-              {[
-                { href: "/", label: "Home" },
-                { href: "/events", label: "Events" },
-                { href: "/about", label: "About" },
-                { href: "/donate", label: "Support SNHS" },
-              ].map((l) => (
+              {clubInfo.navigation.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
@@ -50,18 +46,18 @@ export function Footer() {
             <p className="eyebrow text-white/40 mb-4">Contact</p>
             <ul className="space-y-2.5">
               <li className="text-sm text-white/60">
-                Ms. Alisha Milligan
+                {clubInfo.contact.sponsorName}
               </li>
               <li>
                 <a
-                  href="mailto:amilligan@centergrove.k12.in.us"
+                  href={`mailto:${clubInfo.contact.sponsorEmail}`}
                   className="text-sm text-white/60 hover:text-white transition-colors break-all"
                 >
-                  amilligan@centergrove.k12.in.us
+                  {clubInfo.contact.sponsorEmail}
                 </a>
               </li>
               <li className="text-sm text-white/60">
-                Room 214 · Science Wing
+                {clubInfo.contact.sponsorLocation}
               </li>
             </ul>
           </div>
@@ -71,10 +67,10 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <p className="eyebrow text-white/40 text-[0.65rem]">
-            Science National Honor Society · Chapter #1042 · 2024–25
+            {clubInfo.name} · Chapter {clubInfo.chapter} · {clubInfo.copyrightYear}
           </p>
           <p className="text-xs text-white/40">
-            Center Grove High School · Greenwood, Indiana
+            {clubInfo.school} · {clubInfo.city}
           </p>
         </div>
       </div>

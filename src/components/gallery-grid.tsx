@@ -3,9 +3,17 @@
 import { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
-import { gallery } from "@/data/club-info";
+import { EventGalleryItem } from "@/data/club-info";
 
-export function GalleryGrid() {
+interface ExtendedGalleryItem extends EventGalleryItem {
+  shade?: string;
+}
+
+interface GalleryGridProps {
+  gallery: ExtendedGalleryItem[];
+}
+
+export function GalleryGrid({ gallery }: GalleryGridProps) {
   const [active, setActive] = useState<number | null>(null);
   const item = active !== null ? gallery[active] : null;
 

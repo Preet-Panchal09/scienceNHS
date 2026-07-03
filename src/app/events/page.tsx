@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin, Users, Clock } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { rawEvents } from "@/data/club-info";
+import { rawEvents, clubInfo } from "@/data/club-info";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -11,12 +11,7 @@ export const metadata: Metadata = {
     "Science NHS events at Center Grove — outreach nights, community service, and monthly meetings throughout the year.",
 };
 
-const typeColors: Record<string, { bg: string; text: string }> = {
-  Outreach:   { bg: "#fdf5f5", text: "#c8102e" },
-  Internal:   { bg: "#f9f9f9", text: "#555555" },
-  Community:  { bg: "#f0f4ff", text: "#3b5bdb" },
-  Fundraiser: { bg: "oklch(0.95 0.06 82)", text: "oklch(0.45 0.12 82)" },
-};
+const typeColors: Record<string, { bg: string; text: string }> = clubInfo.eventColors;
 
 export default function EventsPage() {
   const sortedEvents = [...rawEvents].sort((a, b) => {
@@ -38,7 +33,7 @@ export default function EventsPage() {
           </h1>
           <p className="text-muted-foreground max-w-lg leading-relaxed">
             Outreach nights, community service, fundraisers, and monthly
-            meetings — here&apos;s what Science NHS does throughout the 2024–25
+            meetings — here&apos;s what Science NHS does throughout the {clubInfo.copyrightYear}
             school year.
           </p>
         </div>

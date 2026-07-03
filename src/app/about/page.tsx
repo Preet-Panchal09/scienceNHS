@@ -7,6 +7,7 @@ import {
   clubInfo,
   stats,
   leadership,
+  aboutGallery,
 } from "@/data/club-info";
 
 export const metadata: Metadata = {
@@ -71,8 +72,8 @@ export default function AboutPage() {
             {/* Mission text */}
             <div>
               <blockquote className="display text-[1.2rem] sm:text-[1.5rem] lg:text-[2rem] text-ink leading-[1.2] mb-8">
-                "A platform for students who are passionate about science to
-                lead, serve, and share that passion with everyone around them."
+                &quot;A platform for students who are passionate about science to
+                lead, serve, and share that passion with everyone around them.&quot;
               </blockquote>
               <p className="text-muted-foreground leading-relaxed mb-5">
                 The Science National Honor Society recognizes and encourages
@@ -97,7 +98,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-muted-foreground mb-3">Team</p>
           <h2 className="display text-[1.9rem] text-ink mb-10">
-            2024–25 Leadership
+            {clubInfo.leadershipYear} Leadership
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -137,7 +138,7 @@ export default function AboutPage() {
             Club in Action
           </h2>
 
-          <GalleryGrid />
+          <GalleryGrid gallery={aboutGallery} />
         </div>
       </section>
 

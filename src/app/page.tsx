@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "lucide-react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
-import { Progress } from "@/components/ui/progress";
 import { PhotoCarousel } from "@/components/photo-carousel";
+import { clubInfo, aboutGallery, upcomingEvents } from "@/data/club-info";
 
 const pillars = [
   {
@@ -24,6 +24,8 @@ const pillars = [
 ];
 
 export default function HomePage() {
+  const nextEvent = upcomingEvents.find(e => e.isNext);
+
   return (
     <>
       <Nav />
@@ -33,20 +35,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-2xl">
             <p className="eyebrow text-muted-foreground mb-5">
-              Center Grove High School · Chapter #1042 · Est. 2024
+              {clubInfo.school} · Chapter {clubInfo.chapter} · Est. {clubInfo.founded}
             </p>
             <h1 className="display text-[2.4rem] sm:text-[3.4rem] lg:text-[4rem] text-ink mb-6 leading-[1.05]">
               Welcome to{" "}
-              <span className="text-primary">Science NHS</span>
+              <span className="text-primary">{clubInfo.shortName}</span>
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-4 max-w-lg">
-              We are Center Grove High School's Science National Honor Society —
+              We are {clubInfo.school}&apos;s {clubInfo.name} —
               a community of students passionate about science and committed to
               sharing that passion with others.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-10 max-w-lg">
-              Whether you're a prospective member, a parent, or just curious
-              about what we do — you're in the right place.
+              Whether you&apos;re a prospective member, a parent, or just curious
+              about what we do — you&apos;re in the right place.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -60,7 +62,7 @@ export default function HomePage() {
                 href="/donate"
                 className="inline-flex items-center h-11 px-6 rounded-full border-2 border-foreground text-foreground text-sm font-semibold transition-all duration-150 hover:bg-foreground hover:text-white"
               >
-                Support SNHS
+                Support {clubInfo.shortName}
               </Link>
             </div>
           </div>
@@ -68,7 +70,7 @@ export default function HomePage() {
       </section>
 
       {/* ── PHOTO CAROUSEL ── */}
-      <PhotoCarousel />
+      <PhotoCarousel slides={aboutGallery} />
 
       {/* ── WHAT WE DO ── */}
       <section className="py-24 bg-white border-b border-border">
@@ -98,73 +100,74 @@ export default function HomePage() {
       </section>
 
       {/* ── NEXT EVENT FEATURE ── */}
-      <section className="py-24 bg-muted">
-        <div className="mx-auto max-w-7xl px-6">
-          <p className="eyebrow text-primary mb-10">Next Event</p>
+      {nextEvent && (
+        <section className="py-24 bg-muted">
+          <div className="mx-auto max-w-7xl px-6">
+            <p className="eyebrow text-primary mb-10">Next Event</p>
 
-          <Link href="/events/lab-night" className="group block">
-            <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] border border-border rounded-2xl overflow-hidden bg-white hover:border-primary/30 hover:shadow-md transition-all duration-200">
-              {/* Date panel */}
-              <div
-                className="relative flex flex-col justify-between p-6 sm:p-8 lg:p-10"
-                style={{ background: "#c8102e" }}
-              >
-                <div>
-                  <p className="eyebrow text-white/40 text-[0.6rem] mb-6">
-                    Outreach Event
-                  </p>
+            <Link href={nextEvent.href} className="group block">
+              <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] border border-border rounded-2xl overflow-hidden bg-white hover:border-primary/30 hover:shadow-md transition-all duration-200">
+                {/* Date panel */}
+                <div
+                  className="relative flex flex-col justify-between p-6 sm:p-8 lg:p-10"
+                  style={{ background: "#c8102e" }}
+                >
                   <div>
-                    <p className="font-serif text-[3.5rem] sm:text-[5rem] text-white leading-none mb-1">
-                      14
+                    <p className="eyebrow text-white/40 text-[0.6rem] mb-6">
+                      Outreach Event
                     </p>
-                    <p className="eyebrow text-white/60">February 2025</p>
+                    <div>
+                      <p className="font-serif text-[3.5rem] sm:text-[5rem] text-white leading-none mb-1">
+                        {nextEvent.day}
+                      </p>
+                      <p className="eyebrow text-white/60">{nextEvent.month} {nextEvent.year}</p>
+                    </div>
+                  </div>
+                  <div className="mt-8">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/30 text-gold text-xs font-medium">
+                      <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                      Open for Volunteers
+                    </span>
                   </div>
                 </div>
-                <div className="mt-8">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/30 text-gold text-xs font-medium">
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                    Open for Volunteers
+
+                {/* Info panel */}
+                <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                  <div>
+                    <h2 className="display text-[1.7rem] text-ink mb-4 leading-[1.15]">
+                      {nextEvent.name}
+                    </h2>
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-md">
+                      {nextEvent.description}
+                    </p>
+                    <div className="flex flex-col gap-2 mb-8">
+                      {[
+                        { icon: Calendar, text: `${nextEvent.day} ${nextEvent.month}, ${nextEvent.year} · ${nextEvent.time}` },
+                        { icon: MapPin, text: nextEvent.location },
+                        ...(nextEvent.volunteers
+                          ? [{ icon: Users, text: nextEvent.volunteers }]
+                          : []),
+                      ].map((item) => (
+                        <p
+                          key={item.text}
+                          className="flex items-center gap-2 text-xs text-muted-foreground"
+                        >
+                          <item.icon className="h-3.5 w-3.5 shrink-0 text-primary/60" />
+                          {item.text}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-2 text-sm text-primary font-medium">
+                    View full event details
+                    <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-150" />
                   </span>
                 </div>
               </div>
-
-              {/* Info panel */}
-              <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-                <div>
-                  <h2 className="display text-[1.7rem] text-ink mb-4 leading-[1.15]">
-                    Elementary School<br />Science Lab Night
-                  </h2>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-md">
-                    SNHS members transform the elementary school gymnasium into
-                    a working science lab — hosting 150+ elementary students
-                    through hands-on experiments in polymer science, chemical
-                    reactions, density, and engineering.
-                  </p>
-                  <div className="flex flex-col gap-2 mb-8">
-                    {[
-                      { icon: Calendar, text: "Friday, February 14 · 5:00–8:00 PM" },
-                      { icon: MapPin, text: "Center Grove Elementary Gymnasium" },
-                      { icon: Users, text: "150+ Students Expected · 25 Volunteers Needed" },
-                    ].map((item) => (
-                      <p
-                        key={item.text}
-                        className="flex items-center gap-2 text-xs text-muted-foreground"
-                      >
-                        <item.icon className="h-3.5 w-3.5 shrink-0 text-primary/60" />
-                        {item.text}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-2 text-sm text-primary font-medium">
-                  View full event details
-                  <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-150" />
-                </span>
-              </div>
-            </div>
-          </Link>
-        </div>
-      </section>
+            </Link>
+          </div>
+        </section>
+      )}
       <Footer />
     </>
   );
