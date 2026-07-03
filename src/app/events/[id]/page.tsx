@@ -77,7 +77,7 @@ export default async function EventDetailPage({ params }: PageProps) {
       <section className="relative h-screen w-full overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed"
-          style={{ backgroundImage: `url(${event.image})` }}
+          style={{ backgroundImage: 'url(${event.image})' }}
         >
           <div className="absolute inset-0 bg-black/50" />
         </div>
