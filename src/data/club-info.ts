@@ -7,6 +7,8 @@
 
 // ── TYPES ────────────────────────────────────────────────────────────────────
 
+import { eventGalleries } from "./event-galleries";
+
 export interface EventGalleryItem {
   image: string;
   label: string;
@@ -14,23 +16,41 @@ export interface EventGalleryItem {
 }
 
 export interface Event {
+  //name of event used to search up, ex. elemtary-lab-night
   id: string;
+  //number, ex. 8
   day: string;
+  //Abreviation, ex. MAR
   month: string;
+  //int, ex. 2025
   year: number;
+  //Name of event that appears on page, ex. Elemtary Lab Night
   name: string;
+  //Type of event, ex. community, outreach, internal
   type: "Outreach" | "Internal" | "Community" | "Fundraiser";
+  //general what we are doing
   description: string;
+  //Why we are doing
   purpose?: string;
+  //Specific what we are doing
   details?: string;
+  //Location name, ex. Center Grove HS Gymnasium
   location: string;
+  //Address, ex. 2717 S Morgantown Rd, Greenwood, IN 46143
   address: string;
+  //Time, ex. 1pm-3pm
   time: string;
+  //If volunteers are needed, ex. null for no and true for yes
   volunteers: string | null;
+  //Link to page, ex. /events/spring-stem-fair
   href: string;
+  //Main Hero Image, ex. public\photos\events\Earth_Day_Planting\main.jpg
   image: string;
+  //Featured event or not (Elementary Lab Night type stuff), ex. false for no and true for yes
   featured: boolean;
+  //Gallery of images 
   gallery?: EventGalleryItem[];
+
   // Optional rich content fields for detailed event pages
   activities?: EventActivity[];
   goals?: EventGoal[];
@@ -159,13 +179,9 @@ export const rawEvents: Event[] = [
     time: "5:00 – 8:00 PM",
     volunteers: null,
     href: "/events/elementary-science-lab-night",
-    image: "/photos/events/lab-night.jpg",
+    image: "/photos/events/Elementary_Night/main.jpg",
     featured: true,
-    gallery: [
-      { image: "/photos/events/lab-night-1.jpg", label: "Slime Making", sublabel: "Hands-on Polymer Science" },
-      { image: "/photos/events/lab-night-2.jpg", label: "Chemical Reactions", sublabel: "Safe & Fun Demonstrations" },
-      { image: "/photos/events/lab-night-3.jpg", label: "Density Towers", sublabel: "Exploring Liquid Layers" },
-    ],
+    gallery: eventGalleries.Elementary_Night,
     statusBadge: {
       label: "Open for Volunteers",
       color: "bg-gold/20 border-gold/30 text-gold",
@@ -257,70 +273,99 @@ export const rawEvents: Event[] = [
     volunteerForm: true,
   },
   {
-    id: "spring-stem-fair",
-    day: "8",
-    month: "MAR",
-    year: 2025,
-    name: "Spring STEM Fair",
+    id: "earth-day-cleaning",
+    day: "",
+    month: "",
+    year: 0,
+    name: "",
     type: "Community",
-    description: "An open science fair where SNHS members present original research projects and experiments to the broader Center Grove community.",
-    purpose: "To showcase the scientific research and passion of our members to the community and inspire interest in STEM careers among local families.",
-    details: "Members will set up individual booths to present their original research projects, ranging from biological studies to engineering prototypes. The fair will include interactive demonstrations, poster presentations, and Q&A sessions with the public.",
-    location: "Center Grove HS Gymnasium",
-    address: "2717 S Morgantown Rd, Greenwood, IN 46143",
-    time: "All Day",
+    description: "",
+    purpose: "",
+    details: "",
+    location: "",
+    address: "",
+    time: "",
     volunteers: null,
-    href: "/events/spring-stem-fair",
-    image: "/photos/events/stem-fair.jpg",
+    href: "/events/earth-day-cleaning",
+    image: "/photos/events/Earth_Day_Cleaning/main.jpg",
     featured: false,
-    gallery: [
-      { image: "/photos/events/stem-fair-1.jpg", label: "Research Booths", sublabel: "Student-Led Exploration" },
-      { image: "/photos/events/stem-fair-2.jpg", label: "Community Engagement", sublabel: "Sharing Science with Families" },
-    ],
+    gallery: eventGalleries.Earth_Day_Cleaning,
   },
   {
-    id: "regional-science-bowl",
-    day: "5",
-    month: "APR",
-    year: 2025,
-    name: "Regional Science Bowl",
-    type: "Internal",
-    description: "SNHS competes against regional high school teams in a fast-paced quiz competition covering biology, chemistry, physics, earth science, and math.",
-    purpose: "To challenge our members' scientific knowledge in a competitive environment and represent Center Grove High School on a regional stage.",
-    details: "Our competitive teams will participate in a buzzer-style quiz competition. Rounds will cover a wide spectrum of scientific disciplines, requiring quick thinking, deep knowledge, and collaborative team strategy.",
-    location: "Purdue University",
-    address: "610 Purdue Mall, West Lafayette, IN 47907",
-    time: "9:00 AM – 3:00 PM",
+    id: "earth-day-planting",
+    day: "",
+    month: "",
+    year: 0,
+    name: "",
+    type: "Community",
+    description: "",
+    purpose: "",
+    details: "",
+    location: "",
+    address: "",
+    time: "",
     volunteers: null,
-    href: "/events/regional-science-bowl",
-    image: "/photos/events/science-bowl.jpg",
+    href: "/events/earth-day-planting",
+    image: "/photos/events/Earth_Day_Planting/main.jpg",
     featured: false,
-    gallery: [
-      { image: "/photos/events/science-bowl-1.jpg", label: "Competition Day", sublabel: "Representing Center Grove" },
-      { image: "/photos/events/science-bowl-2.jpg", label: "Buzzer Round", sublabel: "Quick Thinking in Action" },
-    ],
+    gallery: eventGalleries.Earth_Day_Planting,
   },
   {
-    id: "egg-drop-activity",
-    day: "3",
-    month: "SEP",
-    year: 2026,
-    name: "Egg Drop Activity",
-    type: "Outreach",
-    description: "We droping eggs gang",
-    purpose: "To provide a fun, hands-on engineering challenge that demonstrates principles of momentum, impact force, and structural design.",
-    details: "Participants will be tasked with designing and building a protective container for a raw egg using limited materials. The goal is to successfully drop the egg from a significant height without it cracking, demonstrating effective use of engineering concepts.",
-    location: "Band Tower",
-    address: "2717 S Morgantown Rd, Greenwood, IN 46143",
-    time: "1:00 – 3:00 PM",
+    id: "egg_drop",
+    day: "",
+    month: "",
+    year: 0,
+    name: "",
+    type: "Community",
+    description: "",
+    purpose: "",
+    details: "",
+    location: "",
+    address: "",
+    time: "",
     volunteers: null,
-    href: "/events/egg-drop-activity",
-    image: "/photos/events/Egg-Drop.jpg",
+    href: "/events/egg_drop",
+    image: "/photos/events/Egg_Drop/main.jpg",
     featured: false,
-    gallery: [
-      { image: "/photos/events/egg-drop-1.jpg", label: "Engineering Challenge", sublabel: "Building Protective Structures" },
-      { image: "/photos/events/egg-drop-2.jpg", label: "The Big Drop", sublabel: "Testing Momentum & Impact" },
-    ],
+    gallery: eventGalleries.Egg_Drop,
+  },
+  {
+    id: "ice-cream-day",
+    day: "",
+    month: "",
+    year: 0,
+    name: "",
+    type: "Community",
+    description: "",
+    purpose: "",
+    details: "",
+    location: "",
+    address: "",
+    time: "",
+    volunteers: null,
+    href: "/events/ice-cream-day",
+    image: "/photos/events/IceCream_Day/main.jpg",
+    featured: false,
+    gallery: eventGalleries.IceCream_Day,
+  },
+  {
+    id: "speaker-panel",
+    day: "",
+    month: "",
+    year: 0,
+    name: "",
+    type: "Community",
+    description: "",
+    purpose: "",
+    details: "",
+    location: "",
+    address: "",
+    time: "",
+    volunteers: null,
+    href: "/events/speaker-panel",
+    image: "/photos/events/Speaker_Panel/main.jpg",
+    featured: false,
+    gallery: eventGalleries.Speaker_Panel,
   },
 ];
 

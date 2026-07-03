@@ -96,9 +96,9 @@ export default function EventsPage() {
                       ...(event.volunteers
                         ? [{ icon: Users, text: event.volunteers }]
                         : []),
-                    ].map((item) => (
+                    ].map((item, index) => (
                       <span
-                        key={item.text}
+                        key={index}
                         className="flex items-center gap-1.5 text-xs text-muted-foreground"
                       >
                         <item.icon className="h-3 w-3 shrink-0" />

@@ -113,8 +113,8 @@ export default async function EventDetailPage({ params }: PageProps) {
                 { icon: Calendar, text: `${event.day} ${event.month} ${event.year}` },
                 { icon: Clock, text: event.time },
                 { icon: MapPin, text: event.location },
-              ].map((item) => (
-                <span key={item.text} className="flex items-center gap-2 text-white/90 text-sm">
+              ].map((item,index) => (
+                <span key={index} className="flex items-center gap-2 text-white/90 text-sm">
                   <item.icon className="h-4 w-4 text-white/60 shrink-0" />
                   {item.text}
                 </span>
