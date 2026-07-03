@@ -101,18 +101,18 @@ export const clubInfo = {
   founded: "2024",
   school: "Center Grove High School",
   city: "Greenwood, Indiana",
-  meetingDay: "Tuesdays",
+  meetingDay: "Wednesdays",
   meetingTime: "7:30 AM",
-  room: "Science Wing, 214",
+  room: "Media Center, 552, Ms. Milligan's Room",
   sponsor: "Ms. Alisha Milligan",
   nationalBody: "SNHS National",
-  email: "shenderson@centergrove.k12.in.us",
+  email: "amilligan@centergrove.k12.in.us",
   instagram: "", // e.g. @cghs_snhs
   logoPath: "/trojan-logo.png",
   contact: {
     sponsorName: "Ms. Alisha Milligan",
     sponsorEmail: "amilligan@centergrove.k12.in.us",
-    sponsorLocation: "Room 214 · Science Wing",
+    sponsorLocation: "Room 131",
   },
   navigation: [
     { href: "/", label: "Home" },
@@ -120,8 +120,8 @@ export const clubInfo = {
     { href: "/about", label: "About" },
     { href: "/donate", label: "Support SNHS" },
   ],
-  leadershipYear: "2024–25",
-  copyrightYear: "2024–25",
+  leadershipYear: "2026–27",
+  copyrightYear: "2026–27",
   eventColors: {
     Outreach:   { bg: "#fdf5f5", text: "#c8102e" },
     Internal:   { bg: "#f9f9f9", text: "#555555" },
@@ -142,9 +142,9 @@ export const fundraising = {
 // ── STATS (shown on hero and stats strip) ────────────────────────────────────
 
 export const stats = [
-  { value: "117", label: "Active Members" },
-  { value: "12",  label: "Events Hosted" },
-  { value: "500+", label: "Students Reached" },
+  { value: "130", label: "Active Members" },
+  { value: "9",  label: "Events Hosted" },
+  { value: "500", label: "Students Reached" },
   { value: "320", label: "Volunteer Hours" },
 ];
 
@@ -270,7 +270,7 @@ export const rawEvents: Event[] = [
       { time: "7:45 PM", label: "Closing Ceremony — Certificates & Prizes" },
       { time: "8:00 PM", label: "Event Concludes" },
     ],
-    volunteerForm: true,
+    volunteerForm: false,
   },
   {
     id: "earth-day-cleaning",
