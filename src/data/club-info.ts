@@ -254,7 +254,7 @@ export const rawEvents: Event[] = [
       { time: "7:45 PM", label: "Closing Ceremony — Certificates & Prizes" },
       { time: "8:00 PM", label: "Event Concludes" },
     ],
-    volunteerForm: true,
+    volunteerForm: false,
   },
   {
     id: "spring-stem-fair",
