@@ -37,52 +37,54 @@ export function PhotoCarousel({ slides }: PhotoCarouselProps) {
   const next = () => setCurrent((c) => (c + 1) % slides.length);
 
   return (
-    <section
-      className="relative overflow-hidden bg-white border-b border-border"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Sliding track */}
-      <div
-        className="flex w-full"
-        style={{
-          transform: `translateX(-${current * 100}%)`,
-          transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
-          aspectRatio: "16/6",
-        }}
+      <section
+        className="relative overflow-hidden bg-white border-b border-border"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        style={{ height: "50vh", maxHeight: "50vh" }}
       >
-        {slides.map((slide, i) => (
-          <div
-            key={i}
-            className={`shrink-0 w-full h-full flex flex-col items-center justify-center relative ${PLACEHOLDER_COLORS[i % PLACEHOLDER_COLORS.length]}`}
-            style={{ minWidth: "100%" }}
-          >
-            {slide.image ? (
-              <>
-                <Image
-                  src={slide.image}
-                  alt={slide.label}
-                  fill
-                  className="object-cover"
-                  priority={i === 0}
-                />
-                <div className="absolute inset-0 bg-black/20" />
-              </>
-            ) : (
-              <>
-                <ImageIcon className="h-10 w-10 text-zinc-300 mb-4 relative z-10" strokeWidth={1} />
-                <p className="font-serif text-xl text-ink mb-1 relative z-10">{slide.label}</p>
-                <p className="eyebrow text-xs text-muted-foreground relative z-10">{slide.sublabel}</p>
-              </>
-            )}
-            
-            <div className="absolute bottom-6 left-6 right-6 text-white z-10">
-              <p className="font-serif text-xl mb-1 drop-shadow-md">{slide.label}</p>
-              <p className="text-xs text-white/80 drop-shadow-sm">{slide.sublabel}</p>
+        {/* Sliding track */}
+        <div
+          className="flex w-full h-full"
+          style={{
+            transform: `translateX(-${current * 100}%)`,
+            transition: "transform 600ms cubic-bezier(0.4, 0, 0.2, 1)",
+          }}
+        >
+          {slides.map((slide, i) => (
+            <div
+              key={i}
+              className={`shrink-0 w-full h-full flex items-center justify-center relative ${PLACEHOLDER_COLORS[i % PLACEHOLDER_COLORS.length]}`}
+              style={{ minWidth: "100%" }}
+            >
+              {slide.image ? (
+                <>
+                  <div className="w-full h-full flex items-center justify-center">
+                    <Image
+                      src={slide.image}
+                      alt={slide.label}
+                      fill
+                      className="object-contain"
+                      priority={i === 0}
+                      sizes="50vw"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-black/20" />
+                </>
+              ) : (
+                <>
+                  <ImageIcon className="h-10 w-10 text-zinc-300 mb-4 relative z-10" strokeWidth={1} />
+                  <p className="font-serif text-xl text-ink mb-1 relative z-10">{slide.label}</p>
+                  <p className="eyebrow text-xs text-muted-foreground relative z-10">{slide.sublabel}</p>
+                </>
+              )}
+              <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                <p className="font-serif text-xl mb-1 drop-shadow-md">{slide.label}</p>
+                <p className="text-xs text-white/80 drop-shadow-sm">{slide.sublabel}</p>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
       {/* Prev / Next */}
       <button

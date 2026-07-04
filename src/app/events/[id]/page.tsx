@@ -65,9 +65,9 @@ export default async function EventDetailPage({ params }: PageProps) {
             ClubConnect
           </Link>
           <ChevronRight className="h-3 w-3" />
-          <Link href="/clubs/snhs" className="hover:text-foreground transition-colors">
-            Science NHS
-          </Link>
+                    <Link href="/clubs" className="hover:text-foreground transition-colors">
+                      Science NHS
+                    </Link>
           <ChevronRight className="h-3 w-3" />
           <span className="text-foreground font-medium">{event.name}</span>
         </div>
@@ -77,7 +77,7 @@ export default async function EventDetailPage({ params }: PageProps) {
       <section className="relative h-screen w-full overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed"
-          style={{ backgroundImage: 'url(${event.image})' }}
+          style={{ backgroundImage: `url(${event.image})` }}
         >
           <div className="absolute inset-0 bg-black/50" />
         </div>
@@ -408,12 +408,12 @@ export default async function EventDetailPage({ params }: PageProps) {
       <section className="py-12 border-t border-border bg-paper">
         <div className="mx-auto max-w-7xl px-6 flex flex-wrap gap-3">
           <Link
-            href="/clubs/snhs"
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-md border border-border text-sm text-foreground transition-all hover:bg-muted"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to SNHS
-          </Link>
+                      href="/clubs"
+                      className="inline-flex items-center gap-2 h-9 px-4 rounded-md border border-border text-sm text-foreground transition-all hover:bg-muted"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                      Back to SNHS
+                    </Link>
           <Link
             href="/"
             className="inline-flex items-center gap-2 h-9 px-4 rounded-md text-sm text-muted-foreground transition-all hover:text-foreground"

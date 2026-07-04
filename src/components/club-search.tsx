@@ -14,7 +14,7 @@ const clubs = [
     members: 85,
     description:
       "Promoting scientific excellence through community outreach and STEM education.",
-    href: "/clubs/snhs",
+    href: "/clubs",
     featured: true,
   },
   {
