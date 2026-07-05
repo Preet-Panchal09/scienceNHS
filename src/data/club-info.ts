@@ -8,11 +8,11 @@
 // ── TYPES ────────────────────────────────────────────────────────────────
 
 import { eventGalleries } from "./event-galleries";
-import { homeGallery } from "./home-gallery";
 
 export interface EventGalleryItem {
   image: string;
   label: string;
+  aspect: string;
   sublabel: string;
 }
 
@@ -310,6 +310,3 @@ export const upcomingEvents = rawEvents.map((e, i) => ({
   ...e,
   isNext: i === nextIdx,
 }));
-
-// Re-export generated data
-export { homeGallery } from "./home-gallery";

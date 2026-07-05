@@ -64,11 +64,16 @@ export function GalleryGrid({ gallery }: GalleryGridProps) {
 
             {/* Image */}
             <div
-              className={`relative w-full aspect-video overflow-hidden rounded-t-lg ${item.image ? "" : "photo-hatch"}`}
+              className={`relative w-full ${item.aspect || "aspect-video"} overflow-hidden rounded-t-lg ${item.image ? "" : "photo-hatch"}`}
               style={{ background: item.shade }}
             >
               {item.image && (
-                <Image src={item.image} alt={item.label} fill className="object-cover" />
+                <Image 
+                  src={item.image} 
+                  alt={item.label} 
+                  fill 
+                  className="object-contain" 
+                />
               )}
             </div>
 

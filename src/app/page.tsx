@@ -3,7 +3,8 @@ import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "luc
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PhotoCarousel } from "@/components/photo-carousel";
-import { clubInfo, homeGallery, upcomingEvents } from "@/data/club-info";
+import { clubInfo, upcomingEvents } from "@/data/club-info";
+import { homeGallery } from "@/data/home-gallery";
 
 const pillars = [
   {
