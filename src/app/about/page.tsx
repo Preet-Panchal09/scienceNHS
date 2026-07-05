@@ -7,7 +7,7 @@ import {
   clubInfo,
   stats,
   leadership,
-  aboutGallery,
+  homeGallery,
 } from "@/data/club-info";
 
 export const metadata: Metadata = {
@@ -138,7 +138,7 @@ export default function AboutPage() {
             Club in Action
           </h2>
 
-          <GalleryGrid gallery={aboutGallery} />
+          <GalleryGrid gallery={homeGallery} />
         </div>
       </section>
 

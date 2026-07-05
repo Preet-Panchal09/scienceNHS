@@ -8,9 +8,7 @@
 // ── TYPES ────────────────────────────────────────────────────────────────
 
 import { eventGalleries } from "./event-galleries";
-import { sponsors } from "./sponsors";
-import { aboutGallery } from "./gallery";
-import { officers } from "./officers";
+import { homeGallery } from "./home-gallery";
 
 export interface EventGalleryItem {
   image: string;
@@ -314,6 +312,4 @@ export const upcomingEvents = rawEvents.map((e, i) => ({
 }));
 
 // Re-export generated data
-export { sponsors } from "./sponsors";
-export { officers } from "./officers";
-export { aboutGallery } from "./gallery";
+export { homeGallery } from "./home-gallery";

@@ -3,7 +3,7 @@ import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "luc
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { PhotoCarousel } from "@/components/photo-carousel";
-import { clubInfo, aboutGallery, upcomingEvents } from "@/data/club-info";
+import { clubInfo, homeGallery, upcomingEvents } from "@/data/club-info";
 
 const pillars = [
   {
@@ -70,7 +70,7 @@ export default function HomePage() {
       </section>
 
       {/* ── PHOTO CAROUSEL ── */}
-      <PhotoCarousel slides={aboutGallery} />
+      <PhotoCarousel slides={homeGallery} />
 
       {/* ── WHAT WE DO ── */}
       <section className="py-24 bg-white border-b border-border">
