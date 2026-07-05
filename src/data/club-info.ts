@@ -5,9 +5,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 
-// ── TYPES ────────────────────────────────────────────────────────────────────
+// ── TYPES ────────────────────────────────────────────────────────────────
 
 import { eventGalleries } from "./event-galleries";
+import { sponsors } from "./sponsors";
+import { aboutGallery } from "./gallery";
+import { officers } from "./officers";
 
 export interface EventGalleryItem {
   image: string;
@@ -152,12 +155,12 @@ export const stats = [
 // grade is optional — leave as "" if not applicable
 
 export const leadership = [
-  { role: "President",                  name: "Katie Nyguen",   grade: "12", image: "/photos/officers/katie-nyguen.jpg" },
-  { role: "Vice President",             name: "Marlow Brink",   grade: "11", image: "/photos/officers/marlow-brink.jpg" },
-  { role: "President Elect",            name: "Brodie Webb",    grade: "11", image: "/photos/officers/brodie-webb.jpg" },
-  { role: "Secretary",                  name: "Preet Panchal",  grade: "12", image: "/photos/officers/preet-panchal.jpg" },
-  { role: "Treasurer",                  name: "Kanish Munjaal", grade: "12", image: "/photos/officers/kanish-munjaal.jpg" },
-  { role: "Community Outreach Officer", name: "Alaina Tedrow",  grade: "12", image: "/photos/officers/alaina-tedrow.jpg" },
+  { role: "President",                  name: "Katie Nyguen",   grade: "12", image: "/photos/officers/treasurer/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png" },
+  { role: "Vice President",             name: "Marlow Brink",   grade: "11", image: "/photos/officers/treasurer/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png" },
+  { role: "President Elect",            name: "Brodie Webb",    grade: "11", image: "/photos/officers/treasurer/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png" },
+  { role: "Secretary",                  name: "Preet Panchal",  grade: "12", image: "/photos/officers/treasurer/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png" },
+  { role: "Treasurer",                  name: "Kanish Munjaal", grade: "12", image: "/photos/officers/treasurer/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png" },
+  { role: "Community Outreach Officer", name: "Alaina Tedrow",  grade: "12", image: "/photos/officers/treasurer/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png" },
 ];
 
 // ── UPCOMING EVENTS ──────────────────────────────────────────────────────────
@@ -310,60 +313,7 @@ export const upcomingEvents = rawEvents.map((e, i) => ({
   isNext: i === nextIdx,
 }));
 
-
-// ── SPONSORS ──────────────────────────────────────────────────────────────────
-
-export const sponsors = [
-  { tier: "Gold",   name: "Greenwood Medical Group", desc: "Platinum partner since 2022",           logo: "/photos/sponsors/greenwood-medical.png" },
-  { tier: "Silver", name: "INDY STEM Solutions",     desc: "Supporting STEM education regionally",  logo: "/photos/sponsors/indy-stem.png" },
-  { tier: "Silver", name: "Center Grove PTO",        desc: "Community partner",                     logo: "/photos/sponsors/center-grove-pto.png" },
-];
-
-// ── GALLERY ───────────────────────────────────────────────────────────────────
-// aspect: "aspect-[16/9]" | "aspect-[3/4]" | "aspect-square"
-// shade: fallback background color shown while image loads or if image is missing
-
-export const aboutGallery = [
-  {
-    label: "Lab Night 2024",
-    sublabel: "CGES Gymnasium",
-    aspect: "aspect-[16/9]" as const,
-    shade: "#c8102e",
-    image: "/photos/gallery/lab-night-2024.jpg",
-  },
-  {
-    label: "Elementary Outreach",
-    sublabel: "White River Elementary",
-    aspect: "aspect-[3/4]" as const,
-    shade: "#a50e26",
-    image: "/photos/gallery/elementary-outreach.jpg",
-  },
-  {
-    label: "Peer Tutoring",
-    sublabel: "Biology & Chemistry",
-    aspect: "aspect-square" as const,
-    shade: "#111111",
-    image: "/photos/gallery/peer-tutoring.jpg",
-  },
-  {
-    label: "Outreach Prep",
-    sublabel: "Station setup — March 2024",
-    aspect: "aspect-[16/9]" as const,
-    shade: "#333333",
-    image: "/photos/gallery/outreach-prep.jpg",
-  },
-  {
-    label: "Award Ceremony",
-    sublabel: "Chapter of Excellence 2024",
-    aspect: "aspect-[3/4]" as const,
-    shade: "#e8535e",
-    image: "/photos/gallery/award-ceremony.jpg",
-  },
-  {
-    label: "Induction Night",
-    sublabel: "23 new members — Fall 2024",
-    aspect: "aspect-square" as const,
-    shade: "#222222",
-    image: "/photos/gallery/induction-night.jpg",
-  },
-];
+// Re-export generated data
+export { sponsors } from "./sponsors";
+export { officers } from "./officers";
+export { aboutGallery } from "./gallery";
