@@ -41,7 +41,7 @@ export function PhotoCarousel({ slides }: PhotoCarouselProps) {
         className="relative overflow-hidden bg-white border-b border-border"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        style={{ height: "50vh", maxHeight: "50vh" }}
+        style={{ height: "80vh", maxHeight: "80vh" }}
       >
         {/* Sliding track */}
         <div
