@@ -124,12 +124,6 @@ export default function HomePage() {
                       <p className="eyebrow text-white/60">{nextEvent.month} {nextEvent.year}</p>
                     </div>
                   </div>
-                  <div className="mt-8">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/30 text-gold text-xs font-medium">
-                      <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                      Open for Volunteers
-                    </span>
-                  </div>
                 </div>
 
                 {/* Info panel */}
@@ -145,9 +139,6 @@ export default function HomePage() {
                       {[
                         { icon: Calendar, text: `${nextEvent.day} ${nextEvent.month}, ${nextEvent.year} · ${nextEvent.time}` },
                         { icon: MapPin, text: nextEvent.location },
-                        ...(nextEvent.volunteers
-                          ? [{ icon: Users, text: nextEvent.volunteers }]
-                          : []),
                       ].map((item) => (
                         <p
                           key={item.text}

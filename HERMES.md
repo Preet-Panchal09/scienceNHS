@@ -12,12 +12,16 @@
 **Root:** `C:\Users\Preet\ScienceNHSDonorPlatform`  
 **Stack:** Next.js (TypeScript), npm, Git  
 **Branch:** `master` → `origin/master`  
-**Recent work:** Dynamic event detail pages, gallery/photo carousel, club data layer, visual refresh, real SNHS content
+**Recent work:** Dynamic event pages, gallery/photo carousel, club data layer, visual refresh, real SNHS content, event filtering by school year with upcoming/past events, gallery placeholder for empty galleries, back to events link on event details  
 
 **Key files:**
 - `package.json`, `tsconfig.json` — project config
 - `AGENTS.md` — agent rules (see above)
 - `HERMES.md` — this file (my persistent memory)
+- `.\src\app\events\events-client.tsx` — client component for events tabbed interface with school year filtering and upcoming/past events
+- `.\src\app\events\[id]\page.tsx` — event detail page with gallery placeholder for empty galleries
+- `.\\src\\app\\events\\events-client.tsx` — client component for events tabbed interface with school year filtering and upcoming/past events
+- `.\\src\\app\\events\\[id]\\page.tsx` — event detail page with gallery placeholder for empty galleries
 
 ---
 
@@ -51,6 +55,7 @@
 - **Python:** 3.11.15 (`python`), pip → python3.14, uv available
 - **Node:** via npm (Next.js project)
 - **Hermes profile:** `default` (skills/plugins/cron/memories in `~/.hermes/profiles/default/`)
+- **File Paths:** Use relative paths from the current working directory (e.g., `.\\src\\app\\events\\page.tsx`) for all file operations
 
 ---
 

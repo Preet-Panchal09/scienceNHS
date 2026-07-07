@@ -1,16 +1,16 @@
-# Graph Report - ScienceNHSDonorPlatform  (2026-07-02)
+# Graph Report - ScienceNHSDonorPlatform  (2026-07-06)
 
 ## Corpus Check
-- 33 files · ~13,603 words
+- 38 files · ~3,317,878 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 330 nodes · 448 edges · 25 communities (17 shown, 8 thin omitted)
+- 357 nodes · 470 edges · 27 communities (19 shown, 8 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 17 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0f0d89dd`
+- Built from commit: `d3110c89`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,6 +20,8 @@
 - [[_COMMUNITY_Visual Contrast Injected Analysis|Visual Contrast Injected Analysis]]
 - [[_COMMUNITY_Browser URL Detection & Findings|Browser URL Detection & Findings]]
 - [[_COMMUNITY_Live Insert Session UI|Live Insert Session UI]]
+- [[_COMMUNITY_Community 5|Community 5]]
+- [[_COMMUNITY_Community 6|Community 6]]
 - [[_COMMUNITY_Live Mode Reference Docs|Live Mode Reference Docs]]
 - [[_COMMUNITY_Impeccable Skill Core Concepts|Impeccable Skill Core Concepts]]
 - [[_COMMUNITY_Package Dependencies|Package Dependencies]]
@@ -46,12 +48,12 @@
 2. `Impeccable Skill` - 20 edges
 3. `compilerOptions` - 16 edges
 4. `HERMES.md — Persistent Context for Hermes Agent` - 13 edges
-5. `Nav()` - 9 edges
-6. `Live Editing Mode` - 9 edges
-7. `Footer()` - 8 edges
-8. `Craft Flow Reference` - 8 edges
-9. `clubInfo` - 7 edges
-10. `Polish Reference` - 7 edges
+5. `Live Editing Mode` - 9 edges
+6. `Craft Flow Reference` - 8 edges
+7. `Nav()` - 7 edges
+8. `clubInfo` - 7 edges
+9. `Polish Reference` - 7 edges
+10. `Typeset Reference` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Next.js Agent Rules (AGENTS.md)` --conceptually_related_to--> `ScienceNHSDonorPlatform Next.js Project`  [INFERRED]
@@ -76,7 +78,7 @@
 - **Impeccable Sub-command to Polish Pipeline** — reference_onboard_onboarding, reference_optimize_performance_optimization, reference_quieter_quieter, reference_typeset_typeset, reference_polish_polish [EXTRACTED 0.95]
 - **Design System Color Strategy Triad** — reference_shape_color_strategy, reference_product_restrained_color, reference_quieter_color_restraint [INFERRED 0.85]
 
-## Communities (25 total, 8 thin omitted)
+## Communities (27 total, 8 thin omitted)
 
 ### Community 0 - "Live Browser State Management"
 Cohesion: 0.12
@@ -87,28 +89,36 @@ Cohesion: 0.17
 Nodes (16): Carbonize Accept Flow, CSP Patch for Live Mode, Departure Mode, Hot Module Replacement (HMR), Identity Lock, Live Editing Mode, Live Mode Parameters, Poll Loop (+8 more)
 
 ### Community 2 - "Visual Contrast Injected Analysis"
-Cohesion: 0.25
-Nodes (9): Core Web Vitals, Layout Thrashing Prevention, Performance Optimization Reference, Virtual Scrolling, Wow / Removal / Device Test, Overdrive Mode Reference, Progressive Enhancement Principle, View Transitions API (+1 more)
+Cohesion: 0.27
+Nodes (10): aspectFromFile(), extensionOf(), gallery, galleryDir, imageExtensions, labelFromFile(), loadExistingGallery(), outputFile (+2 more)
 
 ### Community 3 - "Browser URL Detection & Findings"
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
+### Community 5 - "Community 5"
+Cohesion: 0.27
+Nodes (10): aspectFromFile(), extensionOf(), gallery, galleryDir, imageExtensions, labelFromFile(), loadExistingGallery(), outputFile (+2 more)
+
+### Community 6 - "Community 6"
+Cohesion: 0.25
+Nodes (6): eventsDir, galleries, imageExtensions, outputFile, readGallery(), titleFromFolder()
+
 ### Community 11 - "Live Mode Reference Docs"
-Cohesion: 0.09
-Nodes (24): Empty State Design Patterns, Onboarding UX Reference, Progressive Disclosure, Time to Value Principle, Design System Alignment, Information Architecture & Flow, Complete Interaction States, Polish Reference (+16 more)
+Cohesion: 0.07
+Nodes (33): Empty State Design Patterns, Onboarding UX Reference, Progressive Disclosure, Time to Value Principle, Core Web Vitals, Layout Thrashing Prevention, Performance Optimization Reference, Virtual Scrolling (+25 more)
 
 ### Community 18 - "Impeccable Skill Core Concepts"
 Cohesion: 0.07
 Nodes (40): Absolute Design Bans, AI Slop Test Principle, Color Strategy System, Impeccable Skill, Adapt Command, Responsive Design Reference, Animate Command, Reduced Motion Accessibility (+32 more)
 
 ### Community 33 - "Package Dependencies"
-Cohesion: 0.07
-Nodes (29): dependencies, @base-ui/react, class-variance-authority, clsx, lucide-react, next, react, react-dom (+21 more)
+Cohesion: 0.06
+Nodes (30): dependencies, @base-ui/react, class-variance-authority, clsx, image-size, lucide-react, next, react (+22 more)
 
 ### Community 40 - "SNHS Homepage & Donate"
 Cohesion: 0.06
-Nodes (45): achievements, gallery, leadership, metadata, volunteerRoles, pillars, stats, Footer() (+37 more)
+Nodes (38): achievements, gallery, leadership, metadata, volunteerRoles, pillars, stats, Footer() (+30 more)
 
 ### Community 42 - "Component Aliases Index"
 Cohesion: 0.09
@@ -147,7 +157,7 @@ Cohesion: 0.67
 Nodes (3): Next.js Agent Rules (AGENTS.md), CLAUDE.md Project Config, ScienceNHSDonorPlatform Next.js Project
 
 ## Knowledge Gaps
-- **163 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+158 more)
+- **171 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `config` (+166 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -155,16 +165,16 @@ Nodes (3): Next.js Agent Rules (AGENTS.md), CLAUDE.md Project Config, ScienceNHS
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `cn()` connect `Shadcn UI Utilities` to `SNHS Homepage & Donate`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
-- **Why does `Polish Reference` connect `Live Mode Reference Docs` to `CSS Rule Validation Checks`, `Visual Contrast Injected Analysis`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Why does `Nav()` connect `SNHS Homepage & Donate` to `Shadcn UI Utilities`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Why does `Polish Reference` connect `Live Mode Reference Docs` to `CSS Rule Validation Checks`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _168 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _176 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Live Browser State Management` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
 - **Should `Live Mode Reference Docs` be split into smaller, more focused modules?**
-  _Cohesion score 0.09057971014492754 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06628787878787878 - nodes in this community are weakly interconnected._
 - **Should `Impeccable Skill Core Concepts` be split into smaller, more focused modules?**
   _Cohesion score 0.07179487179487179 - nodes in this community are weakly interconnected._
+- **Should `Package Dependencies` be split into smaller, more focused modules?**
+  _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._

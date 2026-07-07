@@ -6,7 +6,7 @@ import { ArrowLeft, Calendar, MapPin, Clock, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { rawEvents } from "@/data/club-info";
 import { PhotoCarousel } from "@/components/photo-carousel";
-import { VolunteerForm } from "@/components/volunteer-form";
+
 
 // Icon component map for dynamic icons
 const iconMap: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
@@ -121,15 +121,7 @@ export default async function EventDetailPage({ params }: PageProps) {
               ))}
             </div>
 
-            {event.volunteerForm && (
-              <Link
-                href="#volunteer"
-                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-semibold transition-all duration-150 hover:bg-red-700"
-              >
-                Sign Up to Volunteer
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-            )}
+
           </div>
         </div>
       </section>
@@ -294,63 +286,7 @@ export default async function EventDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* ── VOLUNTEER SIGNUP ── */}
-      {event.volunteerForm && (
-        <section id="volunteer" className="py-20 bg-muted">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-20 items-start">
-              {/* Left: info */}
-              <div>
-                <p className="eyebrow text-muted-foreground mb-3">Sign Up</p>
-                <h2 className="display text-[1.9rem] text-ink mb-5">
-                  Volunteer for<br />{event.name}
-                </h2>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-8">
-                  SNHS needs volunteers for this event. All current CGHS students are eligible
-                  — no science background required. We provide all materials, training, and a
-                  pre-event walkthrough.
-                </p>
 
-                <div className="space-y-4">
-                  {[
-                    {
-                      title: "Training Provided",
-                      desc: "Pre-event training session provided before the event.",
-                    },
-                    {
-                      title: "All Materials Supplied",
-                      desc: "SNHS provides every supply for your assigned station.",
-                    },
-                    {
-                      title: "Service Hours",
-                      desc: "Counts toward community service requirements.",
-                    },
-                  ].map((item) => (
-                    <div key={item.title} className="flex gap-4 p-4 bg-white rounded-lg border border-border">
-                      <div className="h-5 w-5 rounded-full bg-green-ghost border border-green-pale flex items-center justify-center shrink-0 mt-0.5">
-                        <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-medium text-ink mb-0.5">{item.title}</p>
-                        <p className="text-xs text-muted-foreground">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right: form */}
-              <div className="bg-white border border-border rounded-lg p-5 sm:p-7 lg:p-8">
-                <p className="font-medium text-ink mb-1">Register Your Interest</p>
-                <p className="text-xs text-muted-foreground mb-6">
-                  An SNHS officer will confirm your spot and station assignment.
-                </p>
-                <VolunteerForm />
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ── CONTENT (fallback for events without rich data) ── */}
       {!event.activities && !event.goals && !event.impact && !event.timeline && (
@@ -397,32 +333,39 @@ export default async function EventDetailPage({ params }: PageProps) {
       )}
 
       {/* ── GALLERY ── */}
-      <section className="py-16 lg:py-24 bg-paper">
-        <div className="mb-12 px-6">
-          <h2 className="display text-3xl text-ink text-center">Event Gallery</h2>
-        </div>
-        <PhotoCarousel slides={event.gallery || []} />
-      </section>
+            <section className="py-16 lg:py-24 bg-paper">
+              <div className="mb-12 px-6">
+                <h2 className="display text-3xl text-ink text-center">Event Gallery</h2>
+              </div>
+              {event.gallery && event.gallery.length > 0 ? (
+                <PhotoCarousel slides={event.gallery || []} />
+              ) : (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <div className="w-20 h-20 mx-auto mb-4 flex items-center justify-center rounded-full border-2 border-dashed border-border">
+                    <svg className="h-8 w-8 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m2 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p className="text-xl text-muted-foreground mb-2">Coming Soon</p>
+                  <p className="text-muted-foreground max-w-md">
+                    Photos from this event will be available here soon. Please check back after the event!
+                  </p>
+                </div>
+              )}
+            </section>
 
       {/* ── BACK NAV ── */}
-      <section className="py-12 border-t border-border bg-paper">
-        <div className="mx-auto max-w-7xl px-6 flex flex-wrap gap-3">
-          <Link
-                      href="/clubs"
-                      className="inline-flex items-center gap-2 h-9 px-4 rounded-md border border-border text-sm text-foreground transition-all hover:bg-muted"
-                    >
-                      <ArrowLeft className="h-4 w-4" />
-                      Back to SNHS
-                    </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 h-9 px-4 rounded-md text-sm text-muted-foreground transition-all hover:text-foreground"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            ClubConnect Home
-          </Link>
-        </div>
-      </section>
+            <section className="py-12 border-t border-border bg-paper">
+              <div className="mx-auto max-w-7xl px-6 flex flex-wrap gap-3">
+                <Link
+                  href="/events"
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-md border border-border text-sm text-foreground transition-all hover:bg-muted"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Back to Events
+                </Link>
+              </div>
+            </section>
 
       <Footer />
     </>

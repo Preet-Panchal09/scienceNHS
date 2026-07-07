@@ -447,10 +447,19 @@
       "norm_label": "clsx"
     },
     {
-      "label": "lucide-react",
+      "label": "image-size",
       "file_type": "code",
       "source_file": "package.json",
       "source_location": "L16",
+      "id": "package_dependencies_image_size",
+      "community": 33,
+      "norm_label": "image-size"
+    },
+    {
+      "label": "lucide-react",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L17",
       "id": "package_dependencies_lucide_react",
       "community": 33,
       "norm_label": "lucide-react"
@@ -459,7 +468,7 @@
       "label": "next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L17",
+      "source_location": "L18",
       "id": "package_dependencies_next",
       "community": 33,
       "norm_label": "next"
@@ -468,7 +477,7 @@
       "label": "react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L18",
+      "source_location": "L19",
       "id": "package_dependencies_react",
       "community": 33,
       "norm_label": "react"
@@ -477,7 +486,7 @@
       "label": "react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L19",
+      "source_location": "L20",
       "id": "package_dependencies_react_dom",
       "community": 33,
       "norm_label": "react-dom"
@@ -486,7 +495,7 @@
       "label": "shadcn",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L20",
+      "source_location": "L21",
       "id": "package_dependencies_shadcn",
       "community": 33,
       "norm_label": "shadcn"
@@ -495,7 +504,7 @@
       "label": "tailwind-merge",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L21",
+      "source_location": "L22",
       "id": "package_dependencies_tailwind_merge",
       "community": 33,
       "norm_label": "tailwind-merge"
@@ -504,7 +513,7 @@
       "label": "tw-animate-css",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L22",
+      "source_location": "L23",
       "id": "package_dependencies_tw_animate_css",
       "community": 33,
       "norm_label": "tw-animate-css"
@@ -513,7 +522,7 @@
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L24",
+      "source_location": "L25",
       "id": "package_devdependencies",
       "community": 33,
       "norm_label": "devdependencies"
@@ -522,7 +531,7 @@
       "label": "@tailwindcss/postcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L25",
+      "source_location": "L26",
       "id": "package_devdependencies_tailwindcss_postcss",
       "community": 33,
       "norm_label": "@tailwindcss/postcss"
@@ -531,7 +540,7 @@
       "label": "@types/node",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L26",
+      "source_location": "L27",
       "id": "package_devdependencies_types_node",
       "community": 33,
       "norm_label": "@types/node"
@@ -540,7 +549,7 @@
       "label": "@types/react",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L27",
+      "source_location": "L28",
       "id": "package_devdependencies_types_react",
       "community": 33,
       "norm_label": "@types/react"
@@ -549,7 +558,7 @@
       "label": "@types/react-dom",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L28",
+      "source_location": "L29",
       "id": "package_devdependencies_types_react_dom",
       "community": 33,
       "norm_label": "@types/react-dom"
@@ -558,7 +567,7 @@
       "label": "eslint",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L29",
+      "source_location": "L30",
       "id": "package_devdependencies_eslint",
       "community": 33,
       "norm_label": "eslint"
@@ -567,7 +576,7 @@
       "label": "eslint-config-next",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L30",
+      "source_location": "L31",
       "id": "package_devdependencies_eslint_config_next",
       "community": 33,
       "norm_label": "eslint-config-next"
@@ -576,7 +585,7 @@
       "label": "tailwindcss",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L31",
+      "source_location": "L32",
       "id": "package_devdependencies_tailwindcss",
       "community": 33,
       "norm_label": "tailwindcss"
@@ -585,7 +594,7 @@
       "label": "typescript",
       "file_type": "code",
       "source_file": "package.json",
-      "source_location": "L32",
+      "source_location": "L33",
       "id": "package_devdependencies_typescript",
       "community": 33,
       "norm_label": "typescript"
@@ -607,6 +616,285 @@
       "id": "postcss_config_config",
       "community": 91,
       "norm_label": "config"
+    },
+    {
+      "label": "generate-about-gallery.mjs",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L1",
+      "id": "scripts_generate_about_gallery",
+      "community": 2,
+      "norm_label": "generate-about-gallery.mjs"
+    },
+    {
+      "label": "galleryDir",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L5",
+      "id": "scripts_generate_about_gallery_gallerydir",
+      "community": 2,
+      "norm_label": "gallerydir"
+    },
+    {
+      "label": "outputFile",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L6",
+      "id": "scripts_generate_about_gallery_outputfile",
+      "community": 2,
+      "norm_label": "outputfile"
+    },
+    {
+      "label": "imageExtensions",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L7",
+      "id": "scripts_generate_about_gallery_imageextensions",
+      "community": 2,
+      "norm_label": "imageextensions"
+    },
+    {
+      "label": "extensionOf()",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L9",
+      "id": "scripts_generate_about_gallery_extensionof",
+      "community": 2,
+      "norm_label": "extensionof()"
+    },
+    {
+      "label": "labelFromFile()",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L14",
+      "id": "scripts_generate_about_gallery_labelfromfile",
+      "community": 2,
+      "norm_label": "labelfromfile()"
+    },
+    {
+      "label": "aspectFromFile()",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L22",
+      "id": "scripts_generate_about_gallery_aspectfromfile",
+      "community": 2,
+      "norm_label": "aspectfromfile()"
+    },
+    {
+      "label": "shadeFromFile()",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L35",
+      "id": "scripts_generate_about_gallery_shadefromfile",
+      "community": 2,
+      "norm_label": "shadefromfile()"
+    },
+    {
+      "label": "loadExistingGallery()",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L46",
+      "id": "scripts_generate_about_gallery_loadexistinggallery",
+      "community": 2,
+      "norm_label": "loadexistinggallery()"
+    },
+    {
+      "label": "readGallery()",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L74",
+      "id": "scripts_generate_about_gallery_readgallery",
+      "community": 2,
+      "norm_label": "readgallery()"
+    },
+    {
+      "label": "gallery",
+      "file_type": "code",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L110",
+      "id": "scripts_generate_about_gallery_gallery",
+      "community": 2,
+      "norm_label": "gallery"
+    },
+    {
+      "label": "generate-event-galleries.mjs",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L1",
+      "id": "scripts_generate_event_galleries",
+      "community": 6,
+      "norm_label": "generate-event-galleries.mjs"
+    },
+    {
+      "label": "eventsDir",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L4",
+      "id": "scripts_generate_event_galleries_eventsdir",
+      "community": 6,
+      "norm_label": "eventsdir"
+    },
+    {
+      "label": "outputFile",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L5",
+      "id": "scripts_generate_event_galleries_outputfile",
+      "community": 6,
+      "norm_label": "outputfile"
+    },
+    {
+      "label": "imageExtensions",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L6",
+      "id": "scripts_generate_event_galleries_imageextensions",
+      "community": 6,
+      "norm_label": "imageextensions"
+    },
+    {
+      "label": "extensionOf()",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L8",
+      "id": "scripts_generate_event_galleries_extensionof",
+      "community": 6,
+      "norm_label": "extensionof()"
+    },
+    {
+      "label": "titleFromFolder()",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L13",
+      "id": "scripts_generate_event_galleries_titlefromfolder",
+      "community": 6,
+      "norm_label": "titlefromfolder()"
+    },
+    {
+      "label": "naturalCompare()",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L19",
+      "id": "scripts_generate_event_galleries_naturalcompare",
+      "community": 6,
+      "norm_label": "naturalcompare()"
+    },
+    {
+      "label": "readGallery()",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L23",
+      "id": "scripts_generate_event_galleries_readgallery",
+      "community": 6,
+      "norm_label": "readgallery()"
+    },
+    {
+      "label": "galleries",
+      "file_type": "code",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L47",
+      "id": "scripts_generate_event_galleries_galleries",
+      "community": 6,
+      "norm_label": "galleries"
+    },
+    {
+      "label": "generate-home-gallery.mjs",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L1",
+      "id": "scripts_generate_home_gallery",
+      "community": 5,
+      "norm_label": "generate-home-gallery.mjs"
+    },
+    {
+      "label": "galleryDir",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L4",
+      "id": "scripts_generate_home_gallery_gallerydir",
+      "community": 5,
+      "norm_label": "gallerydir"
+    },
+    {
+      "label": "outputFile",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L5",
+      "id": "scripts_generate_home_gallery_outputfile",
+      "community": 5,
+      "norm_label": "outputfile"
+    },
+    {
+      "label": "imageExtensions",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L6",
+      "id": "scripts_generate_home_gallery_imageextensions",
+      "community": 5,
+      "norm_label": "imageextensions"
+    },
+    {
+      "label": "extensionOf()",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L8",
+      "id": "scripts_generate_home_gallery_extensionof",
+      "community": 5,
+      "norm_label": "extensionof()"
+    },
+    {
+      "label": "labelFromFile()",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L13",
+      "id": "scripts_generate_home_gallery_labelfromfile",
+      "community": 5,
+      "norm_label": "labelfromfile()"
+    },
+    {
+      "label": "aspectFromFile()",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L20",
+      "id": "scripts_generate_home_gallery_aspectfromfile",
+      "community": 5,
+      "norm_label": "aspectfromfile()"
+    },
+    {
+      "label": "shadeFromFile()",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L27",
+      "id": "scripts_generate_home_gallery_shadefromfile",
+      "community": 5,
+      "norm_label": "shadefromfile()"
+    },
+    {
+      "label": "loadExistingGallery()",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L38",
+      "id": "scripts_generate_home_gallery_loadexistinggallery",
+      "community": 5,
+      "norm_label": "loadexistinggallery()"
+    },
+    {
+      "label": "readGallery()",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L66",
+      "id": "scripts_generate_home_gallery_readgallery",
+      "community": 5,
+      "norm_label": "readgallery()"
+    },
+    {
+      "label": "gallery",
+      "file_type": "code",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L100",
+      "id": "scripts_generate_home_gallery_gallery",
+      "community": 5,
+      "norm_label": "gallery"
     },
     {
       "label": "page.tsx",
@@ -634,33 +922,6 @@
       "id": "about_page_aboutpage",
       "community": 40,
       "norm_label": "aboutpage()"
-    },
-    {
-      "label": "page.tsx",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L1",
-      "id": "snhs_page",
-      "community": 40,
-      "norm_label": "page.tsx"
-    },
-    {
-      "label": "metadata",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L24",
-      "id": "snhs_page_metadata",
-      "community": 40,
-      "norm_label": "metadata"
-    },
-    {
-      "label": "SNHSPage()",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L30",
-      "id": "snhs_page_snhspage",
-      "community": 40,
-      "norm_label": "snhspage()"
     },
     {
       "label": "page.tsx",
@@ -726,10 +987,19 @@
       "norm_label": "page.tsx"
     },
     {
+      "label": "iconMap",
+      "file_type": "code",
+      "source_file": "src/app/events/[id]/page.tsx",
+      "source_location": "L12",
+      "id": "id_page_iconmap",
+      "community": 40,
+      "norm_label": "iconmap"
+    },
+    {
       "label": "PageProps",
       "file_type": "code",
       "source_file": "src/app/events/[id]/page.tsx",
-      "source_location": "L10",
+      "source_location": "L29",
       "id": "id_page_pageprops",
       "community": 40,
       "norm_label": "pageprops"
@@ -738,7 +1008,7 @@
       "label": "generateMetadata()",
       "file_type": "code",
       "source_file": "src/app/events/[id]/page.tsx",
-      "source_location": "L14",
+      "source_location": "L33",
       "id": "id_page_generatemetadata",
       "community": 40,
       "norm_label": "generatemetadata()"
@@ -747,73 +1017,37 @@
       "label": "EventDetailPage()",
       "file_type": "code",
       "source_file": "src/app/events/[id]/page.tsx",
-      "source_location": "L30",
+      "source_location": "L49",
       "id": "id_page_eventdetailpage",
       "community": 40,
       "norm_label": "eventdetailpage()"
     },
     {
-      "label": "page.tsx",
+      "label": "events-client.tsx",
       "file_type": "code",
-      "source_file": "src/app/events/lab-night/page.tsx",
+      "source_file": "src/app/events/events-client.tsx",
       "source_location": "L1",
-      "id": "lab_night_page",
+      "id": "events_events_client",
       "community": 40,
-      "norm_label": "page.tsx"
+      "norm_label": "events-client.tsx"
     },
     {
-      "label": "metadata",
+      "label": "formatSchoolYear()",
       "file_type": "code",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L23",
-      "id": "lab_night_page_metadata",
+      "source_file": "src/app/events/events-client.tsx",
+      "source_location": "L11",
+      "id": "events_events_client_formatschoolyear",
       "community": 40,
-      "norm_label": "metadata"
+      "norm_label": "formatschoolyear()"
     },
     {
-      "label": "activities",
+      "label": "EventsClient()",
       "file_type": "code",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L29",
-      "id": "lab_night_page_activities",
+      "source_file": "src/app/events/events-client.tsx",
+      "source_location": "L17",
+      "id": "events_events_client_eventsclient",
       "community": 40,
-      "norm_label": "activities"
-    },
-    {
-      "label": "goals",
-      "file_type": "code",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L87",
-      "id": "lab_night_page_goals",
-      "community": 40,
-      "norm_label": "goals"
-    },
-    {
-      "label": "impact",
-      "file_type": "code",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L105",
-      "id": "lab_night_page_impact",
-      "community": 40,
-      "norm_label": "impact"
-    },
-    {
-      "label": "timeline",
-      "file_type": "code",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L112",
-      "id": "lab_night_page_timeline",
-      "community": 40,
-      "norm_label": "timeline"
-    },
-    {
-      "label": "LabNightPage()",
-      "file_type": "code",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L121",
-      "id": "lab_night_page_labnightpage",
-      "community": 40,
-      "norm_label": "labnightpage()"
+      "norm_label": "eventsclient()"
     },
     {
       "label": "page.tsx",
@@ -828,7 +1062,7 @@
       "label": "metadata",
       "file_type": "code",
       "source_file": "src/app/events/page.tsx",
-      "source_location": "L8",
+      "source_location": "L6",
       "id": "events_page_metadata",
       "community": 40,
       "norm_label": "metadata"
@@ -837,7 +1071,7 @@
       "label": "EventsPage()",
       "file_type": "code",
       "source_file": "src/app/events/page.tsx",
-      "source_location": "L16",
+      "source_location": "L12",
       "id": "events_page_eventspage",
       "community": 40,
       "norm_label": "eventspage()"
@@ -900,7 +1134,7 @@
       "label": "pillars",
       "file_type": "code",
       "source_file": "src/app/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "id": "app_page_pillars",
       "community": 40,
       "norm_label": "pillars"
@@ -909,7 +1143,7 @@
       "label": "HomePage()",
       "file_type": "code",
       "source_file": "src/app/page.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "id": "app_page_homepage",
       "community": 40,
       "norm_label": "homepage()"
@@ -1338,31 +1572,13 @@
       "norm_label": "volunteer-form.tsx"
     },
     {
-      "label": "stations",
+      "label": "about-gallery.ts",
       "file_type": "code",
-      "source_file": "src/components/volunteer-form.tsx",
-      "source_location": "L9",
-      "id": "components_volunteer_form_stations",
-      "community": 48,
-      "norm_label": "stations"
-    },
-    {
-      "label": "grades",
-      "file_type": "code",
-      "source_file": "src/components/volunteer-form.tsx",
-      "source_location": "L18",
-      "id": "components_volunteer_form_grades",
-      "community": 48,
-      "norm_label": "grades"
-    },
-    {
-      "label": "VolunteerForm()",
-      "file_type": "code",
-      "source_file": "src/components/volunteer-form.tsx",
-      "source_location": "L20",
-      "id": "components_volunteer_form_volunteerform",
-      "community": 48,
-      "norm_label": "volunteerform()"
+      "source_file": "src/data/about-gallery.ts",
+      "source_location": "L1",
+      "id": "data_about_gallery",
+      "community": 40,
+      "norm_label": "about-gallery.ts"
     },
     {
       "label": "club-info.ts",
@@ -1377,7 +1593,7 @@
       "label": "EventGalleryItem",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L10",
+      "source_location": "L12",
       "id": "data_club_info_eventgalleryitem",
       "community": 40,
       "norm_label": "eventgalleryitem"
@@ -1386,16 +1602,52 @@
       "label": "Event",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L16",
+      "source_location": "L19",
       "id": "data_club_info_event",
       "community": 40,
       "norm_label": "event"
     },
     {
+      "label": "EventActivity",
+      "file_type": "code",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L67",
+      "id": "data_club_info_eventactivity",
+      "community": 40,
+      "norm_label": "eventactivity"
+    },
+    {
+      "label": "EventGoal",
+      "file_type": "code",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L78",
+      "id": "data_club_info_eventgoal",
+      "community": 40,
+      "norm_label": "eventgoal"
+    },
+    {
+      "label": "EventImpact",
+      "file_type": "code",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L84",
+      "id": "data_club_info_eventimpact",
+      "community": 40,
+      "norm_label": "eventimpact"
+    },
+    {
+      "label": "EventTimelineItem",
+      "file_type": "code",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L90",
+      "id": "data_club_info_eventtimelineitem",
+      "community": 40,
+      "norm_label": "eventtimelineitem"
+    },
+    {
       "label": "clubInfo",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L38",
+      "source_location": "L97",
       "id": "data_club_info_clubinfo",
       "community": 40,
       "norm_label": "clubinfo"
@@ -1404,7 +1656,7 @@
       "label": "fundraising",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L76",
+      "source_location": "L135",
       "id": "data_club_info_fundraising",
       "community": 40,
       "norm_label": "fundraising"
@@ -1413,7 +1665,7 @@
       "label": "stats",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L85",
+      "source_location": "L144",
       "id": "data_club_info_stats",
       "community": 40,
       "norm_label": "stats"
@@ -1422,7 +1674,7 @@
       "label": "leadership",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L95",
+      "source_location": "L154",
       "id": "data_club_info_leadership",
       "community": 40,
       "norm_label": "leadership"
@@ -1431,7 +1683,7 @@
       "label": "rawEvents",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L107",
+      "source_location": "L166",
       "id": "data_club_info_rawevents",
       "community": 40,
       "norm_label": "rawevents"
@@ -1440,7 +1692,7 @@
       "label": "now",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L199",
+      "source_location": "L302",
       "id": "data_club_info_now",
       "community": 40,
       "norm_label": "now"
@@ -1449,7 +1701,7 @@
       "label": "nextIdx",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L200",
+      "source_location": "L304",
       "id": "data_club_info_nextidx",
       "community": 40,
       "norm_label": "nextidx"
@@ -1458,28 +1710,28 @@
       "label": "upcomingEvents",
       "file_type": "code",
       "source_file": "src/data/club-info.ts",
-      "source_location": "L204",
+      "source_location": "L311",
       "id": "data_club_info_upcomingevents",
       "community": 40,
       "norm_label": "upcomingevents"
     },
     {
-      "label": "sponsors",
+      "label": "event-galleries.ts",
       "file_type": "code",
-      "source_file": "src/data/club-info.ts",
-      "source_location": "L212",
-      "id": "data_club_info_sponsors",
+      "source_file": "src/data/event-galleries.ts",
+      "source_location": "L1",
+      "id": "data_event_galleries",
       "community": 40,
-      "norm_label": "sponsors"
+      "norm_label": "event-galleries.ts"
     },
     {
-      "label": "aboutGallery",
+      "label": "home-gallery.ts",
       "file_type": "code",
-      "source_file": "src/data/club-info.ts",
-      "source_location": "L222",
-      "id": "data_club_info_aboutgallery",
+      "source_file": "src/data/home-gallery.ts",
+      "source_location": "L1",
+      "id": "data_home_gallery",
       "community": 40,
-      "norm_label": "aboutgallery"
+      "norm_label": "home-gallery.ts"
     },
     {
       "label": "utils.ts",
@@ -1728,7 +1980,7 @@
       "label": "My Operating Rules (from AGENTS.md)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L24",
+      "source_location": "L28",
       "id": "hermes_my_operating_rules_from_agents_md",
       "community": 0,
       "norm_label": "my operating rules (from agents.md)"
@@ -1737,7 +1989,7 @@
       "label": "Persistent Memory (what I should remember across sessions)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L31",
+      "source_location": "L35",
       "id": "hermes_persistent_memory_what_i_should_remember_across_sessions",
       "community": 0,
       "norm_label": "persistent memory (what i should remember across sessions)"
@@ -1746,7 +1998,7 @@
       "label": "User Preferences",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L33",
+      "source_location": "L37",
       "id": "hermes_user_preferences",
       "community": 0,
       "norm_label": "user preferences"
@@ -1755,7 +2007,7 @@
       "label": "Project Conventions (discovered so far)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L41",
+      "source_location": "L45",
       "id": "hermes_project_conventions_discovered_so_far",
       "community": 0,
       "norm_label": "project conventions (discovered so far)"
@@ -1764,7 +2016,7 @@
       "label": "Environment",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L48",
+      "source_location": "L52",
       "id": "hermes_environment",
       "community": 0,
       "norm_label": "environment"
@@ -1773,7 +2025,7 @@
       "label": "Skills Loaded (auto-loaded when relevant)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L57",
+      "source_location": "L62",
       "id": "hermes_skills_loaded_auto_loaded_when_relevant",
       "community": 0,
       "norm_label": "skills loaded (auto-loaded when relevant)"
@@ -1782,7 +2034,7 @@
       "label": "Session Continuity (what I track via session_search, not memory)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L79",
+      "source_location": "L84",
       "id": "hermes_session_continuity_what_i_track_via_session_search_not_memory",
       "community": 0,
       "norm_label": "session continuity (what i track via session_search, not memory)"
@@ -1791,7 +2043,7 @@
       "label": "Skills Authoring (if I create/update skills)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L89",
+      "source_location": "L94",
       "id": "hermes_skills_authoring_if_i_create_update_skills",
       "community": 0,
       "norm_label": "skills authoring (if i create/update skills)"
@@ -1800,7 +2052,7 @@
       "label": "Cron Jobs (if I schedule any)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L97",
+      "source_location": "L102",
       "id": "hermes_cron_jobs_if_i_schedule_any",
       "community": 0,
       "norm_label": "cron jobs (if i schedule any)"
@@ -1809,7 +2061,7 @@
       "label": "Delegation (delegate_task)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L105",
+      "source_location": "L110",
       "id": "hermes_delegation_delegate_task",
       "community": 0,
       "norm_label": "delegation (delegate_task)"
@@ -1818,7 +2070,7 @@
       "label": "Memory Management",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L114",
+      "source_location": "L119",
       "id": "hermes_memory_management",
       "community": 0,
       "norm_label": "memory management"
@@ -1827,7 +2079,7 @@
       "label": "Quick Reference Commands",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L122",
+      "source_location": "L127",
       "id": "hermes_quick_reference_commands",
       "community": 0,
       "norm_label": "quick reference commands"
@@ -1836,7 +2088,7 @@
       "label": "Notes for Future Sessions",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L145",
+      "source_location": "L150",
       "id": "hermes_notes_for_future_sessions",
       "community": 0,
       "norm_label": "notes for future sessions"
@@ -1845,7 +2097,7 @@
       "label": "Graphify Knowledge Graph (MANDATORY REFERENCE)",
       "file_type": "document",
       "source_file": "HERMES.md",
-      "source_location": "L152",
+      "source_location": "L157",
       "id": "hermes_graphify_knowledge_graph_mandatory_reference",
       "community": 0,
       "norm_label": "graphify knowledge graph (mandatory reference)"
@@ -1887,6 +2139,51 @@
       "norm_label": "deploy on vercel"
     },
     {
+      "label": "stations",
+      "file_type": "code",
+      "source_file": "src/components/volunteer-form.tsx",
+      "source_location": "L9",
+      "community": 48,
+      "norm_label": "stations",
+      "id": "components_volunteer_form_stations"
+    },
+    {
+      "label": "grades",
+      "file_type": "code",
+      "source_file": "src/components/volunteer-form.tsx",
+      "source_location": "L18",
+      "community": 48,
+      "norm_label": "grades",
+      "id": "components_volunteer_form_grades"
+    },
+    {
+      "label": "VolunteerForm()",
+      "file_type": "code",
+      "source_file": "src/components/volunteer-form.tsx",
+      "source_location": "L20",
+      "community": 48,
+      "norm_label": "volunteerform()",
+      "id": "components_volunteer_form_volunteerform"
+    },
+    {
+      "label": "sponsors",
+      "file_type": "code",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L212",
+      "community": 40,
+      "norm_label": "sponsors",
+      "id": "data_club_info_sponsors"
+    },
+    {
+      "label": "aboutGallery",
+      "file_type": "code",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L222",
+      "community": 40,
+      "norm_label": "aboutgallery",
+      "id": "data_club_info_aboutgallery"
+    },
+    {
       "label": "leadership",
       "file_type": "code",
       "source_file": "src/app/about/page.tsx",
@@ -1925,66 +2222,6 @@
       "community": 40,
       "norm_label": "volunteerroles",
       "id": "about_page_volunteerroles"
-    },
-    {
-      "label": "leadership",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L23",
-      "_origin": "ast",
-      "community": 40,
-      "norm_label": "leadership",
-      "id": "snhs_page_leadership"
-    },
-    {
-      "label": "upcomingEvents",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L32",
-      "_origin": "ast",
-      "community": 40,
-      "norm_label": "upcomingevents",
-      "id": "snhs_page_upcomingevents"
-    },
-    {
-      "label": "galleryItems",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L57",
-      "_origin": "ast",
-      "community": 40,
-      "norm_label": "galleryitems",
-      "id": "snhs_page_galleryitems"
-    },
-    {
-      "label": "achievements",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L96",
-      "_origin": "ast",
-      "community": 40,
-      "norm_label": "achievements",
-      "id": "snhs_page_achievements"
-    },
-    {
-      "label": "volunteerRoles",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L104",
-      "_origin": "ast",
-      "community": 40,
-      "norm_label": "volunteerroles",
-      "id": "snhs_page_volunteerroles"
-    },
-    {
-      "label": "sponsors",
-      "file_type": "code",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L131",
-      "_origin": "ast",
-      "community": 40,
-      "norm_label": "sponsors",
-      "id": "snhs_page_sponsors"
     },
     {
       "label": "upcoming",
@@ -2757,7 +2994,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "performance optimization reference",
       "id": "reference_optimize_performance_optimization"
     },
@@ -2770,7 +3007,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "core web vitals",
       "id": "reference_optimize_core_web_vitals"
     },
@@ -2783,7 +3020,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "layout thrashing prevention",
       "id": "reference_optimize_layout_thrashing"
     },
@@ -2796,7 +3033,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "virtual scrolling",
       "id": "reference_optimize_virtual_scrolling"
     },
@@ -2809,7 +3046,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "overdrive mode reference",
       "id": "reference_overdrive_overdrive"
     },
@@ -2822,7 +3059,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "view transitions api",
       "id": "reference_overdrive_view_transitions"
     },
@@ -2835,7 +3072,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "webgl / webgpu rendering",
       "id": "reference_overdrive_webgl_webgpu"
     },
@@ -2849,7 +3086,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Every overdrive technique must degrade gracefully; the experience without the enhancement must still be good. Non-negotiable because bleeding-edge APIs have limited browser support.",
-      "community": 2,
+      "community": 11,
       "norm_label": "progressive enhancement principle",
       "id": "reference_overdrive_progressive_enhancement"
     },
@@ -2862,7 +3099,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 11,
       "norm_label": "wow / removal / device test",
       "id": "reference_overdrive_extraordinary_test"
     },
@@ -3899,6 +4136,16 @@
       "source_file": "package.json",
       "source_location": "L16",
       "weight": 1.0,
+      "source": "package_dependencies",
+      "target": "package_dependencies_image_size",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L16",
+      "weight": 1.0,
       "confidence_score": 1.0,
       "source": "package_dependencies",
       "target": "package_dependencies_lucide_react"
@@ -4066,6 +4313,407 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_aspectfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_extensionof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L110",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_gallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_gallerydir",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_imageextensions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_labelfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L46",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_loadexistinggallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_outputfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_readgallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L35",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery",
+      "target": "scripts_generate_about_gallery_shadefromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery_labelfromfile",
+      "target": "scripts_generate_about_gallery_extensionof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L95",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery_readgallery",
+      "target": "scripts_generate_about_gallery_labelfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L100",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery_readgallery",
+      "target": "scripts_generate_about_gallery_aspectfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery_readgallery",
+      "target": "scripts_generate_about_gallery_shadefromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-about-gallery.mjs",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "scripts_generate_about_gallery_readgallery",
+      "target": "scripts_generate_about_gallery_loadexistinggallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_eventsdir",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_extensionof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L47",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_galleries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_imageextensions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_naturalcompare",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_outputfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_readgallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries",
+      "target": "scripts_generate_event_galleries_titlefromfolder",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-event-galleries.mjs",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "scripts_generate_event_galleries_readgallery",
+      "target": "scripts_generate_event_galleries_titlefromfolder",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L20",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_aspectfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_extensionof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L100",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_gallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_gallerydir",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_imageextensions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_labelfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_loadexistinggallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_outputfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L66",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_readgallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L27",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery",
+      "target": "scripts_generate_home_gallery_shadefromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery_labelfromfile",
+      "target": "scripts_generate_home_gallery_extensionof",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery_readgallery",
+      "target": "scripts_generate_home_gallery_labelfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery_readgallery",
+      "target": "scripts_generate_home_gallery_aspectfromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery_readgallery",
+      "target": "scripts_generate_home_gallery_shadefromfile",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "scripts/generate-home-gallery.mjs",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "scripts_generate_home_gallery_readgallery",
+      "target": "scripts_generate_home_gallery_loadexistinggallery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "src/app/about/page.tsx",
       "source_location": "L66",
       "weight": 1.0,
@@ -4152,9 +4800,9 @@
       "source_file": "src/app/about/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "about_page",
-      "target": "components_gallery_grid",
-      "confidence_score": 1.0
+      "target": "components_gallery_grid"
     },
     {
       "relation": "imports",
@@ -4163,9 +4811,9 @@
       "source_file": "src/app/about/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "about_page",
-      "target": "components_gallery_grid_gallerygrid",
-      "confidence_score": 1.0
+      "target": "components_gallery_grid_gallerygrid"
     },
     {
       "relation": "imports_from",
@@ -4194,11 +4842,22 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/app/about/page.tsx",
-      "source_location": "L6",
+      "source_location": "L11",
       "weight": 1.0,
       "source": "about_page",
-      "target": "data_club_info",
+      "target": "data_about_gallery",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/about/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "about_page",
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -4207,9 +4866,9 @@
       "source_file": "src/app/about/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "about_page",
-      "target": "data_club_info_aboutgallery",
-      "confidence_score": 1.0
+      "target": "data_club_info_aboutgallery"
     },
     {
       "relation": "imports",
@@ -4218,9 +4877,9 @@
       "source_file": "src/app/about/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "about_page",
-      "target": "data_club_info_clubinfo",
-      "confidence_score": 1.0
+      "target": "data_club_info_clubinfo"
     },
     {
       "relation": "imports",
@@ -4229,9 +4888,9 @@
       "source_file": "src/app/about/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "about_page",
-      "target": "data_club_info_leadership",
-      "confidence_score": 1.0
+      "target": "data_club_info_leadership"
     },
     {
       "relation": "imports",
@@ -4240,232 +4899,9 @@
       "source_file": "src/app/about/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "about_page",
-      "target": "data_club_info_stats",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "components_footer"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "components_footer_footer"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "components_nav"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "components_nav_nav"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "snhs_page",
-      "target": "data_club_info",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "snhs_page",
-      "target": "data_club_info_clubinfo",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "snhs_page",
-      "target": "data_club_info_fundraising",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "snhs_page",
-      "target": "data_club_info_leadership",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "snhs_page",
-      "target": "data_club_info_sponsors",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "snhs_page",
-      "target": "data_club_info_stats",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L14",
-      "weight": 1.0,
-      "source": "snhs_page",
-      "target": "data_club_info_upcomingevents",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L96",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_achievements"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L57",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_galleryitems"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L23",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_leadership"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L17",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_metadata"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L137",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_snhspage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L131",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_sponsors"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L32",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_upcomingevents"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L104",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "snhs_page_volunteerroles"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "ui_progress"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/clubs/snhs/page.tsx",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "snhs_page",
-      "target": "ui_progress_progress"
+      "target": "data_club_info_stats"
     },
     {
       "relation": "imports_from",
@@ -4612,9 +5048,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "components_footer",
-      "confidence_score": 1.0
+      "target": "components_footer"
     },
     {
       "relation": "imports",
@@ -4623,9 +5059,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "components_footer_footer",
-      "confidence_score": 1.0
+      "target": "components_footer_footer"
     },
     {
       "relation": "imports_from",
@@ -4634,9 +5070,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "components_nav",
-      "confidence_score": 1.0
+      "target": "components_nav"
     },
     {
       "relation": "imports",
@@ -4645,9 +5081,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "components_nav_nav",
-      "confidence_score": 1.0
+      "target": "components_nav_nav"
     },
     {
       "relation": "imports_from",
@@ -4656,9 +5092,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "components_photo_carousel",
-      "confidence_score": 1.0
+      "target": "components_photo_carousel"
     },
     {
       "relation": "imports",
@@ -4667,9 +5103,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "components_photo_carousel_photocarousel",
-      "confidence_score": 1.0
+      "target": "components_photo_carousel_photocarousel"
     },
     {
       "relation": "imports_from",
@@ -4678,9 +5114,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "data_club_info",
-      "confidence_score": 1.0
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -4689,9 +5125,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "data_club_info_rawevents",
-      "confidence_score": 1.0
+      "target": "data_club_info_rawevents"
     },
     {
       "relation": "contains",
@@ -4699,9 +5135,9 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L30",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "id_page_eventdetailpage",
-      "confidence_score": 1.0
+      "target": "id_page_eventdetailpage"
     },
     {
       "relation": "contains",
@@ -4709,8 +5145,18 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "id_page_generatemetadata",
+      "target": "id_page_generatemetadata"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/[id]/page.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "id_page",
+      "target": "id_page_iconmap",
       "confidence_score": 1.0
     },
     {
@@ -4719,188 +5165,18 @@
       "source_file": "src/app/events/[id]/page.tsx",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "id_page",
-      "target": "id_page_pageprops",
-      "confidence_score": 1.0
+      "target": "id_page_pageprops"
     },
     {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L20",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "components_footer"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L20",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "components_footer_footer"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L19",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "components_nav"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L19",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "components_nav_nav"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L21",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "components_volunteer_form"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L21",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "components_volunteer_form_volunteerform"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L29",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "lab_night_page_activities"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L87",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "lab_night_page_goals"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L105",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "lab_night_page_impact"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L121",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "lab_night_page_labnightpage"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L23",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "lab_night_page_metadata"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/lab-night/page.tsx",
-      "source_location": "L112",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "lab_night_page",
-      "target": "lab_night_page_timeline"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/page.tsx",
+      "source_file": "src/app/events/events-client.tsx",
       "source_location": "L5",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "events_page",
-      "target": "components_footer"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/page.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "events_page",
-      "target": "components_footer_footer"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/page.tsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "events_page",
-      "target": "components_nav"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/page.tsx",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "events_page",
-      "target": "components_nav_nav"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/app/events/page.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "source": "events_page",
+      "source": "events_events_client",
       "target": "data_club_info",
       "confidence_score": 1.0
     },
@@ -4908,12 +5184,109 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/app/events/events-client.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "events_events_client",
+      "target": "data_club_info_clubinfo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/events-client.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "events_events_client",
+      "target": "data_club_info_rawevents",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/events-client.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "source": "events_events_client",
+      "target": "events_events_client_eventsclient",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/events-client.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "events_events_client",
+      "target": "events_events_client_formatschoolyear",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "events_page",
+      "target": "events_events_client",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "events_page",
+      "target": "components_footer"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "events_page",
+      "target": "components_footer_footer"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "events_page",
+      "target": "components_nav"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "events_page",
+      "target": "components_nav_nav"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "src/app/events/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "events_page",
-      "target": "data_club_info_clubinfo",
-      "confidence_score": 1.0
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -4922,9 +5295,20 @@
       "source_file": "src/app/events/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "events_page",
-      "target": "data_club_info_rawevents",
-      "confidence_score": 1.0
+      "target": "data_club_info_clubinfo"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/events/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "events_page",
+      "target": "data_club_info_rawevents"
     },
     {
       "relation": "contains",
@@ -5012,9 +5396,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_inter",
-      "confidence_score": 1.0
+      "target": "app_layout_inter"
     },
     {
       "relation": "contains",
@@ -5022,9 +5406,9 @@
       "source_file": "src/app/layout.tsx",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_layout",
-      "target": "app_layout_jetbrainsmono",
-      "confidence_score": 1.0
+      "target": "app_layout_jetbrainsmono"
     },
     {
       "relation": "contains",
@@ -5127,9 +5511,9 @@
       "source_file": "src/app/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "components_photo_carousel",
-      "confidence_score": 1.0
+      "target": "components_photo_carousel"
     },
     {
       "relation": "imports",
@@ -5138,9 +5522,9 @@
       "source_file": "src/app/page.tsx",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "components_photo_carousel_photocarousel",
-      "confidence_score": 1.0
+      "target": "components_photo_carousel_photocarousel"
     },
     {
       "relation": "imports_from",
@@ -5149,9 +5533,9 @@
       "source_file": "src/app/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "data_club_info",
-      "confidence_score": 1.0
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -5160,9 +5544,9 @@
       "source_file": "src/app/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "data_club_info_aboutgallery",
-      "confidence_score": 1.0
+      "target": "data_club_info_aboutgallery"
     },
     {
       "relation": "imports",
@@ -5171,9 +5555,9 @@
       "source_file": "src/app/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "data_club_info_clubinfo",
-      "confidence_score": 1.0
+      "target": "data_club_info_clubinfo"
     },
     {
       "relation": "imports",
@@ -5182,8 +5566,19 @@
       "source_file": "src/app/page.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "app_page",
-      "target": "data_club_info_upcomingevents",
+      "target": "data_club_info_upcomingevents"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/app/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "app_page",
+      "target": "data_home_gallery",
       "confidence_score": 1.0
     },
     {
@@ -5385,9 +5780,9 @@
       "source_file": "src/components/footer.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_footer",
-      "target": "data_club_info",
-      "confidence_score": 1.0
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -5396,9 +5791,9 @@
       "source_file": "src/components/footer.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_footer",
-      "target": "data_club_info_clubinfo",
-      "confidence_score": 1.0
+      "target": "data_club_info_clubinfo"
     },
     {
       "relation": "contains",
@@ -5406,9 +5801,9 @@
       "source_file": "src/components/gallery-grid.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_gallery_grid",
-      "target": "components_gallery_grid_extendedgalleryitem",
-      "confidence_score": 1.0
+      "target": "components_gallery_grid_extendedgalleryitem"
     },
     {
       "relation": "contains",
@@ -5416,9 +5811,9 @@
       "source_file": "src/components/gallery-grid.tsx",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_gallery_grid",
-      "target": "components_gallery_grid_gallerygrid",
-      "confidence_score": 1.0
+      "target": "components_gallery_grid_gallerygrid"
     },
     {
       "relation": "contains",
@@ -5426,9 +5821,9 @@
       "source_file": "src/components/gallery-grid.tsx",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_gallery_grid",
-      "target": "components_gallery_grid_gallerygridprops",
-      "confidence_score": 1.0
+      "target": "components_gallery_grid_gallerygridprops"
     },
     {
       "relation": "imports_from",
@@ -5437,9 +5832,9 @@
       "source_file": "src/components/gallery-grid.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_gallery_grid",
-      "target": "data_club_info",
-      "confidence_score": 1.0
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -5448,9 +5843,9 @@
       "source_file": "src/components/gallery-grid.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_gallery_grid",
-      "target": "data_club_info_eventgalleryitem",
-      "confidence_score": 1.0
+      "target": "data_club_info_eventgalleryitem"
     },
     {
       "relation": "inherits",
@@ -5459,9 +5854,9 @@
       "source_file": "src/components/gallery-grid.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_gallery_grid_extendedgalleryitem",
-      "target": "data_club_info_eventgalleryitem",
-      "confidence_score": 1.0
+      "target": "data_club_info_eventgalleryitem"
     },
     {
       "relation": "contains",
@@ -5490,9 +5885,9 @@
       "source_file": "src/components/nav.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_nav",
-      "target": "data_club_info",
-      "confidence_score": 1.0
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -5501,9 +5896,9 @@
       "source_file": "src/components/nav.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_nav",
-      "target": "data_club_info_clubinfo",
-      "confidence_score": 1.0
+      "target": "data_club_info_clubinfo"
     },
     {
       "relation": "imports_from",
@@ -5544,9 +5939,9 @@
       "source_file": "src/components/photo-carousel.tsx",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_photo_carousel",
-      "target": "components_photo_carousel_photocarousel",
-      "confidence_score": 1.0
+      "target": "components_photo_carousel_photocarousel"
     },
     {
       "relation": "contains",
@@ -5554,9 +5949,9 @@
       "source_file": "src/components/photo-carousel.tsx",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_photo_carousel",
-      "target": "components_photo_carousel_photocarouselprops",
-      "confidence_score": 1.0
+      "target": "components_photo_carousel_photocarouselprops"
     },
     {
       "relation": "contains",
@@ -5564,9 +5959,9 @@
       "source_file": "src/components/photo-carousel.tsx",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_photo_carousel",
-      "target": "components_photo_carousel_placeholder_colors",
-      "confidence_score": 1.0
+      "target": "components_photo_carousel_placeholder_colors"
     },
     {
       "relation": "imports_from",
@@ -5575,9 +5970,9 @@
       "source_file": "src/components/photo-carousel.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_photo_carousel",
-      "target": "data_club_info",
-      "confidence_score": 1.0
+      "target": "data_club_info"
     },
     {
       "relation": "imports",
@@ -5586,9 +5981,9 @@
       "source_file": "src/components/photo-carousel.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_photo_carousel",
-      "target": "data_club_info_eventgalleryitem",
-      "confidence_score": 1.0
+      "target": "data_club_info_eventgalleryitem"
     },
     {
       "relation": "references",
@@ -5597,9 +5992,9 @@
       "source_file": "src/components/photo-carousel.tsx",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "components_photo_carousel_photocarouselprops",
-      "target": "data_club_info_eventgalleryitem",
-      "confidence_score": 1.0
+      "target": "data_club_info_eventgalleryitem"
     },
     {
       "relation": "imports_from",
@@ -6251,25 +6646,14 @@
       "target": "lib_utils_cn"
     },
     {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/components/volunteer-form.tsx",
-      "source_location": "L91",
-      "weight": 1.0,
-      "source": "components_volunteer_form_volunteerform",
-      "target": "lib_utils_cn"
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/data/club-info.ts",
       "source_location": "L222",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_aboutgallery",
-      "confidence_score": 1.0
+      "target": "data_club_info_aboutgallery"
     },
     {
       "relation": "contains",
@@ -6277,9 +6661,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_clubinfo",
-      "confidence_score": 1.0
+      "target": "data_club_info_clubinfo"
     },
     {
       "relation": "contains",
@@ -6287,8 +6671,18 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_event",
+      "target": "data_club_info_event"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "data_club_info",
+      "target": "data_club_info_eventactivity",
       "confidence_score": 1.0
     },
     {
@@ -6297,8 +6691,38 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_eventgalleryitem",
+      "target": "data_club_info_eventgalleryitem"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "data_club_info",
+      "target": "data_club_info_eventgoal",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "data_club_info",
+      "target": "data_club_info_eventimpact",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "source": "data_club_info",
+      "target": "data_club_info_eventtimelineitem",
       "confidence_score": 1.0
     },
     {
@@ -6307,9 +6731,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L76",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_fundraising",
-      "confidence_score": 1.0
+      "target": "data_club_info_fundraising"
     },
     {
       "relation": "contains",
@@ -6317,9 +6741,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L95",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_leadership",
-      "confidence_score": 1.0
+      "target": "data_club_info_leadership"
     },
     {
       "relation": "contains",
@@ -6327,9 +6751,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L200",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_nextidx",
-      "confidence_score": 1.0
+      "target": "data_club_info_nextidx"
     },
     {
       "relation": "contains",
@@ -6337,9 +6761,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L199",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_now",
-      "confidence_score": 1.0
+      "target": "data_club_info_now"
     },
     {
       "relation": "contains",
@@ -6347,9 +6771,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L107",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_rawevents",
-      "confidence_score": 1.0
+      "target": "data_club_info_rawevents"
     },
     {
       "relation": "contains",
@@ -6357,9 +6781,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L212",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_sponsors",
-      "confidence_score": 1.0
+      "target": "data_club_info_sponsors"
     },
     {
       "relation": "contains",
@@ -6367,9 +6791,9 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L85",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_stats",
-      "confidence_score": 1.0
+      "target": "data_club_info_stats"
     },
     {
       "relation": "contains",
@@ -6377,8 +6801,30 @@
       "source_file": "src/data/club-info.ts",
       "source_location": "L204",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "data_club_info",
-      "target": "data_club_info_upcomingevents",
+      "target": "data_club_info_upcomingevents"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/data/club-info.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "data_club_info",
+      "target": "data_event_galleries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/data/event-galleries.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "data_event_galleries",
+      "target": "data_club_info_eventgalleryitem",
       "confidence_score": 1.0
     },
     {
@@ -6389,6 +6835,17 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "lib_utils",
+      "target": "lib_utils_cn"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/components/volunteer-form.tsx",
+      "source_location": "L91",
+      "weight": 1.0,
+      "source": "components_volunteer_form_volunteerform",
       "target": "lib_utils_cn"
     },
     {
@@ -6587,9 +7044,9 @@
       "source_file": "AGENTS.md",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "agents",
-      "target": "agents_this_is_not_the_next_js_you_know",
-      "confidence_score": 1.0
+      "target": "agents_this_is_not_the_next_js_you_know"
     },
     {
       "relation": "contains",
@@ -6597,9 +7054,9 @@
       "source_file": "HERMES.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes",
-      "target": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "confidence_score": 1.0
+      "target": "hermes_hermes_md_persistent_context_for_hermes_agent"
     },
     {
       "relation": "contains",
@@ -6607,9 +7064,9 @@
       "source_file": "HERMES.md",
       "source_location": "L97",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_cron_jobs_if_i_schedule_any",
-      "confidence_score": 1.0
+      "target": "hermes_cron_jobs_if_i_schedule_any"
     },
     {
       "relation": "contains",
@@ -6617,9 +7074,9 @@
       "source_file": "HERMES.md",
       "source_location": "L105",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_delegation_delegate_task",
-      "confidence_score": 1.0
+      "target": "hermes_delegation_delegate_task"
     },
     {
       "relation": "contains",
@@ -6627,9 +7084,9 @@
       "source_file": "HERMES.md",
       "source_location": "L152",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_graphify_knowledge_graph_mandatory_reference",
-      "confidence_score": 1.0
+      "target": "hermes_graphify_knowledge_graph_mandatory_reference"
     },
     {
       "relation": "contains",
@@ -6637,9 +7094,9 @@
       "source_file": "HERMES.md",
       "source_location": "L114",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_memory_management",
-      "confidence_score": 1.0
+      "target": "hermes_memory_management"
     },
     {
       "relation": "contains",
@@ -6647,9 +7104,9 @@
       "source_file": "HERMES.md",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_my_operating_rules_from_agents_md",
-      "confidence_score": 1.0
+      "target": "hermes_my_operating_rules_from_agents_md"
     },
     {
       "relation": "contains",
@@ -6657,9 +7114,9 @@
       "source_file": "HERMES.md",
       "source_location": "L145",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_notes_for_future_sessions",
-      "confidence_score": 1.0
+      "target": "hermes_notes_for_future_sessions"
     },
     {
       "relation": "contains",
@@ -6667,9 +7124,9 @@
       "source_file": "HERMES.md",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_persistent_memory_what_i_should_remember_across_sessions",
-      "confidence_score": 1.0
+      "target": "hermes_persistent_memory_what_i_should_remember_across_sessions"
     },
     {
       "relation": "contains",
@@ -6677,9 +7134,9 @@
       "source_file": "HERMES.md",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_project_overview",
-      "confidence_score": 1.0
+      "target": "hermes_project_overview"
     },
     {
       "relation": "contains",
@@ -6687,9 +7144,9 @@
       "source_file": "HERMES.md",
       "source_location": "L122",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_quick_reference_commands",
-      "confidence_score": 1.0
+      "target": "hermes_quick_reference_commands"
     },
     {
       "relation": "contains",
@@ -6697,9 +7154,9 @@
       "source_file": "HERMES.md",
       "source_location": "L79",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_session_continuity_what_i_track_via_session_search_not_memory",
-      "confidence_score": 1.0
+      "target": "hermes_session_continuity_what_i_track_via_session_search_not_memory"
     },
     {
       "relation": "contains",
@@ -6707,9 +7164,9 @@
       "source_file": "HERMES.md",
       "source_location": "L89",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_skills_authoring_if_i_create_update_skills",
-      "confidence_score": 1.0
+      "target": "hermes_skills_authoring_if_i_create_update_skills"
     },
     {
       "relation": "contains",
@@ -6717,9 +7174,9 @@
       "source_file": "HERMES.md",
       "source_location": "L57",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_hermes_md_persistent_context_for_hermes_agent",
-      "target": "hermes_skills_loaded_auto_loaded_when_relevant",
-      "confidence_score": 1.0
+      "target": "hermes_skills_loaded_auto_loaded_when_relevant"
     },
     {
       "relation": "contains",
@@ -6727,9 +7184,9 @@
       "source_file": "HERMES.md",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_persistent_memory_what_i_should_remember_across_sessions",
-      "target": "hermes_environment",
-      "confidence_score": 1.0
+      "target": "hermes_environment"
     },
     {
       "relation": "contains",
@@ -6737,9 +7194,9 @@
       "source_file": "HERMES.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_persistent_memory_what_i_should_remember_across_sessions",
-      "target": "hermes_project_conventions_discovered_so_far",
-      "confidence_score": 1.0
+      "target": "hermes_project_conventions_discovered_so_far"
     },
     {
       "relation": "contains",
@@ -6747,9 +7204,9 @@
       "source_file": "HERMES.md",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "hermes_persistent_memory_what_i_should_remember_across_sessions",
-      "target": "hermes_user_preferences",
-      "confidence_score": 1.0
+      "target": "hermes_user_preferences"
     },
     {
       "relation": "contains",
@@ -6757,9 +7214,9 @@
       "source_file": "README.md",
       "source_location": "L32",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_deploy_on_vercel",
-      "confidence_score": 1.0
+      "target": "readme_deploy_on_vercel"
     },
     {
       "relation": "contains",
@@ -6767,9 +7224,9 @@
       "source_file": "README.md",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_getting_started",
-      "confidence_score": 1.0
+      "target": "readme_getting_started"
     },
     {
       "relation": "contains",
@@ -6777,9 +7234,9 @@
       "source_file": "README.md",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "readme",
-      "target": "readme_learn_more",
-      "confidence_score": 1.0
+      "target": "readme_learn_more"
     },
     {
       "relation": "conceptually_related_to",
@@ -8240,5 +8697,5 @@
       "source_file": ".claude/skills/impeccable/reference/shape.md"
     }
   ],
-  "built_at_commit": "0f0d89dd375cb53002458be922e34ee23396cc13"
+  "built_at_commit": "d3110c89d90925e5567aeb27b7f990a82670c1c1"
 }

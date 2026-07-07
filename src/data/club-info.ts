@@ -41,29 +41,28 @@ export interface Event {
   address: string;
   //Time, ex. 1pm-3pm
   time: string;
-  //If volunteers are needed, ex. null for no and true for yes
-  volunteers: string | null;
   //Link to page, ex. /events/spring-stem-fair
-  href: string;
-  //Main Hero Image, ex. public\photos\events\Earth_Day_Planting\main.jpg
-  image: string;
-  //Featured event or not (Elementary Lab Night type stuff), ex. false for no and true for yes
-  featured: boolean;
-  //Gallery of images 
-  gallery?: EventGalleryItem[];
+    href: string;
+    //Main Hero Image, ex. public\\photos\\events\\Earth_Day_Planting\\main.jpg
+    image: string;
+    //Featured event or not (Elementary Lab Night type stuff), ex. false for no and true for yes
+    featured: boolean;
+    //Gallery of images
+        gallery?: EventGalleryItem[];
 
-  // Optional rich content fields for detailed event pages
-  activities?: EventActivity[];
-  goals?: EventGoal[];
-  impact?: EventImpact[];
-  timeline?: EventTimelineItem[];
-  statusBadge?: {
-    label: string;
-    color: string; // e.g., "bg-gold/20 border-gold/30 text-gold"
-    dotColor: string; // e.g., "bg-gold"
-  };
-  volunteerForm?: boolean;
-}
+      // Optional rich content fields for detailed event pages
+        activities?: EventActivity[];
+        goals?: EventGoal[];
+        impact?: EventImpact[];
+        timeline?: EventTimelineItem[];
+        statusBadge?: {
+          label: string;
+          color: string; // e.g., "bg-gold/20 border-gold/30 text-gold"
+          dotColor: string; // e.g., "bg-gold"
+        };
+        //Next event?
+        isNext?: boolean;
+    }
 
 export interface EventActivity {
   icon: string; // lucide-react icon name as string
@@ -176,13 +175,12 @@ export const rawEvents: Event[] = [
     purpose: "To foster a love for science in younger students and bridge the gap between elementary curiosity and high school rigor through engaging, hands-on experiences.",
     details: "SNHS members will manage various interactive stations, including polymer slime making, chemical reaction demonstrations, and density tower experiments. We will guide students through the scientific method, encouraging them to make observations and draw conclusions in a safe, supervised environment.",
     location: "CG Elementary Gymnasium",
-    address: "5355 S Morgantown Rd, Greenwood, IN 46143",
-    time: "5:00 – 8:00 PM",
-    volunteers: null,
-    href: "/events/elementary-science-lab-night",
-    image: "/photos/events/Elementary_Night/main.jpg",
-    featured: true,
-    gallery: eventGalleries.Elementary_Night,
+        address: "5355 S Morgantown Rd, Greenwood, IN 46143",
+        time: "5:00 – 8:00 PM",
+        href: "/events/elementary-science-lab-night",
+        image: "/photos/events/Elementary_Night/main.jpg",
+        featured: true,
+        gallery: eventGalleries.Elementary_Night,
   },
   {
     id: "earth-day-cleaning",
@@ -197,7 +195,7 @@ export const rawEvents: Event[] = [
     location: "",
     address: "",
     time: "",
-    volunteers: null,
+    
     href: "/events/earth-day-cleaning",
     image: "/photos/events/Earth_Day_Cleaning/main.jpg",
     featured: false,
@@ -216,7 +214,7 @@ export const rawEvents: Event[] = [
     location: "",
     address: "",
     time: "",
-    volunteers: null,
+    
     href: "/events/earth-day-planting",
     image: "/photos/events/Earth_Day_Planting/main.jpg",
     featured: false,
@@ -235,7 +233,7 @@ export const rawEvents: Event[] = [
     location: "Room 131 + Band Tower",
     address: "2717 S Morgantown Road",
     time: "3:00pm",
-    volunteers: null,
+    
     href: "/events/egg_drop",
     image: "/photos/events/Egg_Drop/main.jpg",
     featured: false,
@@ -254,7 +252,7 @@ export const rawEvents: Event[] = [
     location: "",
     address: "",
     time: "",
-    volunteers: null,
+    
     href: "/events/speaker-panel",
     image: "/photos/events/Speaker_Panel/main.jpg",
     featured: false,
@@ -273,7 +271,7 @@ export const rawEvents: Event[] = [
     location: "",
     address: "",
     time: "",
-    volunteers: null,
+    
     href: "/events/fall-fest-table",
     image: "/photos/events/Fall_Fest_Table/main.jpg",
     featured: false,
@@ -292,7 +290,7 @@ export const rawEvents: Event[] = [
     location: "",
     address: "",
     time: "",
-    volunteers: null,
+    
     href: "/events/morning-meetings",
     image: "/photos/events/Morning_Meetings/main.jpg",
     featured: false,
@@ -302,11 +300,40 @@ export const rawEvents: Event[] = [
 ];
 
 const now = new Date();
-const nextIdx = rawEvents.findIndex(
-  (e) => new Date(`${e.month} ${e.day}, ${e.year}`) >= now
-);
 
-export const upcomingEvents = rawEvents.map((e, i) => ({
-  ...e,
-  isNext: i === nextIdx,
-}));
+const nextIdx = rawEvents.findIndex((e) => {
+  // Skip events that don't have a real date yet
+  if (!e.month || !e.day || !e.year || e.year === 0) return false;
+  const d = new Date(`${e.month} ${e.day}, ${e.year}`);
+  return !isNaN(d.getTime()) && d >= now;
+});
+
+export const upcomingEvents: Event[] = (() => {
+  // If a future event exists, mark it as next
+  if (nextIdx !== -1) {
+    return rawEvents.map((e, i) => ({ ...e, isNext: i === nextIdx }));
+  }
+
+  // No future event found — append a placeholder
+  const placeholder: Event = {
+    id: "coming-soon",
+    day: "—",
+    month: "—",
+    year: now.getFullYear(),
+    name: "New Event Coming Soon",
+    type: "Internal",
+    description: "We are working on our next event right now. Check back soon for details!",
+    location: "TBD",
+    address: "TBD",
+    time: "TBD",
+    
+    href: "/events",
+    image: "/photos/events/coming-soon.jpg", // swap in any default image you have
+    featured: false,
+  };
+
+  return [
+    ...rawEvents.map((e) => ({ ...e, isNext: false })),
+    { ...placeholder, isNext: true },
+  ];
+})();

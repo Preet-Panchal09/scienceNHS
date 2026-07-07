@@ -75,8 +75,11 @@ export const aboutGallery = [
     "image": "/photos/about-gallery/main.jpg"
   }
 ] satisfies Array<{
+  //The event
   label: string;
+  //The date
   sublabel: string;
+  //Caption described what is happening in the image and some backround info
   caption: string;
   aspect: `aspect-[${string}]` | "aspect-square" | "aspect-video";
   shade: string;
