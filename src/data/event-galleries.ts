@@ -4,571 +4,881 @@
 import type { EventGalleryItem } from "./club-info";
 
 export const eventGalleries = {
-  "Earth_Day_Cleaning": [
+  "Earth_Day_Cleaning-25-26": [
     {
-      "image": "/photos/events/Earth_Day_Cleaning/2.jpg",
-      "label": "Earth Day Cleaning 1",
+      "image": "/photos/events/Earth_Day_Cleaning-25-26/2.jpg",
+      "label": "Earth Day Cleaning 25 26 1",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Earth_Day_Cleaning/IMG_7037.JPG",
-      "label": "Earth Day Cleaning 2",
+      "image": "/photos/events/Earth_Day_Cleaning-25-26/IMG_7037.JPG",
+      "label": "Earth Day Cleaning 25 26 2",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Earth_Day_Cleaning/IMG_7038.JPG",
-      "label": "Earth Day Cleaning 3",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    }
-  ],
-  "Earth_Day_Planting": [
-    {
-      "image": "/photos/events/Earth_Day_Planting/1.jpg",
-      "label": "Earth Day Planting 1",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Earth_Day_Planting/2.jpg",
-      "label": "Earth Day Planting 2",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Earth_Day_Planting/3.jpg",
-      "label": "Earth Day Planting 3",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Earth_Day_Planting/4.jpg",
-      "label": "Earth Day Planting 4",
+      "image": "/photos/events/Earth_Day_Cleaning-25-26/IMG_7038.JPG",
+      "label": "Earth Day Cleaning 25 26 3",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     }
   ],
-  "Egg_Drop": [
+  "Earth_Day_Planting-24-25": [
     {
-      "image": "/photos/events/Egg_Drop/2.jpg",
-      "label": "Egg Drop 1",
+      "image": "/photos/events/Earth_Day_Planting-24-25/1.jpg",
+      "label": "Earth Day Planting 24 25 1",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Egg_Drop/3.jpg",
-      "label": "Egg Drop 2",
+      "image": "/photos/events/Earth_Day_Planting-24-25/2.jpg",
+      "label": "Earth Day Planting 24 25 2",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Egg_Drop/4.jpg",
-      "label": "Egg Drop 3",
+      "image": "/photos/events/Earth_Day_Planting-24-25/3.jpg",
+      "label": "Earth Day Planting 24 25 3",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Egg_Drop/5.jpg",
-      "label": "Egg Drop 4",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/7.jpg",
-      "label": "Egg Drop 5",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/8.jpg",
-      "label": "Egg Drop 6",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/9.jpg",
-      "label": "Egg Drop 7",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/10.jpg",
-      "label": "Egg Drop 8",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/11.jpg",
-      "label": "Egg Drop 9",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6878.JPG",
-      "label": "Egg Drop 10",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6881.JPG",
-      "label": "Egg Drop 11",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6883.JPG",
-      "label": "Egg Drop 12",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6884.JPG",
-      "label": "Egg Drop 13",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6890.JPG",
-      "label": "Egg Drop 14",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6902.JPG",
-      "label": "Egg Drop 15",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6963.JPG",
-      "label": "Egg Drop 16",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6965.JPG",
-      "label": "Egg Drop 17",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6967.JPG",
-      "label": "Egg Drop 18",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6969.JPG",
-      "label": "Egg Drop 19",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6971.JPG",
-      "label": "Egg Drop 20",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6973.JPG",
-      "label": "Egg Drop 21",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6979.JPG",
-      "label": "Egg Drop 22",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_6994.JPG",
-      "label": "Egg Drop 23",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_7017.JPG",
-      "label": "Egg Drop 24",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Egg_Drop/IMG_7027.JPG",
-      "label": "Egg Drop 25",
+      "image": "/photos/events/Earth_Day_Planting-24-25/4.jpg",
+      "label": "Earth Day Planting 24 25 4",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     }
   ],
-  "Elementary_Night": [
+  "Egg_Drop-24-25": [
     {
-      "image": "/photos/events/Elementary_Night/1.jpg",
-      "label": "Elementary Night 1",
+      "image": "/photos/events/Egg_Drop-24-25/2.jpg",
+      "label": "Egg Drop 24 25 1",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/2.jpg",
-      "label": "Elementary Night 2",
+      "image": "/photos/events/Egg_Drop-24-25/3.jpg",
+      "label": "Egg Drop 24 25 2",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/3.jpg",
-      "label": "Elementary Night 3",
+      "image": "/photos/events/Egg_Drop-24-25/4.jpg",
+      "label": "Egg Drop 24 25 3",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/5.jpg",
-      "label": "Elementary Night 4",
+      "image": "/photos/events/Egg_Drop-24-25/5.jpg",
+      "label": "Egg Drop 24 25 4",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/6.jpg",
-      "label": "Elementary Night 5",
+      "image": "/photos/events/Egg_Drop-24-25/7.jpg",
+      "label": "Egg Drop 24 25 5",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/7.jpg",
-      "label": "Elementary Night 6",
+      "image": "/photos/events/Egg_Drop-24-25/8.jpg",
+      "label": "Egg Drop 24 25 6",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/8.jpg",
-      "label": "Elementary Night 7",
+      "image": "/photos/events/Egg_Drop-24-25/9.jpg",
+      "label": "Egg Drop 24 25 7",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/9.jpg",
-      "label": "Elementary Night 8",
+      "image": "/photos/events/Egg_Drop-24-25/10.jpg",
+      "label": "Egg Drop 24 25 8",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/10.jpg",
-      "label": "Elementary Night 9",
+      "image": "/photos/events/Egg_Drop-24-25/11.jpg",
+      "label": "Egg Drop 24 25 9",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/11.jpg",
-      "label": "Elementary Night 10",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6878.JPG",
+      "label": "Egg Drop 24 25 10",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/12.jpg",
-      "label": "Elementary Night 11",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6881.JPG",
+      "label": "Egg Drop 24 25 11",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5508.JPG",
-      "label": "Elementary Night 12",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6883.JPG",
+      "label": "Egg Drop 24 25 12",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5509.JPG",
-      "label": "Elementary Night 13",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6884.JPG",
+      "label": "Egg Drop 24 25 13",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5510.JPG",
-      "label": "Elementary Night 14",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6890.JPG",
+      "label": "Egg Drop 24 25 14",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5511.JPG",
-      "label": "Elementary Night 15",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6902.JPG",
+      "label": "Egg Drop 24 25 15",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5512.JPG",
-      "label": "Elementary Night 16",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6963.JPG",
+      "label": "Egg Drop 24 25 16",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5516.JPG",
-      "label": "Elementary Night 17",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6965.JPG",
+      "label": "Egg Drop 24 25 17",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5519.JPG",
-      "label": "Elementary Night 18",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6967.JPG",
+      "label": "Egg Drop 24 25 18",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5530.JPG",
-      "label": "Elementary Night 19",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6969.JPG",
+      "label": "Egg Drop 24 25 19",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5534.JPG",
-      "label": "Elementary Night 20",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6971.JPG",
+      "label": "Egg Drop 24 25 20",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5536.JPG",
-      "label": "Elementary Night 21",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6973.JPG",
+      "label": "Egg Drop 24 25 21",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5539.JPG",
-      "label": "Elementary Night 22",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6979.JPG",
+      "label": "Egg Drop 24 25 22",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5559.JPG",
-      "label": "Elementary Night 23",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_6994.JPG",
+      "label": "Egg Drop 24 25 23",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5560.JPG",
-      "label": "Elementary Night 24",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_7017.JPG",
+      "label": "Egg Drop 24 25 24",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Elementary_Night/IMG_5565.JPG",
-      "label": "Elementary Night 25",
-      "aspect": "aspect-[16/9]",
-      "sublabel": "Event Gallery"
-    },
-    {
-      "image": "/photos/events/Elementary_Night/IMG_5566.JPG",
-      "label": "Elementary Night 26",
+      "image": "/photos/events/Egg_Drop-24-25/IMG_7027.JPG",
+      "label": "Egg Drop 24 25 25",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     }
   ],
-  "Fall_Fest_Table": [
+  "Egg_Drop-25-26": [
     {
-      "image": "/photos/events/Fall_Fest_Table/1.jpg",
-      "label": "Fall Fest Table 1",
+      "image": "/photos/events/Egg_Drop-25-26/2.jpg",
+      "label": "Egg Drop 25 26 1",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/2.jpg",
-      "label": "Fall Fest Table 2",
+      "image": "/photos/events/Egg_Drop-25-26/3.jpg",
+      "label": "Egg Drop 25 26 2",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/3.jpg",
-      "label": "Fall Fest Table 3",
+      "image": "/photos/events/Egg_Drop-25-26/4.jpg",
+      "label": "Egg Drop 25 26 3",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/4.jpg",
-      "label": "Fall Fest Table 4",
+      "image": "/photos/events/Egg_Drop-25-26/5.jpg",
+      "label": "Egg Drop 25 26 4",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/67.JPG",
-      "label": "Fall Fest Table 5",
+      "image": "/photos/events/Egg_Drop-25-26/7.jpg",
+      "label": "Egg Drop 25 26 5",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2134.JPG",
-      "label": "Fall Fest Table 6",
+      "image": "/photos/events/Egg_Drop-25-26/8.jpg",
+      "label": "Egg Drop 25 26 6",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2141.JPG",
-      "label": "Fall Fest Table 7",
+      "image": "/photos/events/Egg_Drop-25-26/9.jpg",
+      "label": "Egg Drop 25 26 7",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2166.JPG",
-      "label": "Fall Fest Table 8",
+      "image": "/photos/events/Egg_Drop-25-26/10.jpg",
+      "label": "Egg Drop 25 26 8",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2172.JPG",
-      "label": "Fall Fest Table 9",
+      "image": "/photos/events/Egg_Drop-25-26/11.jpg",
+      "label": "Egg Drop 25 26 9",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2208.JPG",
-      "label": "Fall Fest Table 10",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6878.JPG",
+      "label": "Egg Drop 25 26 10",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2210(1).JPG",
-      "label": "Fall Fest Table 11",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6881.JPG",
+      "label": "Egg Drop 25 26 11",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2213.JPG",
-      "label": "Fall Fest Table 12",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6883.JPG",
+      "label": "Egg Drop 25 26 12",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2215.JPG",
-      "label": "Fall Fest Table 13",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6884.JPG",
+      "label": "Egg Drop 25 26 13",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2218.JPG",
-      "label": "Fall Fest Table 14",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6890.JPG",
+      "label": "Egg Drop 25 26 14",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2226.JPG",
-      "label": "Fall Fest Table 15",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6902.JPG",
+      "label": "Egg Drop 25 26 15",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2245.JPG",
-      "label": "Fall Fest Table 16",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6963.JPG",
+      "label": "Egg Drop 25 26 16",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2248.JPG",
-      "label": "Fall Fest Table 17",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6965.JPG",
+      "label": "Egg Drop 25 26 17",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Fall_Fest_Table/IMG_2256.JPG",
-      "label": "Fall Fest Table 18",
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6967.JPG",
+      "label": "Egg Drop 25 26 18",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6969.JPG",
+      "label": "Egg Drop 25 26 19",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6971.JPG",
+      "label": "Egg Drop 25 26 20",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6973.JPG",
+      "label": "Egg Drop 25 26 21",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6979.JPG",
+      "label": "Egg Drop 25 26 22",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Egg_Drop-25-26/IMG_6994.JPG",
+      "label": "Egg Drop 25 26 23",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Egg_Drop-25-26/IMG_7017.JPG",
+      "label": "Egg Drop 25 26 24",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Egg_Drop-25-26/IMG_7027.JPG",
+      "label": "Egg Drop 25 26 25",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     }
   ],
-  "IceCream_Day": [],
-  "Middle_Night": [],
-  "Morning_Meetings": [
+  "Elementary_Night-24-25": [
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3792.JPG",
-      "label": "Morning Meetings 1",
+      "image": "/photos/events/Elementary_Night-24-25/1.jpg",
+      "label": "Elementary Night 24 25 1",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3799.JPG",
-      "label": "Morning Meetings 2",
+      "image": "/photos/events/Elementary_Night-24-25/2.jpg",
+      "label": "Elementary Night 24 25 2",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3802.JPG",
-      "label": "Morning Meetings 3",
+      "image": "/photos/events/Elementary_Night-24-25/3.jpg",
+      "label": "Elementary Night 24 25 3",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3809.JPG",
-      "label": "Morning Meetings 4",
+      "image": "/photos/events/Elementary_Night-24-25/5.jpg",
+      "label": "Elementary Night 24 25 4",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3812.JPG",
-      "label": "Morning Meetings 5",
+      "image": "/photos/events/Elementary_Night-24-25/6.jpg",
+      "label": "Elementary Night 24 25 5",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3813.JPG",
-      "label": "Morning Meetings 6",
+      "image": "/photos/events/Elementary_Night-24-25/7.jpg",
+      "label": "Elementary Night 24 25 6",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3821.JPG",
-      "label": "Morning Meetings 7",
+      "image": "/photos/events/Elementary_Night-24-25/8.jpg",
+      "label": "Elementary Night 24 25 7",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3823.JPG",
-      "label": "Morning Meetings 8",
+      "image": "/photos/events/Elementary_Night-24-25/9.jpg",
+      "label": "Elementary Night 24 25 8",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3825.JPG",
-      "label": "Morning Meetings 9",
+      "image": "/photos/events/Elementary_Night-24-25/10.jpg",
+      "label": "Elementary Night 24 25 9",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3828.JPG",
-      "label": "Morning Meetings 10",
+      "image": "/photos/events/Elementary_Night-24-25/11.jpg",
+      "label": "Elementary Night 24 25 10",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Morning_Meetings/IMG_3830.JPG",
-      "label": "Morning Meetings 11",
+      "image": "/photos/events/Elementary_Night-24-25/12.jpg",
+      "label": "Elementary Night 24 25 11",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5508.JPG",
+      "label": "Elementary Night 24 25 12",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5509.JPG",
+      "label": "Elementary Night 24 25 13",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5510.JPG",
+      "label": "Elementary Night 24 25 14",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5511.JPG",
+      "label": "Elementary Night 24 25 15",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5512.JPG",
+      "label": "Elementary Night 24 25 16",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5516.JPG",
+      "label": "Elementary Night 24 25 17",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5519.JPG",
+      "label": "Elementary Night 24 25 18",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5530.JPG",
+      "label": "Elementary Night 24 25 19",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5534.JPG",
+      "label": "Elementary Night 24 25 20",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5536.JPG",
+      "label": "Elementary Night 24 25 21",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5539.JPG",
+      "label": "Elementary Night 24 25 22",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5559.JPG",
+      "label": "Elementary Night 24 25 23",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5560.JPG",
+      "label": "Elementary Night 24 25 24",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5565.JPG",
+      "label": "Elementary Night 24 25 25",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-24-25/IMG_5566.JPG",
+      "label": "Elementary Night 24 25 26",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     }
   ],
-  "Pancake_Day": [],
-  "Speaker_Panel": [
+  "Elementary_Night-25-26": [
     {
-      "image": "/photos/events/Speaker_Panel/1.jpg",
-      "label": "Speaker Panel 1",
+      "image": "/photos/events/Elementary_Night-25-26/1.jpg",
+      "label": "Elementary Night 25 26 1",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Speaker_Panel/2.jpg",
-      "label": "Speaker Panel 2",
+      "image": "/photos/events/Elementary_Night-25-26/2.jpg",
+      "label": "Elementary Night 25 26 2",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Speaker_Panel/3.jpg",
-      "label": "Speaker Panel 3",
+      "image": "/photos/events/Elementary_Night-25-26/3.jpg",
+      "label": "Elementary Night 25 26 3",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Speaker_Panel/4.jpg",
-      "label": "Speaker Panel 4",
+      "image": "/photos/events/Elementary_Night-25-26/5.jpg",
+      "label": "Elementary Night 25 26 4",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     },
     {
-      "image": "/photos/events/Speaker_Panel/5.jpg",
-      "label": "Speaker Panel 5",
+      "image": "/photos/events/Elementary_Night-25-26/6.jpg",
+      "label": "Elementary Night 25 26 5",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/7.jpg",
+      "label": "Elementary Night 25 26 6",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/8.jpg",
+      "label": "Elementary Night 25 26 7",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/9.jpg",
+      "label": "Elementary Night 25 26 8",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/10.jpg",
+      "label": "Elementary Night 25 26 9",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/11.jpg",
+      "label": "Elementary Night 25 26 10",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/12.jpg",
+      "label": "Elementary Night 25 26 11",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5508.JPG",
+      "label": "Elementary Night 25 26 12",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5509.JPG",
+      "label": "Elementary Night 25 26 13",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5510.JPG",
+      "label": "Elementary Night 25 26 14",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5511.JPG",
+      "label": "Elementary Night 25 26 15",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5512.JPG",
+      "label": "Elementary Night 25 26 16",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5516.JPG",
+      "label": "Elementary Night 25 26 17",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5519.JPG",
+      "label": "Elementary Night 25 26 18",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5530.JPG",
+      "label": "Elementary Night 25 26 19",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5534.JPG",
+      "label": "Elementary Night 25 26 20",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5536.JPG",
+      "label": "Elementary Night 25 26 21",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5539.JPG",
+      "label": "Elementary Night 25 26 22",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5559.JPG",
+      "label": "Elementary Night 25 26 23",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5560.JPG",
+      "label": "Elementary Night 25 26 24",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5565.JPG",
+      "label": "Elementary Night 25 26 25",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Elementary_Night-25-26/IMG_5566.JPG",
+      "label": "Elementary Night 25 26 26",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    }
+  ],
+  "Fall_Fest_Table-25-26": [
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/1.jpg",
+      "label": "Fall Fest Table 25 26 1",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/2.jpg",
+      "label": "Fall Fest Table 25 26 2",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/3.jpg",
+      "label": "Fall Fest Table 25 26 3",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/4.jpg",
+      "label": "Fall Fest Table 25 26 4",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/67.JPG",
+      "label": "Fall Fest Table 25 26 5",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2134.JPG",
+      "label": "Fall Fest Table 25 26 6",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2141.JPG",
+      "label": "Fall Fest Table 25 26 7",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2166.JPG",
+      "label": "Fall Fest Table 25 26 8",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2172.JPG",
+      "label": "Fall Fest Table 25 26 9",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2208.JPG",
+      "label": "Fall Fest Table 25 26 10",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2210(1).JPG",
+      "label": "Fall Fest Table 25 26 11",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2213.JPG",
+      "label": "Fall Fest Table 25 26 12",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2215.JPG",
+      "label": "Fall Fest Table 25 26 13",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2218.JPG",
+      "label": "Fall Fest Table 25 26 14",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2226.JPG",
+      "label": "Fall Fest Table 25 26 15",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2245.JPG",
+      "label": "Fall Fest Table 25 26 16",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2248.JPG",
+      "label": "Fall Fest Table 25 26 17",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Fall_Fest_Table-25-26/IMG_2256.JPG",
+      "label": "Fall Fest Table 25 26 18",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    }
+  ],
+  "IceCream_Day-24-25": [],
+  "Middle_Night-25-26": [],
+  "Morning_Meetings-Graham-Cracker-Houses-25-26": [
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3792.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 1",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3799.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 2",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3802.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 3",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3809.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 4",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3812.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 5",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3813.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 6",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3821.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 7",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3823.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 8",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3825.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 9",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3828.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 10",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3830.JPG",
+      "label": "Morning Meetings Graham Cracker Houses 25 26 11",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    }
+  ],
+  "Pancake_Day-25-26": [],
+  "Speaker_Panel-24-25": [
+    {
+      "image": "/photos/events/Speaker_Panel-24-25/1.jpg",
+      "label": "Speaker Panel 24 25 1",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Speaker_Panel-24-25/2.jpg",
+      "label": "Speaker Panel 24 25 2",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Speaker_Panel-24-25/3.jpg",
+      "label": "Speaker Panel 24 25 3",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Speaker_Panel-24-25/4.jpg",
+      "label": "Speaker Panel 24 25 4",
+      "aspect": "aspect-[16/9]",
+      "sublabel": "Event Gallery"
+    },
+    {
+      "image": "/photos/events/Speaker_Panel-24-25/5.jpg",
+      "label": "Speaker Panel 24 25 5",
       "aspect": "aspect-[16/9]",
       "sublabel": "Event Gallery"
     }

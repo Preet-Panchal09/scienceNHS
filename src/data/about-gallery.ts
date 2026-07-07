@@ -3,6 +3,14 @@
 
 export const aboutGallery = [
   {
+    "label": "2",
+    "sublabel": "About Gallery",
+    "caption": "Place Holder",
+    "aspect": "aspect-[1170/1560]",
+    "shade": "#e94560",
+    "image": "/photos/about-gallery/2.jpg"
+  },
+  {
     "label": "4.1",
     "sublabel": "About Gallery",
     "caption": "Place Holder",
@@ -75,11 +83,8 @@ export const aboutGallery = [
     "image": "/photos/about-gallery/main.jpg"
   }
 ] satisfies Array<{
-  //The event
   label: string;
-  //The date
   sublabel: string;
-  //Caption described what is happening in the image and some backround info
   caption: string;
   aspect: `aspect-[${string}]` | "aspect-square" | "aspect-video";
   shade: string;
