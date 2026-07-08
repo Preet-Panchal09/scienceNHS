@@ -7,32 +7,63 @@ import { useState } from "react";
 
 const typeColors: Record<string, { bg: string; text: string }> = clubInfo.eventColors;
 
-// Helper function to format year as school year (e.g., 2025 -> "2024-25")
-const formatSchoolYear = (year: number): string => {
-  const prevYear = year - 1;
-  const shortYear = String(year).slice(-2); // Get last 2 digits
-  return `${prevYear}-${shortYear}`;
+// Helper function to get school year from a date
+// School year starts in September: Sep-Dec of year Y → Y-(Y+1), Jan-Aug of year Y → (Y-1)-Y
+const getSchoolYear = (year: number, month: string): number => {
+  // Support both full and abbreviated month names
+  const monthNames:Record<string, number> = {
+    'January': 0, 'Jan': 0,
+    'February': 1, 'Feb': 1,
+    'March': 2, 'Mar': 2,
+    'April': 3, 'Apr': 3,
+    'May': 4,
+    'June': 5, 'Jun': 5,
+    'July': 6, 'Jul': 6,
+    'August': 7, 'Aug': 7,
+    'September': 8, 'Sep': 8,
+    'October': 9, 'Oct': 9,
+    'November': 10, 'Nov': 10,
+    'December': 11, 'Dec': 11
+  };
+  const monthIndex = monthNames[month];
+  
+  // September (8) to December (11) → school year starts that same year
+  // January (0) to August (7) → school year started previous year
+  if (monthIndex !== undefined && monthIndex >= 8) { // September to December
+    return year;
+  } else { // January to August or unknown
+    return year - 1;
+  }
+};
+
+// Helper function to format school year as "2024-25"
+const formatSchoolYear = (schoolYearStart: number): string => {
+  const endYear = schoolYearStart + 1;
+  const shortEndYear = String(endYear).slice(-2); // Get last 2 digits
+  return `${schoolYearStart}-${shortEndYear}`;
 };
 
 export default function EventsClient() {
-  // Get all valid years from events (ignore placeholder year 0)
-  const years = [...new Set(rawEvents
-    .map(e => e.year)
-    .filter(year => year > 0)
+  // Get all valid school years from events (ignore placeholder year 0)
+  // School year is determined by the event's month and year
+  const schoolYears = [...new Set(rawEvents
+    .filter(e => e.year > 0 && e.month)
+    .map(e => getSchoolYear(e.year, e.month!))
   )].sort((a, b) => b - a); // Descending order (newest first)
 
-  // Group events by year
-  const eventsByYear: Record<number, typeof rawEvents> = {};
+  // Group events by school year
+  const eventsBySchoolYear: Record<number, typeof rawEvents> = {};
   rawEvents.forEach(event => {
-    if (!event.year || event.year === 0) return;
-    if (!eventsByYear[event.year]) eventsByYear[event.year] = [];
-    eventsByYear[event.year].push(event);
+    if (!event.year || event.year === 0 || !event.month) return;
+    const schoolYear = getSchoolYear(event.year, event.month);
+    if (!eventsBySchoolYear[schoolYear]) eventsBySchoolYear[schoolYear] = [];
+    eventsBySchoolYear[schoolYear].push(event);
   });
 
-  // Sort events within each year by date
-  const sortedEventsByYear: Record<number, typeof rawEvents> = {};
-  years.forEach(year => {
-    sortedEventsByYear[year] = [...eventsByYear[year]||[]].sort((a, b) => {
+  // Sort eventswithin each school year by date
+  const sortedEventsBySchoolYear: Record<number, typeof rawEvents> = {};
+  schoolYears.forEach(schoolYear => {
+    sortedEventsBySchoolYear[schoolYear] = [...eventsBySchoolYear[schoolYear]||[]].sort((a, b) => {
       const dateA = new Date(`${a.month} ${a.day}, ${a.year}`);
       const dateB = new Date(`${b.month} ${b.day}, ${b.year}`);
       return dateA.getTime() - dateB.getTime();
@@ -44,12 +75,12 @@ export default function EventsClient() {
   today.setHours(0, 0, 0, 0);
   const todayTime = today.getTime();
 
-  // Split events into upcoming and past for each year
-  const upcomingEventsByYear: Record<number, typeof rawEvents> = {};
-  const pastEventsByYear: Record<number, typeof rawEvents> = {};
+  // Split events into upcoming and past for each school year
+  const upcomingEventsBySchoolYear: Record<number, typeof rawEvents> = {};
+  const pastEventsBySchoolYear: Record<number, typeof rawEvents> = {};
 
-  years.forEach(year => {
-    const events = sortedEventsByYear[year] || [];
+  schoolYears.forEach(schoolYear => {
+    const events = sortedEventsBySchoolYear[schoolYear] || [];
     const upcoming = events.filter(event => {
       if (!event.month || !event.day || !event.year) return false;
       const eventDate = new Date(`${event.month} ${event.day}, ${event.year}`);
@@ -60,18 +91,20 @@ export default function EventsClient() {
       const eventDate = new Date(`${event.month} ${event.day}, ${event.year}`);
       return !isNaN(eventDate.getTime()) && eventDate.getTime() < todayTime;
     });
-    if (upcoming.length) upcomingEventsByYear[year] = upcoming;
-    if (past.length) pastEventsByYear[year] = past;
+    if (upcoming.length) upcomingEventsBySchoolYear[schoolYear] = upcoming;
+    if (past.length) pastEventsBySchoolYear[schoolYear] = past;
   });
 
-  // Set initial active year to the most recent year with events, or current year if none
+  // Set initial active school year to the most recent year with events, or current school year if none
   const [activeYear, setActiveYear] = useState<number>(() => {
-    if (years.length > 0) return years[0];
-    return new Date().getFullYear();
+    if (schoolYears.length > 0) return schoolYears[0];
+    // Calculate current school year
+    const now = new Date();
+    return getSchoolYear(now.getFullYear(), now.toLocaleString('en-US', { month: 'long' }));
   });
 
-  const upcomingEventsToDisplay = upcomingEventsByYear[activeYear] || [];
-  const pastEventsToDisplay = pastEventsByYear[activeYear] || [];
+  const upcomingEventsToDisplay = upcomingEventsBySchoolYear[activeYear] || [];
+  const pastEventsToDisplay = pastEventsBySchoolYear[activeYear] || [];
 
   return (
     <>
@@ -94,17 +127,18 @@ export default function EventsClient() {
       <section className="mb-6">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-wrap gap-2">
-            {years.map(year => (
+            {schoolYears.map(schoolYear => (
               <button
-                key={year}
-                onClick={() => setActiveYear(year)}
+                key={schoolYear}
+                onClick={() => setActiveYear(schoolYear)}
                 className={`px-4 py-2 rounded-md transition-colors ${
-                  activeYear === year
+                  activeYear === schoolYear
                     ? "bg-primary text-primary-foreground"
                     : "border border-border hover:bg-muted"
                 }`}
+
               >
-                {formatSchoolYear(year)}
+                {formatSchoolYear(schoolYear)}
               </button>
             ))}
           </div>

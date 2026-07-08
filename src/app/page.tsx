@@ -1,10 +1,11 @@
-import Link from "next/link";
-import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "lucide-react";
-import { Nav } from "@/components/nav";
-import { Footer } from "@/components/footer";
-import { PhotoCarousel } from "@/components/photo-carousel";
-import { clubInfo, upcomingEvents } from "@/data/club-info";
-import { homeGallery } from "@/data/home-gallery";
+import Link from "next/link"
+import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "lucide-react"
+import Image from "next/image"
+import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
+import { Nav } from "@/components/nav"
+import { Footer } from "@/components/footer"
+import { clubInfo, upcomingEvents } from "@/data/club-info"
+import { homeGallery } from "@/data/home-gallery"
 
 const pillars = [
   {
@@ -22,10 +23,20 @@ const pillars = [
     title: "Leadership & Scholarships",
     desc: "SNHS develops leadership through organizing events and community service initiatives, and provides access to scholarship opportunities for dedicated members.",
   },
-];
+]
 
 export default function HomePage() {
-  const nextEvent = upcomingEvents.find(e => e.isNext);
+  const nextEvent = upcomingEvents.find(e => e.isNext)
+
+  // Bento grid layout: 9x9 fixed grid with specific image placements
+  // Only use first 4 images from gallery
+  const bentoImages = homeGallery.slice(0, 4).map((slide, index) => ({
+    ...slide,
+    gridColumnStart: index === 0 ? 1 : index === 1 ? 6 : index === 2 ? 1 : 6,
+    gridColumnSpan:  index === 0 ? 5 : index === 1 ? 4 : index === 2 ? 5 : 4,
+    gridRowStart:    index === 0 ? 1 : index === 1 ? 1 : index === 2 ? 5 : 6,
+    gridRowSpan:     index === 0 ? 4 : index === 1 ? 5 : index === 2 ? 5 : 4,  
+  }))
 
   return (
     <>
@@ -70,8 +81,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── PHOTO CAROUSEL ── */}
-      <PhotoCarousel slides={homeGallery} />
+      {/* ── PHOTO BENTO GRID (9x9 Fixed Grid) ── */}
+      <section className="bg-white border-b border-border">
+        <div className="mx-auto max-w-7xl px-6 py-12 lg:py-16">
+          <BentoGrid className="gap-2 lg:gap-3 aspect-[9/7] min-h-[500px]">
+            {bentoImages.map((slide) => (
+              <BentoCard
+                key={slide.image}
+                name={slide.label}
+                background={
+                  <Image
+                    src={slide.image}
+                    alt={slide.label}
+                    fill
+                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    priority={slide.label === homeGallery[0].label}
+                  />
+                }
+                description={slide.sublabel}
+                overlayPosition="bottom"
+                gridColumnStart={slide.gridColumnStart}
+                gridColumnSpan={slide.gridColumnSpan}
+                gridRowStart={slide.gridRowStart}
+                gridRowSpan={slide.gridRowSpan}
+              />
+            ))}
+          </BentoGrid>
+        </div>
+      </section>
 
       {/* ── WHAT WE DO ── */}
       <section className="py-24 bg-white border-b border-border">
@@ -83,7 +121,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pillars.map((p) => {
-              const Icon = p.icon;
+              const Icon = p.icon
               return (
                 <div key={p.title} className="relative pl-6 border-l-2 border-secondary">
                   <div className="flex items-center gap-2 mb-3">
@@ -94,7 +132,7 @@ export default function HomePage() {
                     {p.desc}
                   </p>
                 </div>
-              );
+              )
             })}
           </div>
         </div>
@@ -162,5 +200,5 @@ export default function HomePage() {
       )}
       <Footer />
     </>
-  );
+  )
 }

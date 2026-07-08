@@ -4,78 +4,78 @@
 export const homeGallery = [
   {
     "label": "2",
-    "sublabel": "SNHS",
-    "aspect": "aspect-[16/9]",
+    "sublabel": "SNHS Gallery",
+    "aspect": "aspect-[1170/1560]",
     "shade": "#e94560",
     "image": "/photos/home-gallery/2.jpg"
   },
   {
     "label": "4.1",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1170/780]",
     "shade": "#533483",
     "image": "/photos/home-gallery/4.1.jpg"
   },
   {
     "label": "4",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1170/1463]",
     "shade": "#2c3e50",
     "image": "/photos/home-gallery/4.jpg"
   },
   {
     "label": "5",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1170/780]",
     "shade": "#c8102e",
     "image": "/photos/home-gallery/5.jpg"
   },
   {
     "label": "IMG 2208",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1536/2048]",
     "shade": "#2c3e50",
     "image": "/photos/home-gallery/IMG_2208.JPG"
   },
   {
     "label": "IMG 3830",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1536/2142]",
     "shade": "#a50e26",
     "image": "/photos/home-gallery/IMG_3830.JPG"
   },
   {
     "label": "IMG 5566",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1536/2048]",
     "shade": "#e94560",
     "image": "/photos/home-gallery/IMG_5566.JPG"
   },
   {
     "label": "IMG 6890",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1536/2048]",
     "shade": "#533483",
     "image": "/photos/home-gallery/IMG_6890.JPG"
   },
   {
     "label": "IMG 7017",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1536/2048]",
     "shade": "#111111",
     "image": "/photos/home-gallery/IMG_7017.JPG"
   },
   {
     "label": "Main",
     "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[16/9]",
+    "aspect": "aspect-[1170/1463]",
     "shade": "#0f3460",
     "image": "/photos/home-gallery/main.jpg"
   }
 ] satisfies Array<{
   label: string;
   sublabel: string;
-  aspect: "aspect-[16/9]" | "aspect-[3/4]" | "aspect-square";
+  aspect: `aspect-[${string}]` | "aspect-square" | "aspect-video";
   shade: string;
   image: string;
 }>;

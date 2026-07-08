@@ -73,9 +73,14 @@ const Card = ({ data, showCarousel = true, cardsPerView = 3 }: CardProps) => {
     }
   }, [currentIndex, data, isAnimating, showCarousel, cardsPerView, slideAmount])
 
+  interface VisibleCard {
+    card: CardData;
+    dataIndex: number;
+  }
+
   const getVisibleCards = useCallback(() => {
-    if (!showCarousel) return data ?? []
-    const visibleCards: { card: CardData; dataIndex: number }[] = []
+    if (!showCarousel) return (data ?? []).map((card, dataIndex): VisibleCard => ({ card, dataIndex }));
+    const visibleCards: VisibleCard[] = []
     const totalCards = data?.length ?? 0
     // Render cardsPerView + 3 so 3 can slide out and 3 can slide in
     for (let i = 0; i < cardsPerView + SLIDE_BY; i++) {
