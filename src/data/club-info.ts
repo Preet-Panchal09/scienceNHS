@@ -183,7 +183,7 @@ export const rawEvents: Event[] = [
     gallery: eventGalleries["Elementary_Night-24-25"],
   },
   {
-    id: "elementary-science-lab-night-26",
+    id: "elementary-science-lab-night-25-26",
     day: "14",
     month: "FEB",
     year: 2026,
