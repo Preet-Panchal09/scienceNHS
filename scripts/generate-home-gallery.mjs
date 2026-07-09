@@ -95,6 +95,7 @@ function readGallery() {
         label,
         sublabel: "SNHS Gallery",
         aspect: aspectFromFile(physicalPath),
+        caption: "Place-holder",
         shade: shadeFromFile(fileName),
         image: imagePath,
       });
@@ -113,6 +114,7 @@ export const homeGallery = ${JSON.stringify(gallery, null, 2)} satisfies Array<{
   label: string;
   sublabel: string;
   aspect: \`aspect-[\${string}]\` | "aspect-square" | "aspect-video";
+  caption: string;
   shade: string;
   image: string;
 }>;

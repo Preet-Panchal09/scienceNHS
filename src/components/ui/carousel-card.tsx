@@ -1,11 +1,13 @@
 'use client'
 import { useState, useRef, useCallback } from "react"
 import Image from "next/image"
+import BentoLightbox from "@/components/bento-gallery-client"
 
 interface CardData {
   imgUrl: string
   content: string
   caption?: string
+  subtitle?: string
 }
 
 interface CardProps {
@@ -22,6 +24,13 @@ const Card = ({ data, showCarousel = true, cardsPerView = 3 }: CardProps) => {
   const [active, setActive] = useState<number | null>(null)
 
   const activeItem = active !== null ? data?.[active] : null
+
+  const activeBentoImage = activeItem ? {
+    image: activeItem.imgUrl,
+    label: activeItem.content,
+    sublabel: activeItem.subtitle || "",
+    caption: activeItem.caption || ""
+  } : null
 
   const SLIDE_BY = 3
   // Each card's share of the track width
@@ -159,11 +168,12 @@ const Card = ({ data, showCarousel = true, cardsPerView = 3 }: CardProps) => {
                     onClick={() => setActive(dataIndex)}
                   >
                     <Image
-                      src={card.imgUrl}
-                      alt={card.content.slice(0, 50)}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+                                          src={card.imgUrl}
+                                          alt={card.content.slice(0, 50)}
+                                          fill
+                                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                        />
                   </div>
                   <div className="absolute inset-0 bg-black/80 text-white p-4 transform duration-300 translate-y-full group-hover:translate-y-0 overflow-y-auto pointer-events-none">
                     <p className="text-sm">{card.content}</p>
@@ -176,44 +186,8 @@ const Card = ({ data, showCarousel = true, cardsPerView = 3 }: CardProps) => {
       </div>
 
       {/* Lightbox */}
-      {activeItem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-          onClick={(e) => {
-            setActive(null);
-            e.stopPropagation();
-          }}
-        >
-          <div className="relative w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
-            {/* Close */}
-            <button
-              onClick={() => setActive(null)}
-              className="absolute -top-10 right-0 text-white/70 hover:text-white transition-colors"
-            >
-              ×
-            </button>
-
-            {/* Image */}
-            <div className="relative w-full aspect-video overflow-hidden rounded-t-lg bg-gray-900">
-              <Image
-                src={activeItem.imgUrl}
-                alt={activeItem.content.slice(0, 50)}
-                fill
-                className="object-contain"
-              />
-            </div>
-
-            {/* Caption */}
-            <div className="bg-white rounded-b-lg px-6 py-4">
-              <p className="font-medium text-ink text-sm mb-1">{activeItem.content}</p>
-              {activeItem.caption && (
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {activeItem.caption}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
+      {activeBentoImage && (
+        <BentoLightbox image={activeBentoImage} onClose={() => setActive(null)} />
       )}
     </div>
   )

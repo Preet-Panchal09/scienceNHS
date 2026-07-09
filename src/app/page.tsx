@@ -1,3 +1,6 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "lucide-react"
 import Image from "next/image"
@@ -6,6 +9,7 @@ import { Nav } from "@/components/nav"
 import { Footer } from "@/components/footer"
 import { clubInfo, upcomingEvents } from "@/data/club-info"
 import { homeGallery } from "@/data/home-gallery"
+import BentoLightbox from "@/components/bento-gallery-client"
 
 const pillars = [
   {
@@ -26,6 +30,7 @@ const pillars = [
 ]
 
 export default function HomePage() {
+  const [activeBentoIndex, setActiveBentoIndex] = useState<number | null>(null)
   const nextEvent = upcomingEvents.find(e => e.isNext)
 
   // Bento grid layout: 9x9 fixed grid with specific image placements
@@ -35,8 +40,11 @@ export default function HomePage() {
     gridColumnStart: index === 0 ? 1 : index === 1 ? 6 : index === 2 ? 1 : 6,
     gridColumnSpan:  index === 0 ? 5 : index === 1 ? 4 : index === 2 ? 5 : 4,
     gridRowStart:    index === 0 ? 1 : index === 1 ? 1 : index === 2 ? 5 : 6,
-    gridRowSpan:     index === 0 ? 4 : index === 1 ? 5 : index === 2 ? 5 : 4,  
+    gridRowSpan:     index === 0 ? 4 : index === 1 ? 5 : index === 2 ? 5 : 4,
   }))
+
+  const activeBentoImage =
+    activeBentoIndex !== null ? bentoImages[activeBentoIndex] : null
 
   return (
     <>
@@ -85,7 +93,7 @@ export default function HomePage() {
       <section className="bg-white border-b border-border">
         <div className="mx-auto max-w-7xl px-6 py-12 lg:py-16">
           <BentoGrid className="gap-2 lg:gap-3 aspect-[9/7] min-h-[500px]">
-            {bentoImages.map((slide) => (
+            {bentoImages.map((slide, index) => (
               <BentoCard
                 key={slide.image}
                 name={slide.label}
@@ -105,6 +113,7 @@ export default function HomePage() {
                 gridColumnSpan={slide.gridColumnSpan}
                 gridRowStart={slide.gridRowStart}
                 gridRowSpan={slide.gridRowSpan}
+                onImageClick={() => setActiveBentoIndex(index)}
               />
             ))}
           </BentoGrid>
@@ -199,6 +208,7 @@ export default function HomePage() {
         </section>
       )}
       <Footer />
+            <BentoLightbox image={activeBentoImage} onClose={() => setActiveBentoIndex(null)} />
     </>
   )
 }

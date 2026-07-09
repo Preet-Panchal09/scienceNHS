@@ -98,10 +98,10 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {leadership.map((l) => (
               <div key={l.name} className="bg-white border border-border rounded-lg p-5">
-                <div className="relative w-full aspect-square rounded-lg overflow-hidden mb-4 flex items-center justify-center" style={{ background: "#c8102e" }}>
-                  {l.image ? (
-                    <Image src={l.image} alt={l.name} fill className="object-cover object-top" />
-                  ) : (
+                              <div className="relative w-full aspect-square rounded-lg overflow-hidden mb-4 flex items-center justify-center" style={{ background: "#c8102e" }}>
+                                {l.image ? (
+                                  <Image src={l.image} alt={l.name} fill className="object-cover object-top" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+                                ) : (
                     l.name.split(" ").map((n) => n[0]).join("").slice(0, 2)
                   )}
                 </div>

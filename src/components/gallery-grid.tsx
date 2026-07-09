@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Image from "next/image";
-import { X, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { EventGalleryItem } from "@/data/club-info";
+import BentoLightbox from "@/components/bento-gallery-client";
 
 interface ExtendedGalleryItem extends EventGalleryItem {
   shade?: string;
@@ -15,11 +16,9 @@ interface GalleryGridProps {
 
 export function GalleryGrid({ gallery }: GalleryGridProps) {
   const [active, setActive] = useState<number | null>(null);
-  const [page, setPage] = useState(0);
-  const PAGE_SIZE = 9;
-  const COLS = 3;
-  const item = active !== null ? gallery[active] : null;
-
+    const [page, setPage] = useState(0);
+    const PAGE_SIZE = 9;
+    const COLS = 3;
   const totalPages = Math.ceil(gallery.length / PAGE_SIZE);
   const displayedGallery = gallery.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
@@ -84,6 +83,7 @@ export function GalleryGrid({ gallery }: GalleryGridProps) {
                   alt={g.label}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               )}
               <div className="absolute bottom-0 left-0 p-2 bg-black/50 via-transparent to-transparent" onClick={(e) => e.stopPropagation()}>
@@ -125,48 +125,16 @@ export function GalleryGrid({ gallery }: GalleryGridProps) {
       )}
 
       {/* Lightbox */}
-      {item && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 focus-outline:0"
-          onClick={(e) => {
-            setActive(null);
-            e.stopPropagation();
+      {active !== null && (
+        <BentoLightbox
+          image={{
+            image: gallery[active].image,
+            label: gallery[active].label,
+            sublabel: gallery[active].sublabel,
+            caption: "Placeholder caption — add a description for this photo here."
           }}
-        >
-          <div className="relative w-full max-w-2xl" onClick={(e) => e.stopPropagation()}>
-            {/* Close */}
-            <button
-              onClick={() => setActive(null)}
-              className="absolute -top-10 right-0 text-white/70 hover:text-white transition-colors"
-            >
-              <X className="h-6 w-6" />
-            </button>
-
-            {/* Image */}
-            <div
-              className={`relative w-full ${item.aspect || "aspect-video"} overflow-hidden rounded-t-lg ${item.image ? "" : "photo-hatch"}`}
-              style={{ background: item.shade }}
-            >
-              {item.image && (
-                <Image
-                  src={item.image}
-                  alt={item.label}
-                  fill
-                  className="object-contain"
-                />
-              )}
-            </div>
-
-            {/* Caption */}
-            <div className="bg-white rounded-b-lg px-6 py-4">
-              <p className="font-medium text-ink text-sm mb-1">{item.label}</p>
-              <p className="eyebrow text-[0.62rem] text-muted-foreground mb-3">{item.sublabel}</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Placeholder caption — add a description for this photo here.
-              </p>
-            </div>
-          </div>
-        </div>
+          onClose={() => setActive(null)}
+        />
       )}
     </>
   );

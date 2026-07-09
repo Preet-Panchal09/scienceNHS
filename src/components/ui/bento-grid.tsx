@@ -19,6 +19,7 @@ interface BentoCardProps extends ComponentPropsWithoutRef<"div"> {
   gridColumnSpan?: number
   gridRowStart?: number
   gridRowSpan?: number
+  onImageClick?: () => void
 }
 
 const BentoGrid = ({ children, className, ...props }: BentoGridProps) => {
@@ -47,6 +48,7 @@ const BentoCard = ({
   gridColumnSpan,
   gridRowStart,
   gridRowSpan,
+  onImageClick,
   ...props
 }: BentoCardProps) => {
   // If no explicit grid placement, use default styling (for other uses)
@@ -74,17 +76,28 @@ const BentoCard = ({
       {...props}
     >
       <div className="absolute inset-0 overflow-hidden">
-        {background}
+        {onImageClick ? (
+          <button
+            type="button"
+            onClick={onImageClick}
+            className="absolute inset-0 w-full h-full cursor-pointer"
+            aria-label={`View ${name} in lightbox`}
+          >
+            {background}
+          </button>
+        ) : (
+          background
+        )}
       </div>
 
       {/* Gradient overlay for readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
       {/* Content overlay */}
-      <div className={cn(
-        "relative z-10 p-4 sm:p-5",
-        overlayPosition === "bottom" ? "flex flex-col items-start" : "flex flex-col items-center text-center"
-      )}>
+            <div className={cn(
+              "pointer-events-none relative z-10 p-4 sm:p-5",
+              overlayPosition === "bottom" ? "flex flex-col items-start" : "flex flex-col items-center text-center"
+            )}>
         {Icon && (
           <div className="mb-2 sm:mb-3 opacity-90">
             <div className="h-8 w-8 sm:h-10 sm:w-10 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-sm">
