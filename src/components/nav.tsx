@@ -2,28 +2,36 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { clubInfo } from "@/data/club-info";
 
-const links = clubInfo.navigation.filter(l => l.label !== "Support SNHS");
+const links = clubInfo.navigation.filter((link) => link.label !== "Support SNHS");
 
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-paper/95 backdrop-blur-sm">
-      <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
+    <header
+      className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur-[6px]"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      }}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md overflow-hidden bg-white">
+          <div className="flex h-9 w-9 items-center justify-center overflow-hidden border border-border bg-white">
             <Image src={clubInfo.logoPath} alt="Center Grove Trojans" width={32} height={32} className="object-contain" />
           </div>
           <div>
-            <p className="font-serif text-[1.05rem] leading-none text-ink tracking-tight">
+            <p className="font-serif text-[1rem] leading-none text-ink">
               {clubInfo.shortName}
             </p>
             <p className="eyebrow text-[0.58rem] text-muted-foreground leading-none mt-0.5">
@@ -32,17 +40,17 @@ export function Nav() {
           </div>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden items-center gap-7 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
               className={cn(
-                "px-4 py-2 rounded-md text-sm transition-colors duration-150",
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:bg-primary after:transition-transform",
                 pathname === l.href
-                  ? "bg-primary/10 text-primary font-medium"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  ? "font-medium text-ink after:scale-x-100"
+                  : "text-muted-foreground after:scale-x-0 hover:text-foreground"
               )}
             >
               {l.label}
@@ -50,42 +58,55 @@ export function Nav() {
           ))}
         </nav>
 
-        {/* Donate CTA */}
         <div className="flex items-center gap-3">
           <Link
             href="/donate"
+            aria-current={pathname === "/donate" ? "page" : undefined}
             className={cn(
-              "hidden md:inline-flex items-center h-9 px-5 rounded-full text-sm font-semibold transition-all duration-150",
+              "hidden h-9 items-center border px-5 text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:translate-y-px md:inline-flex",
               pathname === "/donate"
-                ? "bg-gold text-white"
-                : "bg-primary text-primary-foreground hover:bg-red-700"
+                ? "border-primary bg-primary text-white"
+                : "border-primary bg-primary text-white hover:bg-[oklch(.43_.19_24)]"
             )}
           >
             Support {clubInfo.shortName}
           </Link>
           <button
+            ref={menuButtonRef}
+            type="button"
             onClick={() => setOpen(!open)}
-            className="md:hidden flex items-center justify-center h-9 w-9 rounded-md border border-border text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Toggle menu"
+            className="flex h-9 w-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground md:hidden"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden border-t border-border bg-paper px-6 py-4 flex flex-col gap-1">
+      <div
+        id="mobile-navigation"
+        aria-hidden={!open}
+        inert={!open}
+        className={cn(
+          "grid bg-surface transition-[grid-template-rows,border-color] duration-300 ease-[var(--ease-out)] md:hidden",
+          open ? "grid-rows-[1fr] border-t border-border" : "pointer-events-none grid-rows-[0fr] border-t border-transparent"
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="flex flex-col gap-1 px-6 py-4">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
+              aria-current={pathname === l.href ? "page" : undefined}
               className={cn(
-                "px-3 py-2.5 rounded-md text-sm transition-colors",
+                "border-b border-border px-1 py-3 text-sm transition-colors",
                 pathname === l.href
-                  ? "bg-primary/10 text-primary font-medium"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  ? "font-medium text-primary"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {l.label}
@@ -94,12 +115,14 @@ export function Nav() {
           <Link
             href="/donate"
             onClick={() => setOpen(false)}
-            className="mt-2 flex items-center justify-center h-10 px-4 rounded-full bg-primary text-primary-foreground text-sm font-semibold"
+            aria-current={pathname === "/donate" ? "page" : undefined}
+            className="mt-3 flex h-10 items-center justify-center bg-primary px-4 text-sm font-semibold text-primary-foreground"
           >
             Support {clubInfo.shortName}
           </Link>
+          </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

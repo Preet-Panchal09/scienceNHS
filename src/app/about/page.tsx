@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import Carousel from "@/components/ui/carousel-card";
 import {
   clubInfo,
@@ -20,19 +20,21 @@ export default function AboutPage() {
   // Map aboutGallery to CardData format expected by the carousel
   const cardData = aboutGallery.map(item => ({
     imgUrl: item.image,
-    content: `${item.label} - ${item.sublabel}`,
-    caption: item.caption
+    content: item.label,
+    subtitle: item.sublabel,
+    caption: item.caption,
   }));
 
   return (
     <>
       <Nav />
+      <main>
 
       {/* ── HEADER ── */}
-      <section className="bg-white pt-16 pb-16 lg:pt-24 lg:pb-20 border-b border-border">
+      <section className="editorial-reveal border-b border-border bg-paper py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <p className="eyebrow text-muted-foreground mb-4">About</p>
-          <h1 className="display text-[2rem] sm:text-[2.6rem] lg:text-[3.2rem] text-ink mb-4 leading-[1.08] max-w-xl">
+          <p className="eyebrow mb-4 text-primary">About</p>
+          <h1 className="display mb-5 max-w-2xl text-[2.5rem] leading-[1.02] text-ink sm:text-[3.4rem] lg:text-[4.5rem]">
             Science National<br />
             <span className="text-primary">Honor Society</span>
           </h1>
@@ -41,14 +43,13 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
-      <div className="h-1 bg-primary" />
 
       {/* ── MISSION ── */}
-      <section className="py-20 border-b border-border">
+      <section className="section-reveal border-b border-border bg-surface py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-12 lg:gap-20 items-start">
             {/* Quick facts */}
-            <div>
+            <div className="border-t border-ink pt-1">
               <p className="eyebrow text-muted-foreground mb-6">Quick Facts</p>
               <div className="space-y-0">
                 {[
@@ -88,36 +89,48 @@ export default function AboutPage() {
       </section>
 
       {/* ── LEADERSHIP ── */}
-      <section className="py-20 bg-muted">
+      <section className="section-reveal border-b border-border bg-green-ghost py-12">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-6 sm:grid-cols-[10rem_1fr] sm:items-baseline">
+          <p className="eyebrow text-muted-foreground">Chapter Founder</p>
+          <p className="text-sm leading-relaxed text-ink">
+            Founded at Center Grove by <span className="font-medium">{clubInfo.founder}</span>,
+            who helped create a chapter built around curiosity, service, and community outreach.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-reveal bg-surface-soft py-20">
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-muted-foreground mb-3">Team</p>
           <h2 className="display text-[1.9rem] text-ink mb-10">
             {clubInfo.leadershipYear} Leadership
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {leadership.map((l) => (
-              <div key={l.name} className="bg-white border border-border rounded-lg p-5">
-                              <div className="relative w-full aspect-square rounded-lg overflow-hidden mb-4 flex items-center justify-center" style={{ background: "#c8102e" }}>
-                                {l.image ? (
-                                  <Image src={l.image} alt={l.name} fill className="object-cover object-top" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                                ) : (
-                    l.name.split(" ").map((n) => n[0]).join("").slice(0, 2)
-                  )}
+              <article key={l.name} className="border border-border bg-surface p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/40">
+                <div className="relative mb-4 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-sm bg-surface-soft">
+                  <ImageWithSkeleton
+                    src={l.image}
+                    alt={l.name}
+                    fill
+                    className="object-cover object-top"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                 </div>
                 <p className="font-medium text-ink text-sm mb-0.5">{l.name}</p>
                 <p className="eyebrow text-[0.62rem] text-muted-foreground mb-1">{l.role}</p>
                 {l.grade && (
                   <p className="text-xs text-muted-foreground">{l.grade} Year</p>
                 )}
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* ── PHOTO GALLERY ── */}
-      <section className="py-20 border-b border-border">
+      <section className="section-reveal border-b border-border bg-paper py-20">
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-muted-foreground mb-3">Gallery</p>
           <h2 className="display text-[1.9rem] text-ink mb-10">Club in Action</h2>
@@ -125,6 +138,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </>
   );

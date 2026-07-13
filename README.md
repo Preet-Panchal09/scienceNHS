@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Center Grove Science NHS Website
 
-## Getting Started
+The public website for Center Grove High School Science National Honor Society.
+It documents the chapter's purpose, leadership, events, outreach, and future
+community-support plans.
 
-First, run the development server:
+## Local Development
+
+This repository uses npm and requires Node.js 22.6 or newer. The test suite uses
+Node's built-in TypeScript type stripping, so no additional test runner is needed.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content Updates
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Routine content should stay in the data files rather than being copied into
+components:
 
-## Learn More
+- `src/data/club-info.ts`: chapter details, contact information, statistics, and leadership.
+- `src/data/events.ts`: published and draft event records.
+- `src/data/page-content.ts`: homepage and future-support copy.
+- `src/data/home-gallery.ts` and `src/data/about-gallery.ts`: editable gallery labels and captions.
+- `src/data/event-galleries.ts`: generated event gallery entries.
 
-To learn more about Next.js, take a look at the following resources:
+To add photos, place them in the matching folder under `public/photos`, then run:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run generate:galleries
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The gallery generators preserve manually edited labels and captions for images
+that already exist.
 
-## Deploy on Vercel
+Draft events use `draft: true`. Complete the event's date, name, description,
+location, time, and image before removing that flag. Event page URLs are derived
+from the event `id` automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verification
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+See `PROJECT_BRIEF.md` for the project's audience, content direction, privacy
+constraints, and long-term goals.

@@ -63,13 +63,11 @@ const BentoCard = ({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-2xl",
+        "group relative overflow-hidden rounded-md border border-border",
         // Remove masonry styles when using explicit grid
         hasExplicitPlacement && "break-inside-auto",
         // light styles
-        "bg-background [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]",
-        // dark styles
-        "dark:bg-background transform-gpu dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] dark:[border:1px_solid_rgba(255,255,255,.1)]",
+        "bg-surface-soft transform-gpu",
         className
       )}
       style={hasExplicitPlacement ? finalStyle : (aspectRatio ? { aspectRatio } : undefined)}
@@ -100,7 +98,7 @@ const BentoCard = ({
             )}>
         {Icon && (
           <div className="mb-2 sm:mb-3 opacity-90">
-            <div className="h-8 w-8 sm:h-10 sm:w-10 flex items-center justify-center rounded-full bg-white/10 backdrop-blur-sm">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 sm:h-10 sm:w-10">
               <Icon className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
             </div>
           </div>

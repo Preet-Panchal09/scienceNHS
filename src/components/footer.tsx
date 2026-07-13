@@ -4,20 +4,20 @@ import { clubInfo } from "@/data/club-info";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-foreground mt-auto">
-      <div className="mx-auto max-w-7xl px-6 py-12">
+    <footer className="mt-auto border-t-4 border-primary bg-surface">
+      <div className="mx-auto max-w-7xl px-6 py-12 lg:py-14">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-10 md:gap-16">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md overflow-hidden bg-white">
+              <div className="flex h-8 w-8 items-center justify-center overflow-hidden bg-white">
                 <Image src={clubInfo.logoPath} alt="Center Grove Trojans" width={28} height={28} className="object-contain" />
               </div>
-              <span className="font-serif text-white text-[1rem]">
+              <span className="font-serif text-[1.2rem] text-ink">
                 {clubInfo.name}
               </span>
             </div>
-            <p className="text-sm text-white/40 max-w-xs leading-relaxed">
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               Chapter {clubInfo.chapter} · {clubInfo.school} · {clubInfo.city}.
               Promoting scientific excellence through education and community
               service since {clubInfo.founded}.
@@ -26,13 +26,13 @@ export function Footer() {
 
           {/* Navigation */}
           <div>
-            <p className="eyebrow text-white/40 mb-4">Navigate</p>
+            <p className="eyebrow mb-4 text-primary">Navigate</p>
             <ul className="space-y-2.5">
               {clubInfo.navigation.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-white/60 hover:text-white transition-colors"
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {l.label}
                   </Link>
@@ -43,33 +43,33 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="eyebrow text-white/40 mb-4">Contact</p>
+            <p className="eyebrow mb-4 text-primary">Contact</p>
             <ul className="space-y-2.5">
-              <li className="text-sm text-white/60">
+              <li className="text-sm text-muted-foreground">
                 {clubInfo.contact.sponsorName}
               </li>
               <li>
                 <a
                   href={`mailto:${clubInfo.contact.sponsorEmail}`}
-                  className="text-sm text-white/60 hover:text-white transition-colors break-all"
+                  className="break-all text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {clubInfo.contact.sponsorEmail}
                 </a>
               </li>
-              <li className="text-sm text-white/60">
+              <li className="text-sm text-muted-foreground">
                 {clubInfo.contact.sponsorLocation}
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="h-px bg-white/10 my-10" />
+        <div className="my-10 h-px bg-border" />
 
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
-          <p className="eyebrow text-white/40 text-[0.65rem]">
+          <p className="eyebrow text-[0.65rem] text-muted-foreground">
             {clubInfo.name} · Chapter {clubInfo.chapter} · {clubInfo.copyrightYear}
           </p>
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-muted-foreground">
             {clubInfo.school} · {clubInfo.city}
           </p>
         </div>

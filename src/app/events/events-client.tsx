@@ -1,321 +1,196 @@
-'use client';
+"use client";
 
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MapPin, Clock } from "lucide-react";
-import { rawEvents, clubInfo } from "@/data/club-info";
-import { useState } from "react";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
+import { clubInfo } from "@/data/club-info";
+import { ImageWithSkeleton } from "@/components/image-with-skeleton";
+import type { EventSummary } from "@/data/types";
+import {
+  formatSchoolYear,
+  getEventDate,
+  getEventHref,
+  getSchoolYear,
+} from "@/lib/events";
 
-const typeColors: Record<string, { bg: string; text: string }> = clubInfo.eventColors;
+interface EventsClientProps {
+  events: EventSummary[];
+}
 
-// Helper function to get school year from a date
-// School year starts in September: Sep-Dec of year Y → Y-(Y+1), Jan-Aug of year Y → (Y-1)-Y
-const getSchoolYear = (year: number, month: string): number => {
-  // Support both full and abbreviated month names
-  const monthNames:Record<string, number> = {
-    'January': 0, 'Jan': 0,
-    'February': 1, 'Feb': 1,
-    'March': 2, 'Mar': 2,
-    'April': 3, 'Apr': 3,
-    'May': 4,
-    'June': 5, 'Jun': 5,
-    'July': 6, 'Jul': 6,
-    'August': 7, 'Aug': 7,
-    'September': 8, 'Sep': 8,
-    'October': 9, 'Oct': 9,
-    'November': 10, 'Nov': 10,
-    'December': 11, 'Dec': 11
-  };
-  const monthIndex = monthNames[month];
-  
-  // September (8) to December (11) → school year starts that same year
-  // January (0) to August (7) → school year started previous year
-  if (monthIndex !== undefined && monthIndex >= 8) { // September to December
-    return year;
-  } else { // January to August or unknown
-    return year - 1;
-  }
-};
+interface EventArchive {
+  schoolYears: number[];
+  upcoming: Record<number, EventSummary[]>;
+  past: Record<number, EventSummary[]>;
+}
 
-// Helper function to format school year as "2024-25"
-const formatSchoolYear = (schoolYearStart: number): string => {
-  const endYear = schoolYearStart + 1;
-  const shortEndYear = String(endYear).slice(-2); // Get last 2 digits
-  return `${schoolYearStart}-${shortEndYear}`;
-};
-
-export default function EventsClient() {
-  // Get all valid school years from events (ignore placeholder year 0)
-  // School year is determined by the event's month and year
-  const schoolYears = [...new Set(rawEvents
-    .filter(e => e.year > 0 && e.month)
-    .map(e => getSchoolYear(e.year, e.month!))
-  )].sort((a, b) => b - a); // Descending order (newest first)
-
-  // Group events by school year
-  const eventsBySchoolYear: Record<number, typeof rawEvents> = {};
-  rawEvents.forEach(event => {
-    if (!event.year || event.year === 0 || !event.month) return;
-    const schoolYear = getSchoolYear(event.year, event.month);
-    if (!eventsBySchoolYear[schoolYear]) eventsBySchoolYear[schoolYear] = [];
-    eventsBySchoolYear[schoolYear].push(event);
-  });
-
-  // Sort eventswithin each school year by date
-  const sortedEventsBySchoolYear: Record<number, typeof rawEvents> = {};
-  schoolYears.forEach(schoolYear => {
-    sortedEventsBySchoolYear[schoolYear] = [...eventsBySchoolYear[schoolYear]||[]].sort((a, b) => {
-      const dateA = new Date(`${a.month} ${a.day}, ${a.year}`);
-      const dateB = new Date(`${b.month} ${b.day}, ${b.year}`);
-      return dateA.getTime() - dateB.getTime();
-    });
-  });
-
-  // Today's date (set to start of day for comparison)
+function buildEventArchive(events: EventSummary[]): EventArchive {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const todayTime = today.getTime();
 
-  // Split events into upcoming and past for each school year
-  const upcomingEventsBySchoolYear: Record<number, typeof rawEvents> = {};
-  const pastEventsBySchoolYear: Record<number, typeof rawEvents> = {};
+  const grouped: Record<number, EventSummary[]> = {};
+  for (const event of events) {
+    const schoolYear = getSchoolYear(event);
+    if (schoolYear === null) continue;
+    (grouped[schoolYear] ??= []).push(event);
+  }
 
-  schoolYears.forEach(schoolYear => {
-    const events = sortedEventsBySchoolYear[schoolYear] || [];
-    const upcoming = events.filter(event => {
-      if (!event.month || !event.day || !event.year) return false;
-      const eventDate = new Date(`${event.month} ${event.day}, ${event.year}`);
-      return !isNaN(eventDate.getTime()) && eventDate.getTime() >= todayTime;
+  const schoolYears = Object.keys(grouped)
+    .map(Number)
+    .sort((a, b) => b - a);
+  const upcoming: Record<number, EventSummary[]> = {};
+  const past: Record<number, EventSummary[]> = {};
+
+  for (const schoolYear of schoolYears) {
+    const sorted = grouped[schoolYear].toSorted((a, b) => {
+      return (getEventDate(a)?.getTime() ?? 0) - (getEventDate(b)?.getTime() ?? 0);
     });
-    const past = events.filter(event => {
-      if (!event.month || !event.day || !event.year) return false;
-      const eventDate = new Date(`${event.month} ${event.day}, ${event.year}`);
-      return !isNaN(eventDate.getTime()) && eventDate.getTime() < todayTime;
-    });
-    if (upcoming.length) upcomingEventsBySchoolYear[schoolYear] = upcoming;
-    if (past.length) pastEventsBySchoolYear[schoolYear] = past;
-  });
 
-  // Set initial active school year to the most recent year with events, or current school year if none
-  const [activeYear, setActiveYear] = useState<number>(() => {
-    if (schoolYears.length > 0) return schoolYears[0];
-    // Calculate current school year
-    const now = new Date();
-    return getSchoolYear(now.getFullYear(), now.toLocaleString('en-US', { month: 'long' }));
-  });
+    upcoming[schoolYear] = sorted.filter(
+      (event) => (getEventDate(event)?.getTime() ?? 0) >= today.getTime()
+    );
+    past[schoolYear] = sorted.filter(
+      (event) => (getEventDate(event)?.getTime() ?? 0) < today.getTime()
+    );
+  }
 
-  const upcomingEventsToDisplay = upcomingEventsBySchoolYear[activeYear] || [];
-  const pastEventsToDisplay = pastEventsBySchoolYear[activeYear] || [];
+  return { schoolYears, upcoming, past };
+}
+
+function EventCard({ event }: { event: EventSummary }) {
+  const colors = clubInfo.eventColors[event.type];
 
   return (
-    <>
-      {/* ── HEADER ── */}
-      <section className="border-b border-border bg-paper py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <p className="eyebrow text-muted-foreground mb-4">Calendar</p>
-          <h1 className="display text-[2rem] sm:text-[2.6rem] lg:text-[3.2rem] text-ink mb-4 leading-[1.08]">
+    <Link
+      href={getEventHref(event)}
+      className="group grid overflow-hidden border border-border bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/45 sm:grid-cols-[9rem_1fr] lg:flex lg:flex-col"
+    >
+      <div className="relative min-h-36 overflow-hidden border-b border-border">
+        <ImageWithSkeleton src={event.image} alt="" fill sizes="(max-width: 640px) 9rem, (max-width: 1024px) 50vw, 33vw" className="object-cover group-hover:scale-[1.025]" />
+      </div>
+      <div className="flex flex-1 flex-col px-5 py-5">
+        <div className="mb-5 flex items-start justify-between gap-2">
+          <div>
+            <p className="font-serif text-[2.2rem] leading-none text-ink">{event.day}</p>
+            <p className="eyebrow mt-0.5 text-[0.6rem] text-muted-foreground">
+              {event.month} {event.year}
+            </p>
+          </div>
+          <span
+            className="shrink-0 border px-2.5 py-1 font-mono text-[0.6rem] font-medium"
+            style={{ background: colors.bg, color: colors.text }}
+          >
+            {event.type}
+          </span>
+        </div>
+        <h3 className="mb-2 font-serif text-[1.05rem] leading-snug text-ink">
+          {event.name}
+        </h3>
+        <p className="mb-4 flex-1 text-xs leading-relaxed text-muted-foreground">
+          {event.description}
+        </p>
+        <div className="flex flex-col gap-1.5 border-t border-border pt-4">
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+            {event.time}
+          </span>
+          <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+            {event.location}
+          </span>
+        </div>
+        <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
+          View details
+          <ArrowRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function EventSection({ title, events }: { title: string; events: EventSummary[] }) {
+  if (events.length === 0) return null;
+
+  return (
+    <section className="section-reveal mb-14" aria-labelledby={`${title.toLowerCase().replaceAll(" ", "-")}-heading`}>
+      <div className="mx-auto max-w-7xl px-6">
+        <h2
+          id={`${title.toLowerCase().replaceAll(" ", "-")}-heading`}
+          className="display mb-6 text-left text-[1.8rem] text-ink"
+        >
+          {title}
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {events.map((event) => (
+            <EventCard key={event.id} event={event} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function EventsClient({ events }: EventsClientProps) {
+  const archive = useMemo(() => buildEventArchive(events), [events]);
+  const [activeYear, setActiveYear] = useState(() => archive.schoolYears[0] ?? 0);
+  const upcoming = archive.upcoming[activeYear] ?? [];
+  const past = archive.past[activeYear] ?? [];
+
+  return (
+    <main>
+      <section className="editorial-reveal border-b border-border bg-paper py-16 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[1fr_0.55fr] lg:items-end">
+          <div>
+          <p className="eyebrow mb-4 text-primary">Calendar</p>
+          <h1 className="display mb-4 text-[2.5rem] leading-[1.02] text-ink sm:text-[3.4rem] lg:text-[4.5rem]">
             SNHS Events
           </h1>
-          <p className="text-muted-foreground max-w-lg leading-relaxed">
-            Outreach nights, community service, fundraisers, and monthly
-            meetings — here&apos;s what Science NHS does throughout the {clubInfo.copyrightYear}
-            school year.
+          <p className="max-w-lg leading-relaxed text-muted-foreground">
+            Outreach nights, community service, fundraisers, and member meetings -
+            a record of how Science NHS serves the school and wider community.
+          </p>
+          </div>
+          <p className="hidden border-l border-primary pl-6 text-sm leading-relaxed text-muted-foreground lg:block">
+            A school-year archive of hands-on learning, student leadership, and community service.
           </p>
         </div>
       </section>
 
-      {/* ── TABS ── */}
-      <section className="mb-6">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-wrap gap-2">
-            {schoolYears.map(schoolYear => (
-              <button
-                key={schoolYear}
-                onClick={() => setActiveYear(schoolYear)}
-                className={`px-4 py-2 rounded-md transition-colors ${
-                  activeYear === schoolYear
-                    ? "bg-primary text-primary-foreground"
-                    : "border border-border hover:bg-muted"
-                }`}
-
-              >
-                {formatSchoolYear(schoolYear)}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── UPCOMING EVENTS ── */}
-      {upcomingEventsToDisplay.length > 0 && (
+      {archive.schoolYears.length > 0 ? (
         <>
-          <section className="mb-12">
-            <div className="mx-auto max-w-7xl px-6">
-              <h2 className="display text-[1.8rem] text-ink mb-6 text-left">
-                Upcoming Events
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {upcomingEventsToDisplay.map((event) => (
-                  <Link
-                    key={event.id}
-                    href={event.href}
-                    className={`group flex flex-col border border-border rounded-lg overflow-hidden bg-white hover:border-primary/30 hover:shadow-sm transition-all duration-200 ${
-                      event.href === "#" ? "pointer-events-none" : ""
-                    }`}
-                  >
-                    {/* Date / type header */}
-                    <div
-                      className="px-5 py-5 border-b border-border"
-                      style={
-                        event.featured
-                          ? { background: "#fdf5f5" }
-                          : { background: "#ffffff" }
-                      }
-                    >
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <div>
-                          <p className="font-serif text-[2.2rem] text-ink leading-none">
-                            {event.day}
-                          </p>
-                          <p className="eyebrow text-[0.6rem] text-muted-foreground mt-0.5">
-                            {event.month}{event.year ? ` ${event.year}` : ""}
-                          </p>
-                        </div>
-                        <span
-                          className={`text-[0.6rem] font-medium px-2.5 py-1 rounded-full shrink-0 ${
-                            event.href === "#" ? "opacity-50" : ""
-                          }`}
-                          style={{
-                            background: typeColors[event.type]?.bg ?? "#fdf5f5",
-                            color: typeColors[event.type]?.text ?? "#c8102e",
-                          }}
-                        >
-                          {event.type}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex flex-col flex-1 px-5 py-5">
-                      <h2 className="font-serif text-[1.05rem] text-ink mb-2 leading-snug">
-                        {event.name}
-                      </h2>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-4 flex-1">
-                        {event.description}
-                      </p>
-                      <div className="flex flex-col gap-1.5 pt-4 border-t border-border">
-                        {[
-                          { icon: Clock, text: event.time },
-                          { icon: MapPin, text: event.location },
-                        ].map((item, index) => (
-                          <span
-                            key={index}
-                            className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                          >
-                            <item.icon className="h-3 w-3 shrink-0" />
-                            {item.text}
-                          </span>
-                        ))}
-                      </div>
-                      {event.href !== "#" && (
-                        <span className="inline-flex items-center gap-1.5 text-xs text-primary font-medium mt-4">
-                          View details
-                          <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform duration-150" />
-                        </span>
-                      )}
-                    </div>
-                  </Link>
-                ))}
-              </div>
+          <section className="mb-10 border-b border-border bg-surface py-5" aria-label="Filter events by school year">
+            <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-6">
+              {archive.schoolYears.map((schoolYear) => (
+                <button
+                  key={schoolYear}
+                  type="button"
+                  onClick={() => setActiveYear(schoolYear)}
+                  aria-pressed={activeYear === schoolYear}
+                  className={
+                    activeYear === schoolYear
+                      ? "rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground"
+                      : "rounded-md border border-border px-4 py-2 text-sm transition-colors hover:bg-muted"
+                  }
+                >
+                  {formatSchoolYear(schoolYear)}
+                </button>
+              ))}
             </div>
           </section>
-        </>
-      )}
 
-      {/* ── PAST EVENTS ── */}
-      {pastEventsToDisplay.length > 0 && (
-        <>
-          <section className="mb-12">
-            <div className="mx-auto max-w-7xl px-6">
-              <h2 className="display text-[1.8rem] text-ink mb-6 text-left">
-                Past Events
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {pastEventsToDisplay.map((event) => (
-                  <Link
-                    key={event.id}
-                    href={event.href}
-                    className={`group flex flex-col border border-border rounded-lg overflow-hidden bg-white hover:border-primary/30 hover:shadow-sm transition-all duration-200 ${
-                      event.href === "#" ? "pointer-events-none" : ""
-                    }`}
-                  >
-                    {/* Date / type header */}
-                    <div
-                      className="px-5 py-5 border-b border-border"
-                      style={
-                        event.featured
-                          ? { background: "#fdf5f5" }
-                          : { background: "#ffffff" }
-                      }
-                    >
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <div>
-                          <p className="font-serif text-[2.2rem] text-ink leading-none">
-                            {event.day}
-                          </p>
-                          <p className="eyebrow text-[0.6rem] text-muted-foreground mt-0.5">
-                            {event.month}{event.year ? ` ${event.year}` : ""}
-                          </p>
-                        </div>
-                        <span
-                          className={`text-[0.6rem] font-medium px-2.5 py-1 rounded-full shrink-0 ${
-                            event.href === "#" ? "opacity-50" : ""
-                          }`}
-                          style={{
-                            background: typeColors[event.type]?.bg ?? "#fdf5f5",
-                            color: typeColors[event.type]?.text ?? "#c8102e",
-                          }}
-                        >
-                          {event.type}
-                        </span>
-                      </div>
-                    </div>
+          <EventSection title="Upcoming Events" events={upcoming} />
+          <EventSection title="Past Events" events={past} />
 
-                    {/* Content */}
-                    <div className="flex flex-col flex-1 px-5 py-5">
-                      <h2 className="font-serif text-[1.05rem] text-ink mb-2 leading-snug">
-                        {event.name}
-                      </h2>
-                      <p className="text-xs text-muted-foreground leading-relaxed mb-4 flex-1">
-                        {event.description}
-                      </p>
-                      <div className="flex flex-col gap-1.5 pt-4 border-t border-border">
-                        {[
-                          { icon: Clock, text: event.time },
-                          { icon: MapPin, text: event.location },
-                        ].map((item, index) => (
-                          <span
-                            key={index}
-                            className="flex items-center gap-1.5 text-xs text-muted-foreground"
-                          >
-                            <item.icon className="h-3 w-3 shrink-0" />
-                            {item.text}
-                          </span>
-                        ))}
-                      </div>
-                      {event.href !== "#" && (
-                        <span className="inline-flex items-center gap-1.5 text-xs text-primary font-medium mt-4">
-                          View details
-                          <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform duration-150" />
-                        </span>
-                      )}
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
+          {upcoming.length === 0 && past.length === 0 && (
+            <p className="mx-auto max-w-7xl px-6 py-16 text-sm text-muted-foreground">
+              No published events are available for this school year yet.
+            </p>
+          )}
         </>
+      ) : (
+        <p className="mx-auto max-w-7xl px-6 py-20 text-sm text-muted-foreground">
+          Event details will be added here as plans are confirmed.
+        </p>
       )}
-    </>
+    </main>
   );
 }

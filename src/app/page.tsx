@@ -1,214 +1,144 @@
-"use client"
-
-import { useState } from "react"
-import Link from "next/link"
-import { ArrowRight, Calendar, MapPin, Users, FlaskConical, BookOpen } from "lucide-react"
-import Image from "next/image"
-import { BentoCard, BentoGrid } from "@/components/ui/bento-grid"
-import { Nav } from "@/components/nav"
-import { Footer } from "@/components/footer"
-import { clubInfo, upcomingEvents } from "@/data/club-info"
-import { homeGallery } from "@/data/home-gallery"
-import BentoLightbox from "@/components/bento-gallery-client"
-
-const pillars = [
-  {
-    icon: FlaskConical,
-    title: "Scientific Outreach",
-    desc: "Members run outreach events at local elementary and middle schools — science fairs, lab nights, and hands-on activities that foster a love for science in younger students.",
-  },
-  {
-    icon: BookOpen,
-    title: "Peer Tutoring",
-    desc: "Students both receive help and tutor others in biology, chemistry, and physics — deepening engagement and interest in science courses across CGHS.",
-  },
-  {
-    icon: Users,
-    title: "Leadership & Scholarships",
-    desc: "SNHS develops leadership through organizing events and community service initiatives, and provides access to scholarship opportunities for dedicated members.",
-  },
-]
+import Link from "next/link";
+import { ArrowRight, Calendar, MapPin } from "lucide-react";
+import { Footer } from "@/components/footer";
+import { HomeGallerySection } from "@/components/home-gallery-section";
+import { ImageWithSkeleton } from "@/components/image-with-skeleton";
+import { Nav } from "@/components/nav";
+import { clubInfo } from "@/data/club-info";
+import { rawEvents } from "@/data/events";
+import { missionPillars } from "@/data/page-content";
+import { getEventHref, getNextEvent } from "@/lib/events";
 
 export default function HomePage() {
-  const [activeBentoIndex, setActiveBentoIndex] = useState<number | null>(null)
-  const nextEvent = upcomingEvents.find(e => e.isNext)
-
-  // Bento grid layout: 9x9 fixed grid with specific image placements
-  // Only use first 4 images from gallery
-  const bentoImages = homeGallery.slice(0, 4).map((slide, index) => ({
-    ...slide,
-    gridColumnStart: index === 0 ? 1 : index === 1 ? 6 : index === 2 ? 1 : 6,
-    gridColumnSpan:  index === 0 ? 5 : index === 1 ? 4 : index === 2 ? 5 : 4,
-    gridRowStart:    index === 0 ? 1 : index === 1 ? 1 : index === 2 ? 5 : 6,
-    gridRowSpan:     index === 0 ? 4 : index === 1 ? 5 : index === 2 ? 5 : 4,
-  }))
-
-  const activeBentoImage =
-    activeBentoIndex !== null ? bentoImages[activeBentoIndex] : null
+  const nextEvent = getNextEvent(rawEvents);
 
   return (
     <>
       <Nav />
+      <main>
+        <section className="overflow-hidden border-b border-border bg-paper">
+          <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 lg:grid-cols-[0.88fr_1.12fr]">
+            <div className="editorial-reveal flex flex-col justify-between px-6 py-12 sm:py-16 lg:pr-16 lg:py-20">
+              <p className="eyebrow max-w-lg text-muted-foreground">
+                {clubInfo.school} / Chapter {clubInfo.chapter} / Greenwood, Indiana
+              </p>
 
-      {/* ── HERO ── */}
-      <section className="bg-white pt-16 pb-16 lg:pt-24 lg:pb-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="max-w-2xl">
-            <p className="eyebrow text-muted-foreground mb-5">
-              {clubInfo.school} · Chapter {clubInfo.chapter} · Est. {clubInfo.founded}
-            </p>
-            <h1 className="display text-[2.4rem] sm:text-[3.4rem] lg:text-[4rem] text-ink mb-6 leading-[1.05]">
-              Welcome to{" "}
-              <span className="text-primary">{clubInfo.shortName}</span>
-            </h1>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-4 max-w-lg">
-              We are {clubInfo.school}&apos;s {clubInfo.name} —
-              a community of students passionate about science and committed to
-              sharing that passion with others.
-            </p>
-            <p className="text-muted-foreground leading-relaxed mb-10 max-w-lg">
-              Whether you&apos;re a prospective member, a parent, or just curious
-              about what we do — you&apos;re in the right place.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/events"
-                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-semibold transition-all duration-150 hover:bg-red-700"
-              >
-                View Events
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/donate"
-                className="inline-flex items-center h-11 px-6 rounded-full border-2 border-foreground text-foreground text-sm font-semibold transition-all duration-150 hover:bg-foreground hover:text-white"
-              >
-                Support {clubInfo.shortName}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── PHOTO BENTO GRID (9x9 Fixed Grid) ── */}
-      <section className="bg-white border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:py-16">
-          <BentoGrid className="gap-2 lg:gap-3 aspect-[9/7] min-h-[500px]">
-            {bentoImages.map((slide, index) => (
-              <BentoCard
-                key={slide.image}
-                name={slide.label}
-                background={
-                  <Image
-                    src={slide.image}
-                    alt={slide.label}
-                    fill
-                    className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    priority={slide.label === homeGallery[0].label}
-                  />
-                }
-                description={slide.sublabel}
-                overlayPosition="bottom"
-                gridColumnStart={slide.gridColumnStart}
-                gridColumnSpan={slide.gridColumnSpan}
-                gridRowStart={slide.gridRowStart}
-                gridRowSpan={slide.gridRowSpan}
-                onImageClick={() => setActiveBentoIndex(index)}
-              />
-            ))}
-          </BentoGrid>
-        </div>
-      </section>
-
-      {/* ── WHAT WE DO ── */}
-      <section className="py-24 bg-white border-b border-border">
-        <div className="mx-auto max-w-7xl px-6">
-          <p className="eyebrow text-primary mb-3">Our Mission</p>
-          <h2 className="display text-[2rem] text-ink mb-12 max-w-lg">
-            Science as a responsibility — not just a subject.
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {pillars.map((p) => {
-              const Icon = p.icon
-              return (
-                <div key={p.title} className="relative pl-6 border-l-2 border-secondary">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Icon className="h-4 w-4 text-primary" />
-                    <h3 className="font-medium text-ink text-sm">{p.title}</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {p.desc}
-                  </p>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ── NEXT EVENT FEATURE ── */}
-      {nextEvent && (
-        <section className="py-24 bg-muted">
-          <div className="mx-auto max-w-7xl px-6">
-            <p className="eyebrow text-primary mb-10">Next Event</p>
-
-            <Link href={nextEvent.href} className="group block">
-              <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] border border-border rounded-2xl overflow-hidden bg-white hover:border-primary/30 hover:shadow-md transition-all duration-200">
-                {/* Date panel */}
-                <div
-                  className="relative flex flex-col justify-between p-6 sm:p-8 lg:p-10"
-                  style={{ background: "#c8102e" }}
-                >
-                  <div>
-                    <p className="eyebrow text-white/40 text-[0.6rem] mb-6">
-                      Outreach Event
-                    </p>
-                    <div>
-                      <p className="font-serif text-[3.5rem] sm:text-[5rem] text-white leading-none mb-1">
-                        {nextEvent.day}
-                      </p>
-                      <p className="eyebrow text-white/60">{nextEvent.month} {nextEvent.year}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Info panel */}
-                <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-                  <div>
-                    <h2 className="display text-[1.7rem] text-ink mb-4 leading-[1.15]">
-                      {nextEvent.name}
-                    </h2>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-md">
-                      {nextEvent.description}
-                    </p>
-                    <div className="flex flex-col gap-2 mb-8">
-                      {[
-                        { icon: Calendar, text: `${nextEvent.day} ${nextEvent.month}, ${nextEvent.year} · ${nextEvent.time}` },
-                        { icon: MapPin, text: nextEvent.location },
-                      ].map((item) => (
-                        <p
-                          key={item.text}
-                          className="flex items-center gap-2 text-xs text-muted-foreground"
-                        >
-                          <item.icon className="h-3.5 w-3.5 shrink-0 text-primary/60" />
-                          {item.text}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-2 text-sm text-primary font-medium">
-                    View full event details
-                    <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform duration-150" />
-                  </span>
+              <div className="max-w-2xl py-16 lg:py-20">
+                <p className="mb-5 font-mono text-xs text-primary">Curiosity. Service. Community.</p>
+                <h1 className="display text-[clamp(3.3rem,7vw,6.7rem)] leading-[0.91] text-ink">
+                  Science belongs in the <span className="text-primary">community.</span>
+                </h1>
+                <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  Center Grove students turn what they learn into science nights, lab
+                  experiences, and hands-on outreach for younger learners across our community.
+                </p>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link href="/events" className="action-primary">
+                    Explore our events
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link href="/about" className="action-secondary">
+                    Meet the chapter
+                  </Link>
                 </div>
               </div>
-            </Link>
+
+              <div className="grid grid-cols-1 border-t border-ink/20 pt-4 text-sm text-muted-foreground sm:grid-cols-3">
+                <p className="py-2 sm:pr-4">Student-led at Center Grove</p>
+                <p className="border-border py-2 sm:border-l sm:px-4">Founded {clubInfo.founded}</p>
+                <p className="border-border py-2 sm:border-l sm:pl-4">Outreach beyond the classroom</p>
+              </div>
+            </div>
+
+            <div className="image-frame relative min-h-[52svh] overflow-hidden border-x-0 border-b-0 lg:min-h-full lg:border-y-0 lg:border-r-0">
+              <ImageWithSkeleton
+                src="/photos/home-gallery/main.jpg"
+                alt="Science NHS members working together at a Center Grove event"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 56vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent px-6 pb-6 pt-24 text-white">
+                <p className="max-w-xs font-serif text-lg leading-snug">Hands-on science, shared beyond the classroom.</p>
+                <p className="eyebrow text-[0.58rem] text-white/75">Center Grove / In the field</p>
+              </div>
+              <div className="absolute left-0 top-10 h-20 w-1 bg-primary" aria-hidden="true" />
+            </div>
           </div>
         </section>
-      )}
+
+        <section className="section-reveal border-b border-border bg-surface-soft py-20 lg:py-28" aria-labelledby="mission-heading">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <p className="eyebrow mb-5 text-primary">Why we exist</p>
+              <h2 id="mission-heading" className="display max-w-lg text-[clamp(2.35rem,5vw,4.35rem)] text-ink">
+                Science is more powerful when it is shared.
+              </h2>
+            </div>
+            <div className="border-t border-foreground">
+              {missionPillars.map((pillar, index) => (
+                <article key={pillar.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-border py-7 sm:grid-cols-[4rem_12rem_1fr] sm:gap-6">
+                  <span className="font-mono text-xs text-primary">0{index + 1}</span>
+                  <h3 className="text-sm font-semibold text-ink">{pillar.title}</h3>
+                  <p className="col-start-2 text-sm leading-relaxed text-muted-foreground sm:col-start-3">
+                    {pillar.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <HomeGallerySection />
+
+        {nextEvent && (
+          <section className="section-reveal bg-paper py-20 lg:py-28" aria-labelledby="next-event-heading">
+            <div className="mx-auto max-w-7xl px-6">
+              <div className="mb-8 flex items-end justify-between gap-6 border-b border-foreground pb-4">
+                <div>
+                  <p className="eyebrow mb-2 text-primary">On the calendar</p>
+                  <h2 id="next-event-heading" className="display text-3xl text-ink sm:text-4xl">Next event</h2>
+                </div>
+                <Link href="/events" className="hidden text-sm font-medium text-ink hover:text-primary sm:inline-flex sm:items-center sm:gap-2">
+                  Full calendar <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <Link href={getEventHref(nextEvent)} className="group grid overflow-hidden border border-border bg-surface lg:grid-cols-[1.15fr_0.85fr]">
+                <div className="relative min-h-[22rem] overflow-hidden">
+                  <ImageWithSkeleton
+                    src={nextEvent.image}
+                    alt={`${nextEvent.name} at ${nextEvent.location}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                  <div className="absolute left-0 top-0 bg-primary px-4 py-3 font-mono text-xs text-white">
+                    {nextEvent.type} / {nextEvent.year}
+                  </div>
+                </div>
+                <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-12">
+                  <div>
+                    <p className="display text-[4.5rem] leading-none text-primary">{nextEvent.day}</p>
+                    <p className="eyebrow mt-1 text-muted-foreground">{nextEvent.month} {nextEvent.year}</p>
+                    <h3 className="display mt-10 text-3xl leading-tight text-ink">{nextEvent.name}</h3>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{nextEvent.description}</p>
+                    <div className="mt-7 space-y-2 border-t border-border pt-5 text-xs text-muted-foreground">
+                      <p className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" aria-hidden="true" />{nextEvent.time}</p>
+                      <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" aria-hidden="true" />{nextEvent.location}</p>
+                    </div>
+                  </div>
+                  <span className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+                    View event details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            </div>
+          </section>
+        )}
+      </main>
       <Footer />
-            <BentoLightbox image={activeBentoImage} onClose={() => setActiveBentoIndex(null)} />
     </>
-  )
+  );
 }
