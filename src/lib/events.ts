@@ -27,19 +27,26 @@ const MONTH_INDEX: Record<string, number> = {
   december: 11,
 };
 
-type DatedEvent = Pick<Event, "day" | "month" | "year">;
+type DatedEvent = Pick<Event, "date">;
 
 export function getEventDate(event: DatedEvent): Date | null {
-  const monthIndex = MONTH_INDEX[event.month.trim().toLowerCase()];
-  const day = Number(event.day);
+  if (!event.date) return null;
 
-  if (monthIndex === undefined || !Number.isInteger(day) || day < 1 || event.year < 1) {
+  const monthIndex = MONTH_INDEX[event.date.month.trim().toLowerCase()];
+  const day = Number(event.date.day);
+
+  if (
+    monthIndex === undefined ||
+    !Number.isInteger(day) ||
+    day < 1 ||
+    event.date.year < 1
+  ) {
     return null;
   }
 
-  const date = new Date(event.year, monthIndex, day);
+  const date = new Date(event.date.year, monthIndex, day);
   if (
-    date.getFullYear() !== event.year ||
+    date.getFullYear() !== event.date.year ||
     date.getMonth() !== monthIndex ||
     date.getDate() !== day
   ) {
@@ -65,14 +72,14 @@ export function getEventHref(event: Pick<Event, "id">): `/events/${string}` {
 
 export function isPublishedEvent(event: Event): boolean {
   return (
-    !event.draft &&
+    event.status === "published" &&
     Boolean(
       event.id.trim() &&
-        event.name.trim() &&
-        event.description.trim() &&
-        event.location.trim() &&
-        event.time.trim() &&
-        event.image.trim()
+        event.title.trim() &&
+        event.descriptions.short.trim() &&
+        event.location.name.trim() &&
+        event.time.display.trim() &&
+        event.primaryImage.trim()
     ) &&
     getEventDate(event) !== null
   );
@@ -83,8 +90,19 @@ export function getPublishedEvents(events: readonly Event[]): Event[] {
 }
 
 export function toEventSummary(event: Event): EventSummary {
-  const { id, day, month, year, name, type, description, location, time, featured, image } = event;
-  return { id, day, month, year, name, type, description, location, time, featured, image };
+  const {
+    id,
+    title,
+    category,
+    date,
+    time,
+    descriptions,
+    location,
+    featured,
+    primaryImage,
+  } = event;
+
+  return { id, title, category, date, time, descriptions, location, featured, primaryImage };
 }
 
 export function getNextEvent(events: readonly Event[], now = new Date()): Event | null {

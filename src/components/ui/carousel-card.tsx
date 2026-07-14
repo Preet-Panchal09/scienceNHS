@@ -11,6 +11,8 @@ interface CardData {
   content: string;
   caption?: string;
   subtitle?: string;
+  aspect?: GalleryItem["aspect"];
+  alt?: string;
 }
 
 interface CarouselProps {
@@ -25,10 +27,10 @@ export default function Carousel({ data = [], showCarousel = true }: CarouselPro
   const images = useMemo<GalleryItem[]>(
     () => data.map((item) => ({
       image: item.imgUrl,
-      label: item.content,
+      label: item.alt ?? item.content,
       sublabel: item.subtitle ?? "",
       caption: item.caption,
-      aspect: "aspect-video",
+      aspect: item.aspect ?? "aspect-video",
     })),
     [data]
   );
@@ -54,16 +56,18 @@ export default function Carousel({ data = [], showCarousel = true }: CarouselPro
           <button
             type="button"
             onClick={() => scroll(-1)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-ink transition-[background-color,transform] hover:bg-muted active:scale-95"
+            className="custom-tooltip flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-ink transition-[background-color,transform] hover:bg-muted active:scale-95"
             aria-label="Scroll gallery backward"
+            data-tooltip="Previous photos"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => scroll(1)}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-ink transition-[background-color,transform] hover:bg-muted active:scale-95"
+            className="custom-tooltip flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-ink transition-[background-color,transform] hover:bg-muted active:scale-95"
             aria-label="Scroll gallery forward"
+            data-tooltip="Next photos"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -104,8 +108,9 @@ export default function Carousel({ data = [], showCarousel = true }: CarouselPro
           >
             <ImageWithSkeleton
               src={card.imgUrl}
-              alt={card.content}
+              alt={card.alt ?? card.content}
               fill
+              quality={60}
               className="object-cover group-hover:scale-[1.025]"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />

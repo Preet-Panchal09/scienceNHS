@@ -2,12 +2,56 @@ export interface GalleryItem {
   image: string;
   label: string;
   aspect: `aspect-[${string}]` | "aspect-square" | "aspect-video";
+  width?: number;
+  height?: number;
   sublabel: string;
   caption?: string;
   shade?: string;
 }
 
-export type EventType = "Outreach" | "Internal" | "Community" | "Fundraiser";
+export type EventCategory = "Outreach" | "Internal" | "Community" | "Fundraiser";
+export type EventStatus = "published" | "draft";
+
+export interface EventDate {
+  /**
+   * Use the label exactly as it should appear on event cards.
+   * Examples: "FEB", "Sep", "October".
+   */
+  month: string;
+  /** Day of the month, written as text so leading zeroes can be preserved if needed. */
+  day: string;
+  /** Four-digit calendar year. */
+  year: number;
+}
+
+export interface EventTime {
+  /** Required. The time shown on event cards and the home page. */
+  display: string;
+  /** Optional. Used on detail pages when a start/end range should be shown. */
+  start?: string;
+  /** Optional. Used with start to render a time range. */
+  end?: string;
+  /** Optional. Human-readable duration, such as "3 hours". */
+  duration?: string;
+}
+
+export interface EventLocation {
+  /** Required. Short venue name shown throughout the site. */
+  name: string;
+  /** Optional. Street address shown on event detail pages. */
+  address?: string;
+}
+
+export interface EventDescriptions {
+  /** Required. Short card/home-page description. */
+  short: string;
+  /** Optional. Detail-page hero summary. Falls back to short when omitted. */
+  summary?: string;
+  /** Optional. Detail-page "Why we did it" copy. */
+  purpose?: string;
+  /** Optional. Detail-page "What participants did" copy. */
+  details?: string;
+}
 
 export interface EventActivity {
   icon: string;
@@ -15,9 +59,9 @@ export interface EventActivity {
   concept: string;
   grades: string;
   description: string;
-  color: string;
-  lightColor: string;
-  textColor: string;
+  color?: string;
+  lightColor?: string;
+  textColor?: string;
 }
 
 export interface EventGoal {
@@ -29,35 +73,61 @@ export interface EventGoal {
 export interface EventImpact {
   value: string;
   label: string;
-  sub: string;
+  sub?: string;
 }
 
 export interface EventTimelineItem {
-  time: string;
+  time?: string;
   label: string;
+  description?: string;
+}
+
+export interface EventQuote {
+  quote: string;
+  attribution?: string;
 }
 
 export interface Event {
+  /** Required. This is the public URL slug: /events/[id]. Keep it stable. */
   id: string;
-  day: string;
-  month: string;
-  year: number;
-  name: string;
-  type: EventType;
-  description: string;
-  purpose?: string;
-  details?: string;
-  location: string;
-  address: string;
-  time: string;
-  image: string;
+  /** Required. Main event name shown on cards, pages, metadata, and links. */
+  title: string;
+  /** Required. Use "draft" to keep an event hidden while content is incomplete. */
+  status: EventStatus;
+  /** Required. The broad filter/color category used by the site. */
+  category: EventCategory;
+  /** Optional. Human-readable school year, usually copied from the photo folder suffix. */
+  schoolYear?: string;
+  /** Required for published events. Draft events may leave this as null. */
+  date: EventDate | null;
+  /** Required for published events. */
+  time: EventTime;
+  /** Required for published events. */
+  location: EventLocation;
+  /** Required for published events. */
+  descriptions: EventDescriptions;
+  /** Required. Main image used on cards and event detail hero sections. */
+  primaryImage: string;
+  /** Required. Set true to mark an event as featured in data. */
   featured: boolean;
-  draft?: boolean;
+  /** Optional. Specific participant groups shown on detail pages. */
+  participants?: string[];
+  capacity?: number;
+  organizers?: string[];
   gallery?: GalleryItem[];
+  galleryCaption?: string;
   activities?: EventActivity[];
   goals?: EventGoal[];
+  learningObjectives?: string[];
+  skills?: string[];
+  highlights?: string[];
   impact?: EventImpact[];
+  statistics?: EventImpact[];
   timeline?: EventTimelineItem[];
+  lessonsLearned?: string[];
+  quotes?: EventQuote[];
+  relatedEventIds?: string[];
+  ctaText?: string;
   statusBadge?: {
     label: string;
     color: string;
@@ -68,14 +138,12 @@ export interface Event {
 export type EventSummary = Pick<
   Event,
   | "id"
-  | "day"
-  | "month"
-  | "year"
-  | "name"
-  | "type"
-  | "description"
-  | "location"
+  | "title"
+  | "category"
+  | "date"
   | "time"
+  | "descriptions"
+  | "location"
   | "featured"
-  | "image"
+  | "primaryImage"
 >;

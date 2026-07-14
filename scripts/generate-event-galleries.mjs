@@ -6,6 +6,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join, posix } from "node:path";
+import { imageSize } from "image-size";
 
 const eventsDir = join(process.cwd(), "public", "photos", "events");
 const outputFile = join(process.cwd(), "src", "data", "event-galleries.ts");
@@ -24,6 +25,28 @@ function titleFromFolder(folderName) {
 
 function naturalCompare(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+}
+
+function dimensionsFromFile(filePath, existingItem) {
+  try {
+    const dimensions = imageSize(readFileSync(filePath));
+    const rotated = dimensions.orientation && dimensions.orientation >= 5;
+    const width = rotated ? dimensions.height : dimensions.width;
+    const height = rotated ? dimensions.width : dimensions.height;
+
+    return {
+      width,
+      height,
+      aspect: `aspect-[${width}/${height}]`,
+    };
+  } catch (error) {
+    console.warn(`Could not read dimensions for ${filePath}: ${error.message}`);
+    return {
+      width: existingItem?.width,
+      height: existingItem?.height,
+      aspect: existingItem?.aspect ?? "aspect-[16/9]",
+    };
+  }
 }
 
 function loadExistingGalleries() {
@@ -70,15 +93,16 @@ function readGallery(folderName) {
     .sort(naturalCompare)
     .map((fileName, index) => {
       const image = posix.join("/photos/events", folderName, fileName);
-      return (
-        existingItems.get(image) ?? {
-          image,
-          label: `${title} ${index + 1}`,
-          aspect: "aspect-[16/9]",
-          sublabel: "Event Gallery",
-          caption: "",
-        }
-      );
+      const existingItem = existingItems.get(image);
+      const dimensions = dimensionsFromFile(join(folderPath, fileName), existingItem);
+
+      return {
+        ...existingItem,
+        image,
+        label: existingItem?.label ?? `${title} ${index + 1}`,
+        ...dimensions,
+        sublabel: existingItem?.sublabel ?? "Event Gallery",
+      };
     });
 }
 

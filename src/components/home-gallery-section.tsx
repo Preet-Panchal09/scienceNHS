@@ -42,8 +42,12 @@ export function HomeGallerySection() {
                     src={slide.image}
                     alt={slide.label}
                     fill
+                    quality={60}
                     className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-                    sizes="(max-width: 640px) 70vw, (max-width: 1024px) 50vw, 45vw"
+                    sizes={slide.gridColumnSpan === 5
+                      ? "(max-width: 1280px) 55vw, 44rem"
+                      : "(max-width: 1280px) 45vw, 35rem"}
+                    fetchPriority="low"
                   />
                 }
                 description={slide.sublabel}

@@ -11,7 +11,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-2.5 mb-4">
               <div className="flex h-8 w-8 items-center justify-center overflow-hidden bg-white">
-                <Image src={clubInfo.logoPath} alt="Center Grove Trojans" width={28} height={28} className="object-contain" />
+                <Image src={clubInfo.logoPath} alt="Center Grove High School Trojans logo" width={28} height={28} className="object-contain" />
               </div>
               <span className="font-serif text-[1.2rem] text-ink">
                 {clubInfo.name}
@@ -32,7 +32,7 @@ export function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                    className="animated-underline text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
                     {l.label}
                   </Link>
@@ -51,7 +51,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${clubInfo.contact.sponsorEmail}`}
-                  className="break-all text-sm text-muted-foreground transition-colors hover:text-primary"
+                  className="animated-underline break-all text-sm text-muted-foreground transition-colors hover:text-primary"
                 >
                   {clubInfo.contact.sponsorEmail}
                 </a>

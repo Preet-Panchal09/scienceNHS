@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import EventsClient from "./events-client";
-import { rawEvents } from "@/data/events";
+import { events } from "@/data/events";
 import { getPublishedEvents, toEventSummary } from "@/lib/events";
 
 export const metadata: Metadata = {
@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 export default function EventsPage() {
-  const events = getPublishedEvents(rawEvents).map(toEventSummary);
+  const publishedEvents = getPublishedEvents(events).map(toEventSummary);
 
   return (
     <>
       <Nav />
-      <EventsClient events={events} />
+      <EventsClient events={publishedEvents} />
       <Footer />
     </>
   );
