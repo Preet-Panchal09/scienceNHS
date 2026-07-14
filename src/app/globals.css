@@ -190,6 +190,71 @@
 .action-secondary { border-color: var(--border); background: var(--surface); color: var(--ink); }
 .action-secondary:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
 
+.animated-underline {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+}
+
+.animated-underline::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.2rem;
+  left: 0;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+
+.animated-underline:hover::after,
+.animated-underline:focus-visible::after,
+.animated-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.custom-tooltip {
+  position: relative;
+}
+
+.custom-tooltip::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  z-index: 80;
+  width: max-content;
+  max-width: 13rem;
+  padding: 0.4rem 0.6rem;
+  border-top: 2px solid var(--primary);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.3rem);
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.custom-tooltip.tooltip-below::before {
+  top: calc(100% + 0.55rem);
+  bottom: auto;
+  transform: translate(-50%, -0.3rem);
+}
+
+.custom-tooltip:hover::before,
+.custom-tooltip:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .image-skeleton {
   background: linear-gradient(100deg, var(--surface-soft) 20%, var(--surface) 42%, var(--surface-soft) 64%);
   background-size: 220% 100%;
@@ -209,6 +274,20 @@
 @keyframes editorial-reveal {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* Content enters quietly as it reaches the reading viewport. */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal-ready [data-scroll-reveal] {
+    animation: none;
+    opacity: 0;
+    transition: opacity 480ms var(--ease-emphasized);
+    transition-delay: var(--scroll-reveal-delay, 0ms);
+  }
+
+  .scroll-reveal-ready [data-scroll-reveal][data-scroll-reveal-visible] {
+    opacity: 1;
+  }
 }
 
 /* ── Grain texture overlay ── */

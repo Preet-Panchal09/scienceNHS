@@ -18,11 +18,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   // Map aboutGallery to CardData format expected by the carousel
-  const cardData = aboutGallery.map(item => ({
+  const cardData = aboutGallery.map((item, index) => ({
     imgUrl: item.image,
     content: item.label,
+    alt: `Center Grove Science NHS chapter activity, gallery photo ${index + 1}`,
     subtitle: item.sublabel,
     caption: item.caption,
+    aspect: item.aspect,
   }));
 
   return (
@@ -112,7 +114,7 @@ export default function AboutPage() {
                 <div className="relative mb-4 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-sm bg-surface-soft">
                   <ImageWithSkeleton
                     src={l.image}
-                    alt={l.name}
+                    alt={`${l.name}, ${l.role} for Center Grove Science NHS`}
                     fill
                     className="object-cover object-top"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

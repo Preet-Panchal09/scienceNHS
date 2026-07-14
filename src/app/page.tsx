@@ -5,12 +5,12 @@ import { HomeGallerySection } from "@/components/home-gallery-section";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { Nav } from "@/components/nav";
 import { clubInfo } from "@/data/club-info";
-import { rawEvents } from "@/data/events";
+import { events } from "@/data/events";
 import { missionPillars } from "@/data/page-content";
 import { getEventHref, getNextEvent } from "@/lib/events";
 
 export default function HomePage() {
-  const nextEvent = getNextEvent(rawEvents);
+  const nextEvent = getNextEvent(events);
 
   return (
     <>
@@ -108,25 +108,25 @@ export default function HomePage() {
               <Link href={getEventHref(nextEvent)} className="group grid overflow-hidden border border-border bg-surface lg:grid-cols-[1.15fr_0.85fr]">
                 <div className="relative min-h-[22rem] overflow-hidden">
                   <ImageWithSkeleton
-                    src={nextEvent.image}
-                    alt={`${nextEvent.name} at ${nextEvent.location}`}
+                    src={nextEvent.primaryImage}
+                    alt={`${nextEvent.title} at ${nextEvent.location.name}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div className="absolute left-0 top-0 bg-primary px-4 py-3 font-mono text-xs text-white">
-                    {nextEvent.type} / {nextEvent.year}
+                    {nextEvent.category} / {nextEvent.date?.year}
                   </div>
                 </div>
                 <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-12">
                   <div>
-                    <p className="display text-[4.5rem] leading-none text-primary">{nextEvent.day}</p>
-                    <p className="eyebrow mt-1 text-muted-foreground">{nextEvent.month} {nextEvent.year}</p>
-                    <h3 className="display mt-10 text-3xl leading-tight text-ink">{nextEvent.name}</h3>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{nextEvent.description}</p>
+                    <p className="display text-[4.5rem] leading-none text-primary">{nextEvent.date?.day}</p>
+                    <p className="eyebrow mt-1 text-muted-foreground">{nextEvent.date?.month} {nextEvent.date?.year}</p>
+                    <h3 className="display mt-10 text-3xl leading-tight text-ink">{nextEvent.title}</h3>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{nextEvent.descriptions.short}</p>
                     <div className="mt-7 space-y-2 border-t border-border pt-5 text-xs text-muted-foreground">
-                      <p className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" aria-hidden="true" />{nextEvent.time}</p>
-                      <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" aria-hidden="true" />{nextEvent.location}</p>
+                      <p className="flex items-center gap-2"><Calendar className="h-4 w-4 text-primary" aria-hidden="true" />{nextEvent.time.display}</p>
+                      <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" aria-hidden="true" />{nextEvent.location.name}</p>
                     </div>
                   </div>
                   <span className="mt-9 inline-flex items-center gap-2 text-sm font-semibold text-primary">

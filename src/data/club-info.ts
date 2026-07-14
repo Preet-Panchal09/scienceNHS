@@ -1,5 +1,5 @@
 // Edit this file to update club details, statistics, leaders, and navigation.
-// Event records live in events.ts and gallery entries live in the gallery files.
+// Event records, including attached galleries, live in events.ts.
 
 export const clubInfo = {
   name: "Science National Honor Society",

@@ -28,7 +28,7 @@ export function Nav() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2.5 group">
           <div className="flex h-9 w-9 items-center justify-center overflow-hidden border border-border bg-white">
-            <Image src={clubInfo.logoPath} alt="Center Grove Trojans" width={32} height={32} className="object-contain" />
+            <Image src={clubInfo.logoPath} alt="Center Grove High School Trojans logo" width={32} height={32} className="object-contain" />
           </div>
           <div>
             <p className="font-serif text-[1rem] leading-none text-ink">
@@ -47,10 +47,10 @@ export function Nav() {
               href={l.href}
               aria-current={pathname === l.href ? "page" : undefined}
               className={cn(
-                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:bg-primary after:transition-transform",
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100",
                 pathname === l.href
                   ? "font-medium text-ink after:scale-x-100"
-                  : "text-muted-foreground after:scale-x-0 hover:text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
               )}
             >
               {l.label}
@@ -75,8 +75,9 @@ export function Nav() {
             ref={menuButtonRef}
             type="button"
             onClick={() => setOpen(!open)}
-            className="flex h-9 w-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground md:hidden"
+            className="custom-tooltip tooltip-below flex h-9 w-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground md:hidden"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            data-tooltip={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
           >

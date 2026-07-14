@@ -11,14 +11,28 @@ interface BentoLightboxProps {
   onClose: () => void;
 }
 
-function dimensionsFor(aspect: GalleryItem["aspect"]) {
-  if (aspect === "aspect-square") return { width: 1, height: 1 };
-  if (aspect === "aspect-video") return { width: 16, height: 9 };
+function dimensionsFor(image: GalleryItem) {
+  if (
+    image.width &&
+    image.height &&
+    Number.isFinite(image.width) &&
+    Number.isFinite(image.height)
+  ) {
+    return { width: image.width, height: image.height };
+  }
 
-  const dimensions = aspect.match(/^aspect-\[(\d+)\/(\d+)\]$/);
+  const displayWidth = 1600;
+
+  if (image.aspect === "aspect-square") return { width: displayWidth, height: displayWidth };
+  if (image.aspect === "aspect-video") return { width: displayWidth, height: 900 };
+
+  const dimensions = image.aspect.match(/^aspect-\[(\d+)\/(\d+)\]$/);
   return dimensions
-    ? { width: Number(dimensions[1]), height: Number(dimensions[2]) }
-    : { width: 4, height: 3 };
+    ? {
+        width: displayWidth,
+        height: Math.round(displayWidth * Number(dimensions[2]) / Number(dimensions[1])),
+      }
+    : { width: displayWidth, height: 1200 };
 }
 
 export default function BentoLightbox({ images, index, onClose }: BentoLightboxProps) {
@@ -28,7 +42,7 @@ export default function BentoLightbox({ images, index, onClose }: BentoLightboxP
     () => images.map((image) => ({
       src: image.image,
       alt: image.label,
-      ...dimensionsFor(image.aspect),
+      ...dimensionsFor(image),
     })),
     [images]
   );

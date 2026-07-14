@@ -57,7 +57,7 @@ function buildEventArchive(events: EventSummary[]): EventArchive {
 }
 
 function EventCard({ event }: { event: EventSummary }) {
-  const colors = clubInfo.eventColors[event.type];
+  const colors = clubInfo.eventColors[event.category];
 
   return (
     <Link
@@ -65,37 +65,37 @@ function EventCard({ event }: { event: EventSummary }) {
       className="group grid overflow-hidden border border-border bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/45 sm:grid-cols-[9rem_1fr] lg:flex lg:flex-col"
     >
       <div className="relative min-h-36 overflow-hidden border-b border-border">
-        <ImageWithSkeleton src={event.image} alt="" fill sizes="(max-width: 640px) 9rem, (max-width: 1024px) 50vw, 33vw" className="object-cover group-hover:scale-[1.025]" />
+        <ImageWithSkeleton src={event.primaryImage} alt={`${event.title} at ${event.location.name}`} fill sizes="(max-width: 640px) 9rem, (max-width: 1024px) 50vw, 33vw" className="object-cover group-hover:scale-[1.025]" />
       </div>
       <div className="flex flex-1 flex-col px-5 py-5">
         <div className="mb-5 flex items-start justify-between gap-2">
           <div>
-            <p className="font-serif text-[2.2rem] leading-none text-ink">{event.day}</p>
+            <p className="font-serif text-[2.2rem] leading-none text-ink">{event.date?.day}</p>
             <p className="eyebrow mt-0.5 text-[0.6rem] text-muted-foreground">
-              {event.month} {event.year}
+              {event.date?.month} {event.date?.year}
             </p>
           </div>
           <span
             className="shrink-0 border px-2.5 py-1 font-mono text-[0.6rem] font-medium"
             style={{ background: colors.bg, color: colors.text }}
           >
-            {event.type}
+            {event.category}
           </span>
         </div>
         <h3 className="mb-2 font-serif text-[1.05rem] leading-snug text-ink">
-          {event.name}
+          {event.title}
         </h3>
         <p className="mb-4 flex-1 text-xs leading-relaxed text-muted-foreground">
-          {event.description}
+          {event.descriptions.short}
         </p>
         <div className="flex flex-col gap-1.5 border-t border-border pt-4">
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
-            {event.time}
+            {event.time.display}
           </span>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-            {event.location}
+            {event.location.name}
           </span>
         </div>
         <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
