@@ -8,8 +8,14 @@ import { homeGallery } from "@/data/home-gallery";
 
 const bentoImages = homeGallery.slice(0, 4).map((slide, index) => ({
   ...slide,
-  label: ["Experiments in motion", "Learning by doing", "Student-led science", "A chapter in action"][index],
-  sublabel: ["Community outreach", "Hands-on learning", "Center Grove", "Science NHS"][index],
+  label: ["Science In The Real World", 
+          "Sharing STEM With The Future Generation",
+          "Exploring The Science Of Forensics", 
+          "Planting Seeds For A Greener Tomorrow"][index],
+  sublabel: ["Speaker Panel", 
+             "Science Elementary School Night", 
+             "Fall Festival", 
+             "Earth Day"][index],
   gridColumnStart: index === 0 || index === 2 ? 1 : 6,
   gridColumnSpan: index === 0 || index === 2 ? 5 : 4,
   gridRowStart: index === 0 || index === 1 ? 1 : index === 2 ? 5 : 6,
