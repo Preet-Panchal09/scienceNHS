@@ -5,35 +5,35 @@ import type { GalleryItem } from "./types";
 
 export const homeGallery = [
   {
-    "label": "4.1",
+    "label": "1",
     "sublabel": "SNHS Gallery",
     "aspect": "aspect-[1170/780]",
     "caption": "Place-holder",
-    "shade": "#533483",
-    "image": "/photos/home-gallery/4.1.jpg"
+    "shade": "#0f3460",
+    "image": "/photos/home-gallery/1.jpg"
   },
   {
-    "label": "5",
+    "label": "2",
     "sublabel": "SNHS Gallery",
     "aspect": "aspect-[1170/780]",
-    "caption": "Place-holder",
-    "shade": "#c8102e",
-    "image": "/photos/home-gallery/5.jpg"
-  },
-  {
-    "label": "IMG 5566",
-    "sublabel": "SNHS Gallery",
-    "aspect": "aspect-[1536/2048]",
     "caption": "Place-holder",
     "shade": "#e94560",
-    "image": "/photos/home-gallery/IMG_5566.JPG"
+    "image": "/photos/home-gallery/2.jpg"
   },
   {
-    "label": "Main",
+    "label": "3",
+    "sublabel": "SNHS Gallery",
+    "aspect": "aspect-[1536/1639]",
+    "caption": "Place-holder",
+    "shade": "#533483",
+    "image": "/photos/home-gallery/3.JPG"
+  },
+  {
+    "label": "4",
     "sublabel": "SNHS Gallery",
     "aspect": "aspect-[1170/1463]",
     "caption": "Place-holder",
-    "shade": "#0f3460",
-    "image": "/photos/home-gallery/main.jpg"
+    "shade": "#2c3e50",
+    "image": "/photos/home-gallery/4.jpg"
   }
 ] satisfies GalleryItem[];
