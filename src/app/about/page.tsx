@@ -116,8 +116,9 @@ export default function AboutPage() {
                     src={l.image}
                     alt={`${l.name}, ${l.role} for Center Grove Science NHS`}
                     fill
+                    quality={60}
                     className="object-cover object-top"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) calc(100vw - 5rem), (max-width: 1024px) calc(50vw - 4rem), (max-width: 1280px) calc(33vw - 3.5rem), 23rem"
                   />
                 </div>
                 <p className="font-medium text-ink text-sm mb-0.5">{l.name}</p>

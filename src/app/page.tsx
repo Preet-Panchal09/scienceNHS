@@ -55,7 +55,7 @@ export default function HomePage() {
                 src="/photos/home-gallery/main.jpg"
                 alt="Science NHS members working together at a Center Grove event"
                 fill
-                priority
+                preload
                 sizes="(max-width: 1024px) 100vw, 56vw"
                 className="object-cover object-center"
               />

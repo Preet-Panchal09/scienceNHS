@@ -1,0 +1,93 @@
+import { chromium, devices } from "playwright";
+import { writeFile } from "node:fs/promises";
+import path from "node:path";
+
+const outputDir = process.argv[2] ?? process.cwd();
+const baseURL = process.argv[3] ?? "http://localhost:3000";
+const browser = await chromium.launch({ headless: true });
+const report = [];
+
+for (const profile of [
+  { name: "mobile", options: { ...devices["Pixel 7"] } },
+  { name: "desktop", options: { viewport: { width: 1440, height: 900 } } },
+]) {
+  const context = await browser.newContext(profile.options);
+  const page = await context.newPage();
+  const errors = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") {
+      errors.push(`${message.type()}: ${message.text()}`);
+    }
+  });
+  page.on("pageerror", (error) => errors.push(`pageerror: ${error.message}`));
+
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  if (profile.name === "mobile") {
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await page.getByRole("link", { name: "About" }).last().waitFor();
+    await page.getByRole("button", { name: "Close navigation menu" }).click();
+  }
+
+  const homeGalleryButton = page.getByRole("button", {
+    name: /View Experiments in motion in lightbox/,
+  });
+  await homeGalleryButton.scrollIntoViewIfNeeded();
+  await homeGalleryButton.click();
+  await page.locator(".pswp--open").waitFor();
+  const homeLightboxSrc = await page.locator(".pswp__img").first().getAttribute("src");
+  await page.keyboard.press("Escape");
+  await page.locator(".pswp--open").waitFor({ state: "detached" });
+
+  await page.goto(`${baseURL}/events`, { waitUntil: "domcontentloaded" });
+  const yearButtons = page.locator('section[aria-label="Filter events by school year"] button');
+  const yearCount = await yearButtons.count();
+  if (yearCount > 1) {
+    await yearButtons.last().click();
+    if ((await yearButtons.last().getAttribute("aria-pressed")) !== "true") {
+      throw new Error(`${profile.name}: event year filter did not update`);
+    }
+  }
+  const firstEvent = page.locator('a[href^="/events/"]').first();
+  await firstEvent.click();
+  await page.waitForURL(/\/events\/.+/);
+  await page.getByRole("heading", { level: 1 }).waitFor();
+
+  const eventCarousel = page.getByRole("region", { name: "Event photos" });
+  await eventCarousel.scrollIntoViewIfNeeded();
+  const eventLightboxButton = eventCarousel.getByRole("button", { name: /Open .* in the photo viewer/ }).first();
+  await eventLightboxButton.click();
+  await page.locator(".pswp--open").waitFor();
+  const eventLightboxSrc = await page.locator(".pswp__img").first().getAttribute("src");
+  await page.keyboard.press("Escape");
+  await page.locator(".pswp--open").waitFor({ state: "detached" });
+
+  await page.goto(`${baseURL}/about`, { waitUntil: "domcontentloaded" });
+  const aboutGalleryButton = page.locator('button[aria-label^="Open "]').first();
+  await aboutGalleryButton.scrollIntoViewIfNeeded();
+  await aboutGalleryButton.click();
+  await page.locator(".pswp--open").waitFor();
+  const aboutLightboxSrc = await page.locator(".pswp__img").first().getAttribute("src");
+  await page.keyboard.press("Escape");
+  await page.locator(".pswp--open").waitFor({ state: "detached" });
+
+  await page.screenshot({
+    path: path.join(outputDir, `verified-${profile.name}-about.png`),
+    fullPage: true,
+  });
+
+  report.push({
+    profile: profile.name,
+    errors,
+    navigation: "pass",
+    eventFilter: "pass",
+    eventPage: "pass",
+    lightboxes: "pass",
+    optimizedLightboxImages: [homeLightboxSrc, eventLightboxSrc, aboutLightboxSrc]
+      .every((src) => src?.includes("/_next/image?")),
+  });
+  await context.close();
+}
+
+await browser.close();
+await writeFile(path.join(outputDir, "interaction-verification.json"), JSON.stringify(report, null, 2));
+console.table(report);

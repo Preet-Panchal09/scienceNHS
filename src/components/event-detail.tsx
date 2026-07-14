@@ -106,6 +106,7 @@ function RelatedEventCard({ event }: { event: Event }) {
           src={event.primaryImage}
           alt={`${event.title} at ${event.location.name}`}
           fill
+          quality={60}
           sizes="(max-width: 640px) 9.5rem, (max-width: 1024px) 50vw, 33vw"
           className="object-cover group-hover:scale-[1.025]"
         />
@@ -234,7 +235,7 @@ export function EventDetail({ event, events }: EventDetailProps) {
                 src={event.primaryImage}
                 alt={`${event.title} at ${event.location.name}`}
                 fill
-                priority
+                preload
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover"
               />

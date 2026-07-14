@@ -56,7 +56,7 @@ function buildEventArchive(events: EventSummary[]): EventArchive {
   return { schoolYears, upcoming, past };
 }
 
-function EventCard({ event }: { event: EventSummary }) {
+function EventCard({ event, eager = false }: { event: EventSummary; eager?: boolean }) {
   const colors = clubInfo.eventColors[event.category];
 
   return (
@@ -65,7 +65,16 @@ function EventCard({ event }: { event: EventSummary }) {
       className="group grid overflow-hidden border border-border bg-surface transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-primary/45 sm:grid-cols-[9rem_1fr] lg:flex lg:flex-col"
     >
       <div className="relative min-h-36 overflow-hidden border-b border-border">
-        <ImageWithSkeleton src={event.primaryImage} alt={`${event.title} at ${event.location.name}`} fill sizes="(max-width: 640px) 9rem, (max-width: 1024px) 50vw, 33vw" className="object-cover group-hover:scale-[1.025]" />
+        <ImageWithSkeleton
+          src={event.primaryImage}
+          alt={`${event.title} at ${event.location.name}`}
+          fill
+          quality={60}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "low"}
+          sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) 9rem, (max-width: 1280px) calc(33vw - 2.5rem), 24rem"
+          className="object-cover group-hover:scale-[1.025]"
+        />
       </div>
       <div className="flex flex-1 flex-col px-5 py-5">
         <div className="mb-5 flex items-start justify-between gap-2">
@@ -107,7 +116,15 @@ function EventCard({ event }: { event: EventSummary }) {
   );
 }
 
-function EventSection({ title, events }: { title: string; events: EventSummary[] }) {
+function EventSection({
+  title,
+  events,
+  eagerFirstImage = false,
+}: {
+  title: string;
+  events: EventSummary[];
+  eagerFirstImage?: boolean;
+}) {
   if (events.length === 0) return null;
 
   return (
@@ -120,8 +137,8 @@ function EventSection({ title, events }: { title: string; events: EventSummary[]
           {title}
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
-            <EventCard key={event.id} event={event} />
+          {events.map((event, index) => (
+            <EventCard key={event.id} event={event} eager={eagerFirstImage && index === 0} />
           ))}
         </div>
       </div>
@@ -177,8 +194,8 @@ export default function EventsClient({ events }: EventsClientProps) {
             </div>
           </section>
 
-          <EventSection title="Upcoming Events" events={upcoming} />
-          <EventSection title="Past Events" events={past} />
+          <EventSection title="Upcoming Events" events={upcoming} eagerFirstImage />
+          <EventSection title="Past Events" events={past} eagerFirstImage={upcoming.length === 0} />
 
           {upcoming.length === 0 && past.length === 0 && (
             <p className="mx-auto max-w-7xl px-6 py-16 text-sm text-muted-foreground">
