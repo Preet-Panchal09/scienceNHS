@@ -52,7 +52,7 @@ export default function HomePage() {
 
             <div className="image-frame relative min-h-[52svh] overflow-hidden border-x-0 border-b-0 lg:min-h-full lg:border-y-0 lg:border-r-0">
               <ImageWithSkeleton
-                src="/photos/home-gallery/2.jpg"
+                src="/photos/events/Fall_Fest_Table-25-26/IMG_2256.JPG"
                 alt="Science NHS members working together at a Center Grove event"
                 fill
                 preload
@@ -79,7 +79,6 @@ export default function HomePage() {
             <div className="border-t border-foreground">
               {missionPillars.map((pillar, index) => (
                 <article key={pillar.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-border py-7 sm:grid-cols-[4rem_12rem_1fr] sm:gap-6">
-                  <span className="font-mono text-xs text-primary">0{index + 1}</span>
                   <h3 className="text-sm font-semibold text-ink">{pillar.title}</h3>
                   <p className="col-start-2 text-sm leading-relaxed text-muted-foreground sm:col-start-3">
                     {pillar.description}
