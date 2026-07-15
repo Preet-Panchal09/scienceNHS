@@ -52,7 +52,7 @@ export default function HomePage() {
 
             <div className="image-frame relative min-h-[52svh] overflow-hidden border-x-0 border-b-0 lg:min-h-full lg:border-y-0 lg:border-r-0">
               <ImageWithSkeleton
-                src="/photos/home-gallery/main.jpg"
+                src="/photos/home-gallery/2.jpg"
                 alt="Science NHS members working together at a Center Grove event"
                 fill
                 preload
