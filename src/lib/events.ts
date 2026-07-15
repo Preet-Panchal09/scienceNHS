@@ -45,6 +45,7 @@ export function getEventDate(event: DatedEvent): Date | null {
   }
 
   const date = new Date(event.date.year, monthIndex, day);
+
   if (
     date.getFullYear() !== event.date.year ||
     date.getMonth() !== monthIndex ||
@@ -58,7 +59,9 @@ export function getEventDate(event: DatedEvent): Date | null {
 
 export function getSchoolYear(event: DatedEvent): number | null {
   const date = getEventDate(event);
+
   if (!date) return null;
+
   return date.getMonth() >= 8 ? date.getFullYear() : date.getFullYear() - 1;
 }
 
@@ -102,19 +105,80 @@ export function toEventSummary(event: Event): EventSummary {
     primaryImage,
   } = event;
 
-  return { id, title, category, date, time, descriptions, location, featured, primaryImage };
+  return {
+    id,
+    title,
+    category,
+    date,
+    time,
+    descriptions,
+    location,
+    featured,
+    primaryImage,
+  };
 }
 
-export function getNextEvent(events: readonly Event[], now = new Date()): Event | null {
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+function getComingSoonEvent(now = new Date()): Event {
+  return {
+    id: "coming-soon",
+    title: "Coming soon",
+    status: "published",
+    category: "Community",
+    schoolYear: undefined,
+    date: {
+      month: "Coming",
+      day: "Soon",
+      year: now.getFullYear(),
+    },
+    time: {
+      display: "Date and time TBD",
+    },
+    location: {
+      name: "Details coming soon",
+    },
+    descriptions: {
+      short:
+        "The next event is on the way. Event planning is happening now, and full details will be posted soon.",
+      summary:
+        "The next Science NHS event is currently being planned. Check back soon for the date, time, location, and event details.",
+      purpose:
+        "We are preparing the next opportunity for students to share science with the community.",
+      details:
+        "Event details are still being finalized. Once planning is complete, this card will be replaced by the next scheduled event.",
+    },
+    primaryImage: "/photos/events/event-coming-soon.png",
+    featured: false,
+    participants: [],
+    organizers: [],
+    highlights: [
+      "Next event is on the way",
+      "Planning is happening now",
+      "More details coming soon",
+    ],
+    ctaText: "View full calendar",
+    statusBadge: {
+      label: "Event planning now",
+      color: "bg-primary/10 text-primary",
+      dotColor: "bg-primary",
+    },
+  };
+}
 
-  return (
+export function getNextEvent(events: readonly Event[], now = new Date()): Event {
+  const today = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  ).getTime();
+
+  const nextPublishedEvent =
     getPublishedEvents(events)
       .map((event) => ({ event, date: getEventDate(event) }))
       .filter(
         (item): item is { event: Event; date: Date } =>
           item.date !== null && item.date.getTime() >= today
       )
-      .sort((a, b) => a.date.getTime() - b.date.getTime())[0]?.event ?? null
-  );
+      .sort((a, b) => a.date.getTime() - b.date.getTime())[0]?.event ?? null;
+
+  return nextPublishedEvent ?? getComingSoonEvent(now);
 }
