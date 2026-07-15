@@ -26,7 +26,7 @@ export default function HomePage() {
               <div className="max-w-2xl py-16 lg:py-20">
                 <p className="mb-5 font-mono text-xs text-primary">Curiosity. Service. Community.</p>
                 <h1 className="display text-[clamp(3.3rem,7vw,6.7rem)] leading-[0.91] text-ink">
-                  Science belongs in the <span className="text-primary">community.</span>
+                  Science Belongs In The <span className="text-primary">Community.</span>
                 </h1>
                 <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                   Center Grove students turn what they learn into science nights, lab
