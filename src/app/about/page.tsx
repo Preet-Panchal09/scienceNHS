@@ -33,19 +33,30 @@ export default function AboutPage() {
       <main>
 
       {/* ── HEADER ── */}
-      <section className="editorial-reveal border-b border-border bg-paper py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <p className="eyebrow mb-4 text-primary">About</p>
-          <h1 className="display mb-5 max-w-2xl text-[2.5rem] leading-[1.02] text-ink sm:text-[3.4rem] lg:text-[4.5rem]">
-            Science National<br />
+      <section className="editorial-reveal relative overflow-hidden border-b border-border py-16 lg:py-24">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 bg-[url('/photos/events/Earth_Day_Cleaning-25-26/main.jpg')] bg-cover bg-top bg-no-repeat"
+        />
+
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-black/45" />
+
+        {/* Content */}
+        <div className="relative mx-auto max-w-7xl px-6">
+          <p className="eyebrow mb-4 text-white">About</p>
+
+          <h1 className="display mb-5 max-w-2xl text-[2.5rem] leading-[1.02] text-white sm:text-[3.4rem] lg:text-[4.5rem]">
+            Science National
+            <br />
             <span className="text-primary">Honor Society</span>
           </h1>
-          <p className="text-muted-foreground max-w-lg leading-relaxed">
+
+          <p className="max-w-lg leading-relaxed text-white/90">
             Chapter {clubInfo.chapter} · Founded {clubInfo.founded} · {clubInfo.school} · {clubInfo.city}
           </p>
         </div>
       </section>
-
       {/* ── MISSION ── */}
       <section className="section-reveal border-b border-border bg-surface py-20">
         <div className="mx-auto max-w-7xl px-6">
