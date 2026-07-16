@@ -5,80 +5,64 @@ import type { GalleryItem } from "./types";
 
 export const aboutGallery = [
   {
-    "label": "2",
-    "sublabel": "About Gallery",
+    "label": "Forensic Fun",
+    "sublabel": "Fall Festival",
     "caption": "Place Holder",
     "aspect": "aspect-[1170/1560]",
     "shade": "#e94560",
     "image": "/photos/about-gallery/2.jpg"
   },
   {
-    "label": "4.1",
-    "sublabel": "About Gallery",
-    "caption": "Place Holder",
-    "aspect": "aspect-[1170/780]",
-    "shade": "#533483",
-    "image": "/photos/about-gallery/4.1.jpg"
-  },
-  {
-    "label": "4",
-    "sublabel": "About Gallery",
+    "label": "Growing A Greener Earth",
+    "sublabel": "Earth Day",
     "caption": "Place Holder",
     "aspect": "aspect-[1170/1463]",
     "shade": "#2c3e50",
     "image": "/photos/about-gallery/4.jpg"
   },
   {
-    "label": "5",
-    "sublabel": "About Gallery",
-    "caption": "Place Holder",
-    "aspect": "aspect-[1170/780]",
-    "shade": "#c8102e",
-    "image": "/photos/about-gallery/5.jpg"
-  },
-  {
-    "label": "IMG 2208",
-    "sublabel": "About Gallery",
+    "label": "Finding Your Print",
+    "sublabel": "Fall Festival",
     "caption": "Place Holder",
     "aspect": "aspect-[1536/2048]",
     "shade": "#2c3e50",
     "image": "/photos/about-gallery/IMG_2208.JPG"
   },
   {
-    "label": "IMG 3830",
-    "sublabel": "About Gallery",
+    "label": "Tasty Towers",
+    "sublabel": "Graham Cracker Towers",
     "caption": "Place Holder",
     "aspect": "aspect-[1536/2142]",
     "shade": "#a50e26",
     "image": "/photos/about-gallery/IMG_3830.JPG"
   },
   {
-    "label": "IMG 5566",
-    "sublabel": "About Gallery",
+    "label": "Lighting Up The Future",
+    "sublabel": "Elementary School Night",
     "caption": "Place Holder",
     "aspect": "aspect-[1536/2048]",
     "shade": "#e94560",
     "image": "/photos/about-gallery/IMG_5566.JPG"
   },
   {
-    "label": "IMG 6890",
-    "sublabel": "About Gallery",
+    "label": "Protect The Yolks",
+    "sublabel": "Egg Drop",
     "caption": "Place Holder",
     "aspect": "aspect-[1536/2048]",
     "shade": "#533483",
     "image": "/photos/about-gallery/IMG_6890.JPG"
   },
   {
-    "label": "IMG 7017",
-    "sublabel": "About Gallery",
+    "label": "Eggstreme Drop",
+    "sublabel": "Egg Drop",
     "caption": "Place Holder",
     "aspect": "aspect-[1536/2048]",
     "shade": "#111111",
     "image": "/photos/about-gallery/IMG_7017.JPG"
   },
   {
-    "label": "Main",
-    "sublabel": "About Gallery",
+    "label": "Ice Cold Science",
+    "sublabel": "Ice Cream Lab",
     "caption": "Place Holder",
     "aspect": "aspect-[1170/1463]",
     "shade": "#0f3460",

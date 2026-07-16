@@ -90,6 +90,14 @@ export const eventGalleries = {
       "height": 1560
     },
     {
+      "image": "/photos/events/Egg_Drop-24-25/Egg_Drop-24-25123.jpg",
+      "label": "Egg Drop 24 25 4",
+      "width": 1170,
+      "height": 1081,
+      "aspect": "aspect-[1170/1081]",
+      "sublabel": "Event Gallery"
+    },
+    {
       "image": "/photos/events/Egg_Drop-24-25/IMG_6883.JPG",
       "label": "Egg Drop 24 25 4",
       "aspect": "aspect-[1536/2048]",
@@ -214,14 +222,6 @@ export const eventGalleries = {
     {
       "image": "/photos/events/Egg_Drop-25-26/IMG_6971.JPG",
       "label": "Egg Drop 25 26 8",
-      "aspect": "aspect-[1536/2048]",
-      "sublabel": "Event Gallery",
-      "width": 1536,
-      "height": 2048
-    },
-    {
-      "image": "/photos/events/Egg_Drop-25-26/IMG_6979.JPG",
-      "label": "Egg Drop 25 26 9",
       "aspect": "aspect-[1536/2048]",
       "sublabel": "Event Gallery",
       "width": 1536,
@@ -579,7 +579,6 @@ export const eventGalleries = {
     }
   ],
   "IceCream_Day-24-25": [],
-  "Middle_Night-25-26": [],
   "Morning_Meetings-Graham-Cracker-Houses-25-26": [
     {
       "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/1.jpg",
@@ -670,7 +669,6 @@ export const eventGalleries = {
       "height": 2142
     }
   ],
-  "Pancake_Day-25-26": [],
   "Speaker_Panel-24-25": [
     {
       "image": "/photos/events/Speaker_Panel-24-25/1.jpg",
