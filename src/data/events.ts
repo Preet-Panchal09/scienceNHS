@@ -35,8 +35,8 @@ export const events = [
       duration: "3 hours",
     },
     location: {
-      name: "CG Elementary Gymnasium",
-      address: "5355 S Morgantown Rd, Greenwood, IN 46143",
+      name: "Innovation Center",
+      address: "2797 Trojan Ln, Greenwood, IN 46143",
     },
     descriptions: {
       short:
