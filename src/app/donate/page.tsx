@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, Beaker, School, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Beaker, School, ShieldCheck, Users } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { clubInfo } from "@/data/club-info";
@@ -55,6 +56,25 @@ export default function DonatePage() {
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        <section className="section-reveal border-y border-border bg-paper py-12">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 md:grid-cols-[auto_1fr_auto] md:items-center">
+            <ShieldCheck className="h-6 w-6 text-primary" aria-hidden="true" />
+            <div>
+              <p className="eyebrow mb-2 text-primary">Before you give</p>
+              <h2 className="display text-xl text-ink">No payments are collected here.</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+                Please do not email payment-card or bank information. When giving
+                opens, this page will identify the school-approved recipient and
+                payment method. No claim of tax deductibility is being made today.
+              </p>
+            </div>
+            <Link href="/legal/terms#support" className="action-secondary">
+              Read support terms
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </section>
 

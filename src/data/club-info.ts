@@ -29,7 +29,7 @@ export const clubInfo = {
     { href: "/donate", label: "Support SNHS" },
   ],
   leadershipYear: "2026-27",
-  copyrightYear: "2026-27",
+  copyrightYear: "2026",
   eventColors: {
     Outreach: { bg: "#fdf5f5", text: "#c8102e" },
     Internal: { bg: "#f9f9f9", text: "#555555" },

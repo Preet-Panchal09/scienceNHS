@@ -40,6 +40,12 @@ Draft events use `draft: true`. Complete the event's date, name, description,
 location, time, and image before removing that flag. Event page URLs are derived
 from the event `id` automatically.
 
+## Legal And Privacy Maintenance
+
+Public site policies live under `src/app/legal`. Review
+`LEGAL_REVIEW_CHECKLIST.md` before publishing new analytics, forms, event
+registration, or payment features, and before accepting any donation.
+
 ## Verification
 
 ```bash

@@ -6,12 +6,17 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t-4 border-primary bg-surface">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:py-14">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] gap-10 md:gap-16">
-          {/* Brand */}
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-16">
           <div>
-            <div className="flex items-center gap-2.5 mb-4">
+            <div className="mb-4 flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center overflow-hidden bg-white">
-                <Image src={clubInfo.logoPath} alt="Center Grove High School Trojans logo" width={28} height={28} className="object-contain" />
+                <Image
+                  src={clubInfo.logoPath}
+                  alt="Center Grove High School Trojans logo"
+                  width={28}
+                  height={28}
+                  className="object-contain"
+                />
               </div>
               <span className="font-serif text-[1.2rem] text-ink">
                 {clubInfo.name}
@@ -24,24 +29,52 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Navigation */}
           <div>
             <p className="eyebrow mb-4 text-primary">Navigate</p>
             <ul className="space-y-2.5">
-              {clubInfo.navigation.map((l) => (
-                <li key={l.href}>
+              {clubInfo.navigation.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={l.href}
+                    href={link.href}
                     className="animated-underline text-sm text-muted-foreground transition-colors hover:text-primary"
                   >
-                    {l.label}
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
+          <div>
+            <p className="eyebrow mb-4 text-primary">Site Policies</p>
+            <ul className="space-y-2.5">
+              <li>
+                <Link
+                  href="/legal/terms"
+                  className="animated-underline text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  Terms of Use
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/legal/privacy"
+                  className="animated-underline text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  Privacy Notice
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/legal/accessibility"
+                  className="animated-underline text-sm text-muted-foreground transition-colors hover:text-primary"
+                >
+                  Accessibility
+                </Link>
+              </li>
+            </ul>
+          </div>
+
           <div>
             <p className="eyebrow mb-4 text-primary">Contact</p>
             <ul className="space-y-2.5">
@@ -65,13 +98,16 @@ export function Footer() {
 
         <div className="my-10 h-px bg-border" />
 
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-center">
           <p className="eyebrow text-[0.65rem] text-muted-foreground">
-            {clubInfo.name} · Chapter {clubInfo.chapter} · {clubInfo.copyrightYear}
+            © {clubInfo.copyrightYear} {clubInfo.shortName} · Chapter {clubInfo.chapter}
           </p>
-          <p className="text-xs text-muted-foreground">
-            {clubInfo.school} · {clubInfo.city}
-          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
+            <span>{clubInfo.school} · {clubInfo.city}</span>
+            <Link href="/legal" className="animated-underline hover:text-primary">
+              Legal & policies
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

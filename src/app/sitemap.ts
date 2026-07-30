@@ -8,6 +8,10 @@ const staticPages: MetadataRoute.Sitemap = [
   { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
   { url: `${siteUrl}/events`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${siteUrl}/donate`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${siteUrl}/legal`, changeFrequency: "yearly", priority: 0.3 },
+  { url: `${siteUrl}/legal/terms`, changeFrequency: "yearly", priority: 0.3 },
+  { url: `${siteUrl}/legal/privacy`, changeFrequency: "yearly", priority: 0.3 },
+  { url: `${siteUrl}/legal/accessibility`, changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
