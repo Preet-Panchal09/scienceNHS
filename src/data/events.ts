@@ -18,7 +18,6 @@
 
 import { eventGalleries } from "./event-galleries";
 import type { Event } from "./types";
-
 export const events = [
   {
     id: "elementary-science-lab-night-24-25",
@@ -27,11 +26,11 @@ export const events = [
     category: "Outreach",
     schoolYear: "2024-25",
     featured: true,
-    date: { month: "FEB", day: "14", year: 2025 },
+    date: { month: "FEB", day: "27", year: 2025 },
     time: {
-      display: "5:00 - 8:00 PM",
+      display: "5:00 - 7:00 PM",
       start: "5:00 PM",
-      end: "8:00 PM",
+      end: "7:00 PM",
       duration: "3 hours",
     },
     location: {
@@ -40,13 +39,13 @@ export const events = [
     },
     descriptions: {
       short:
-        "SNHS members transform the elementary school gymnasium into a working science lab - hosting 150+ elementary students through hands-on experiments in polymer science, chemical reactions, density, and engineering.",
+        "A hands-on STEM community outreach night hosted by SNHS featuring fingerprinting, bottle cap rockets, oil-water lava lamps, and additional engineering-themed activities.",
       summary:
-        "A student-led evening of approachable experiments that turns elementary curiosity into confident scientific thinking.",
+        "Elementary Science Lab Night welcomed Center Grove elementary students to the Innovation Center for an engaging evening of interactive experiments and interactive challenges. Organized by the SNHS members, the event featured a diverse lineup of student-run stations—such as fingerprint forensics, bottle cap rockets, and oil-water lava lamps—alongside a variety of extra engineering-focused activities.",
       purpose:
-        "To foster a love for science in younger students and bridge the gap between elementary curiosity and high school rigor through engaging, hands-on experiences.",
+        "To spark early curiosity and enthusiasm for science and engineering among elementary students through interactive experiments, while empowering SNHS members to lead impactful community outreach..",
       details:
-        "SNHS members manage interactive stations including polymer slime making, chemical reaction demonstrations, and density tower experiments. Members guide students through the scientific method, encouraging them to make observations and draw conclusions in a safe, supervised environment.",
+        "Enjoy a variety of station activities led by CGHS Science National Honor Society members, where students can rotate through hands-on experiments and interactive challenges. Each station features a different science topic—encouraging curiosity, problem-solving, and discovery in a fun, engaging way designed for elementary students.",
     },
     primaryImage: "/photos/events/Elementary_Night-24-25/main.jpg",
     gallery: eventGalleries["Elementary_Night-24-25"],
@@ -68,27 +67,27 @@ export const events = [
     activities: [
       {
         icon: "FlaskConical",
-        name: "Polymer slime lab",
-        concept: "Polymer science",
+        name: "Lava Lamps",
+        concept: "Water Density",
         grades: "Elementary",
         description:
-          "Students mixed materials, observed changes in texture, and connected the result to how polymers behave.",
+          "Students mixed colored water and oil, observed changes in a water bottle and connected the result to how water behaves.",
       },
       {
         icon: "Zap",
-        name: "Reaction demonstrations",
-        concept: "Chemical change",
+        name: "Balloon Fingerprinting",
+        concept: "Forensics",
         grades: "Elementary",
         description:
-          "Members helped students look for visible evidence of a reaction and describe what changed.",
+          "Members helped students look for their enlarged fingerprints on a balloon after filling it up with air",
       },
       {
         icon: "Layers",
-        name: "Density towers",
-        concept: "Density and prediction",
+        name: "Pig Lungs",
+        concept: "Anatomy",
         grades: "Elementary",
         description:
-          "Participants predicted how liquids and objects would layer, then compared the results with their ideas.",
+          "Participants get to blow up pig lungs and see how they inflate and deflate",
       },
       {
         icon: "Cog",
@@ -96,7 +95,7 @@ export const events = [
         concept: "Design and iteration",
         grades: "Elementary",
         description:
-          "Short building challenges encouraged students to test a plan, notice failure points, and improve it.",
+          "Students get to experiment with an airplane simulator.",
       },
     ],
     learningObjectives: [
@@ -112,11 +111,11 @@ export const events = [
       },
       {
         label: "Setup",
-        description: "The gym became a working lab with clearly organized, supervised activity zones.",
+        description: "The center became a working lab with clearly organized, supervised activity zones.",
       },
       {
         label: "Event",
-        description: "Student groups rotated through demonstrations, builds, and guided experiments.",
+        description: "Student rotated through demonstrations, builds, and guided experiments.",
       },
       {
         label: "Wrap-up",
@@ -140,36 +139,35 @@ export const events = [
     category: "Outreach",
     schoolYear: "2025-26",
     featured: true,
-    date: { month: "FEB", day: "14", year: 2026 },
+    date: { month: "FEB", day: "27", year: 2026 },
     time: {
-      display: "5:00 - 8:00 PM",
+      display: "5:00 - 7:00 PM",
       start: "5:00 PM",
-      end: "8:00 PM",
-      duration: "3 hours",
+      end: "7:00 PM",
+      duration: "2 hours",
     },
     location: {
-      name: "CG Elementary Gymnasium",
-      address: "5355 S Morgantown Rd, Greenwood, IN 46143",
+      name: "Center Grove Innovation Center",
+      address: "52797 Trojan Ln, Greenwood, IN 46143",
     },
     descriptions: {
       short:
-        "SNHS members transform the elementary school gymnasium into a working science lab - hosting 150+ elementary students through hands-on experiments in polymer science, chemical reactions, density, and engineering.",
+        "An expanded hands-on STEM outreach night hosted by SNHS, bringing in more students and an increased variety of overall activities, including fingerprinting, bottle cap rockets, oil-water lava lamps, and engineering-themed stations.",
       summary:
-        "A student-led evening of approachable experiments that turns elementary curiosity into confident scientific thinking.",
+        "Building on the success of the previous year, the 2025–2026 Elementary Science Lab Night welcomed an even larger cohort of local students to the Center Grove Innovation Center. Organized by the Science National Honor Society (SNHS), the expanded evening featured an increased overall variety of student-run stations and interactive experiments—such as fingerprint forensics, bottle cap rockets, and oil-water lava lamps—alongside a broader selection of engineering-focused challenges.",
       purpose:
-        "To foster a love for science in younger students and bridge the gap between elementary curiosity and high school rigor through engaging, hands-on experiences.",
+        "To expand community reach and spark early curiosity and enthusiasm for science and engineering among a larger group of elementary students through accessible, hands-on learning while empowering SNHS members through leadership and outreach.",
       details:
-        "SNHS members manage interactive stations including polymer slime making, chemical reaction demonstrations, and density tower experiments. Members guide students through the scientific method, encouraging them to make observations and draw conclusions in a safe, supervised environment.",
+        "Enjoy a variety of station activities led by CGHS Science National Honor Society members, where students can rotate through hands-on experiments and interactive challenges. Each station features a different science topic—encouraging curiosity, problem-solving, and discovery in a fun, engaging way designed for elementary students.",
     },
     primaryImage: "/photos/events/Elementary_Night-25-26/main.jpg",
     gallery: eventGalleries["Elementary_Night-25-26"],
     galleryCaption:
       "A closer look at the experiments, conversations, and student-led stations from the evening.",
-    participants: ["Elementary students", "High school volunteers"],
+    participants: ["Elementary students", "SNHS High School Volunteers"],
     organizers: ["Center Grove Science NHS"],
     highlights: [
       "Welcomed more than 150 elementary students for an evening of hands-on science.",
-      "Connected polymer science, chemical reactions, density, and engineering to everyday observations.",
       "Put SNHS members in charge of explaining concepts, managing materials, and guiding safe experiments.",
       "Gave younger students space to predict, test, observe, and ask questions at every station.",
     ],
@@ -181,19 +179,19 @@ export const events = [
     activities: [
       {
         icon: "FlaskConical",
-        name: "Polymer slime lab",
-        concept: "Polymer science",
+        name: "Water Bottle Lava Lamp",
+        concept: "Chemistry and Physics",
         grades: "Elementary",
         description:
-          "Students mixed materials, observed changes in texture, and connected the result to how polymers behave.",
+          "Students mixed oil, water, and food coloring, observed changes in the water bottle, and were able to bring home their own lava lamp.",
       },
       {
         icon: "Zap",
-        name: "Reaction demonstrations",
-        concept: "Chemical change",
+        name: "Fingerprinting on balloons",
+        concept: "Forensic Science",
         grades: "Elementary",
         description:
-          "Members helped students look for visible evidence of a reaction and describe what changed.",
+          "Members helped students to make fingerprints on balloons and taught them about types of patterns on fingers and such.",
       },
       {
         icon: "Layers",
@@ -213,7 +211,7 @@ export const events = [
       },
     ],
     learningObjectives: [
-      "Practice making observations and explaining evidence.",
+      "Practice making observations and explaining evidence on a larger scale.",
       "Recognize that science is collaborative, creative, and accessible.",
       "Build confidence asking questions and testing predictions.",
     ],
@@ -266,13 +264,13 @@ export const events = [
     },
     descriptions: {
       short:
-        "Science NHS members marked Earth Day by cleaning shared outdoor spaces, removing litter, and helping make the school campus more welcoming for students and visitors.",
+        "An environmental cleanup event hosted by SNHS where members split into teams to collect trash across the Center Grove campus, including athletic fields, parking lots, and school perimeters..",
       summary:
-        "A service-focused Earth Day cleanup that turned environmental responsibility into visible action around campus.",
+        "For Earth Day in the 2025–2026 school year, members of the Science National Honor Society (SNHS) mobilized into teams for a focused, member-led cleanup to beautify the Center Grove campus. Volunteers fanned out across the grounds to pick up litter and clear debris from high-traffic and athletic areas, including the tennis courts, football practice fields, parking lots, baseball fields, and the entire outer perimeter of the school.",
       purpose:
-        "To connect science stewardship with everyday service by improving local outdoor spaces and reminding students that small environmental actions add up.",
+        "To foster environmental stewardship, enhance the cleanliness of the school grounds, and bring society members together for a hands-on contribution to sustainability and community service.",
       details:
-        "Members worked in teams to collect litter, sort recyclable materials when possible, and reset high-traffic areas around campus. The event emphasized care for the local environment, teamwork, and practical community service.",
+        "Enjoy a collaborative campus cleanup led by student volunteers split into teams to cover high-traffic areas across the Center Grove grounds. Participants work together to collect litter from athletic facilities, parking lots, and campus perimeters—encouraging teamwork, environmental responsibility, and community pride in a fun, impactful way designed for students.",
     },
     primaryImage: "/photos/events/Earth_Day_Cleaning-25-26/main.jpg",
     gallery: eventGalleries["Earth_Day_Cleaning-25-26"],
@@ -310,11 +308,11 @@ export const events = [
       },
     ],
     learningObjectives: [
-      "Connect environmental responsibility to local service.",
-      "Recognize how shared spaces are affected by everyday choices.",
-      "Practice efficient teamwork during a short service project.",
+      "Help keep our school campus clean and litter-free.",
+      "Work together in teams to tackle a shared chore.",
+      "Take pride in caring for our environment.",
     ],
-    skills: ["Environmental stewardship", "Service leadership", "Team coordination"],
+    skills: ["Teamwork", "Environmental stewardship", "Community service", "Logistics"],
     timeline: [
       {
         label: "Briefing",
@@ -448,13 +446,13 @@ export const events = [
     },
     descriptions: {
       short:
-        "Students applied engineering and physics concepts in a hands-on competition. With limited materials and time, teams had to think critically, test ideas, and work together to solve a real-world design problem.",
+        "An engineering challenge hosted by SNHS where members designed protective contraptions for eggs and tested them by dropping them from the band tower.",
       summary:
-        "A hands-on engineering challenge where members designed, tested, and explained protective devices under real constraints.",
+        "During the 2024–2025 school year, members of the Science National Honor Society (SNHS) put their physics and engineering skills to the test in an annual egg drop challenge. Participants engineered and built custom protective contraptions designed to withstand high-impact falls, gathering at the band tower to put their designs to the ultimate test.",
       purpose:
-        "Teams were given a small set of materials and a limited amount of time to design a device that would protect an egg during a three-level tower drop. Success required planning, creativity, problem-solving, and an understanding of forces, impact, and structural design.",
+        "To foster collaborative problem-solving, applied physics knowledge, and creative engineering among society members through an exciting, high-stakes egg survival challenge.",
       details:
-        "Each team tested its design by dropping it from the tower, with higher levels increasing the challenge. The team whose egg survived the highest drop without breaking took home the winning prize.",
+        "Enjoy a collaborative engineering challenge led by CGHS Science National Honor Society members, where students work in teams to design, build, and test protective contraptions for a high-stakes egg drop from the band tower. Each design tackles physics and mechanics concepts to keep the egg safe—encouraging teamwork, innovation, problem-solving, and discovery in a fun, engaging way designed for members.",
     },
     primaryImage: "/photos/events/Egg_Drop-24-25/3.jpg",
     gallery: eventGalleries["Egg_Drop-24-25"],
@@ -492,11 +490,11 @@ export const events = [
       },
     ],
     learningObjectives: [
-      "Apply engineering design ideas to a physical challenge.",
-      "Connect force, impact, and structure to a test result.",
-      "Practice explaining why a prototype succeeded or failed.",
+      "Use basic physics to build a safe egg holder.",
+      "Test out ideas and fix them when they break",
+      "Work as a team to solve an engineering problem.",
     ],
-    skills: ["Engineering design", "Collaboration", "Problem-solving", "Evidence-based reasoning"],
+    skills: ["Engineering design", "Teamwork", "Critical thinking", "Applied physics"],
     timeline: [
       {
         label: "Rules",
@@ -542,13 +540,13 @@ export const events = [
     },
     descriptions: {
       short:
-        "Students applied engineering and physics concepts in a hands-on competition. With limited materials and time, teams had to think critically, test ideas, and work together to solve a real-world design problem.",
+        "An egg drop engineering challenge hosted by SNHS where members worked in teams to build protective contraptions and test them from the band tower.",
       summary:
-        "A fast-moving engineering challenge where teams turn a few simple materials into a carefully reasoned protection system.",
+        "During the 2025–2026 school year, members of the Science National Honor Society (SNHS) teamed up to build contraptions that would keep an egg safe from a high fall. Working together to design and test their ideas, members brought their projects to the band tower to see whose egg would survive the drop..",
       purpose:
-        "Teams were given a small set of materials and a limited amount of time to design a device that would protect an egg during a three-level tower drop. Success required planning, creativity, problem-solving, and an understanding of forces, impact, and structural design.",
+        "To give members a chance to work together, use physics and engineering skills, and have fun building and testing their designs.",
       details:
-        "Each team tested its design by dropping it from the tower, with higher levels increasing the challenge. The team whose egg survived the highest drop without breaking took home the winning prize.",
+        "Enjoy a collaborative engineering challenge led by CGHS Science National Honor Society members, where students work in teams to design, build, and test protective contraptions for a high-stakes egg drop from the band tower. Each design tackles physics and mechanics concepts to keep the egg safe—encouraging teamwork, innovation, problem-solving, and discovery in a fun, engaging way designed for members.",
     },
     primaryImage: "/photos/events/Egg_Drop-25-26/main.jpg",
     gallery: eventGalleries["Egg_Drop-25-26"],
@@ -585,11 +583,11 @@ export const events = [
       },
     ],
     learningObjectives: [
-      "Apply force and energy-transfer concepts to a physical design.",
-      "Make tradeoffs when time and materials are limited.",
-      "Use test results to explain why a structure succeeded or failed.",
+      "Build better designs based on past tests.",
+      "Problem-solve together to absorb shock.",
+      "Have fun testing physics in the real world.",
     ],
-    skills: ["Prototyping", "Structural reasoning", "Collaboration", "Decision-making"],
+    skills: ["Engineering design", "Teamwork", "Prototyping", "Analytical reasoning"],
     timeline: [
       {
         label: "Brief",
@@ -716,7 +714,7 @@ export const events = [
     category: "Community",
     schoolYear: "2024-25",
     featured: false,
-    date: { month: "NOV", day: "20", year: 2024 },
+    date: { month: "OCT", day: "20", year: 2025 },
     time: {
       display: "3:00 - 4:00 PM",
       start: "3:00 PM",
@@ -724,18 +722,18 @@ export const events = [
       duration: "1 hour",
     },
     location: {
-      name: "Room 131",
-      address: "2717 S Morgantown Road, Greenwood, IN 46143",
+      name: "Innovation Center",
+      address: "2797 Trojan Lane, Greenwood, IN 46143",
     },
     descriptions: {
       short:
-        "Science NHS hosted a speaker panel where students heard from science-focused guests about academic paths, careers, research, and the everyday problem-solving behind STEM work.",
+        "A career speaker panel hosted by SNHS featuring professionals in surgery, chemistry, analytics research, and engineering.",
       summary:
-        "A career-connected discussion that helped members see science beyond the classroom.",
+        "The Science National Honor Society (SNHS) hosted a speaker panel that brought in professionals from various STEM fields to share their experiences with students. The panel featured a surgical oncologist, a chemistry professor, a director of analytical research, a software engineer, and a lead engineer who discussed their careers and answered questions.",
       purpose:
-        "To expose members to real science pathways and give students a chance to ask practical questions about classes, careers, research, and service.",
+        "To help students learn about different STEM career paths and hear firsthand advice from working professionals in science and technology fields.",
       details:
-        "Panelists shared their experiences, answered student questions, and connected scientific thinking to college, career, and community contexts. Members practiced listening, asking thoughtful questions, and reflecting on possible futures in STEM.",
+        "Enjoy an interactive speaker panel led by CGHS Science National Honor Society members, where students can listen to professionals share insights from their careers. Each speaker brings a different background—encouraging curiosity, learning, and future career exploration in a fun, engaging way designed for students.",
     },
     primaryImage: "/photos/events/Speaker_Panel-24-25/main.jpg",
     gallery: eventGalleries["Speaker_Panel-24-25"],
@@ -810,9 +808,9 @@ export const events = [
     featured: false,
     date: { month: "OCT", day: "3", year: 2025 },
     time: {
-      display: "5:00 - 8:00 PM",
-      start: "5:00 PM",
-      end: "8:00 PM",
+      display: "9:00 - 12:00 PM",
+      start: "9:00 AM",
+      end: "12:00 PM",
       duration: "3 hours",
     },
     location: {
@@ -821,7 +819,7 @@ export const events = [
     },
     descriptions: {
       short:
-        "Science NHS hosted a Fall Fest table with approachable science activities, member conversations, and a friendly presence for families exploring school clubs and community groups.",
+        "Science NHS participated in a Fall Fest table with approachable science activities, member conversations, and a friendly presence for families exploring school clubs and community groups.",
       summary:
         "A community table where members made Science NHS visible, welcoming, and hands-on.",
       purpose:
@@ -902,13 +900,13 @@ export const events = [
     featured: false,
     date: { month: "DEC", day: "10", year: 2025 },
     time: {
-      display: "7:30 - 8:15 AM",
+      display: "7:30 - 8:00 AM",
       start: "7:30 AM",
-      end: "8:15 AM",
+      end: "8:00 AM",
       duration: "45 minutes",
     },
     location: {
-      name: "Room 131",
+      name: "Room 552",
       address: "2717 S Morgantown Road, Greenwood, IN 46143",
     },
     descriptions: {
