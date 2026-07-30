@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Portrait placeholder for Maya Chen</title>
+  <desc id="desc">A warm editorial placeholder with a simple portrait silhouette.</desc>
+  <rect width="1200" height="750" fill="#eee7de"/>
+  <rect x="0" y="0" width="22" height="750" fill="#b32635"/>
+  <circle cx="600" cy="286" r="128" fill="#d3b7aa"/>
+  <path d="M330 750c20-212 125-323 270-323s250 111 270 323" fill="#842d38"/>
+  <path d="M490 205c50-79 173-90 238-8 25 32 30 71 27 111-34-20-65-52-82-91-40 52-99 84-180 95-10-38-9-75-3-107z" fill="#282322"/>
+  <text x="1140" y="690" fill="#5b504c" font-family="Arial, sans-serif" font-size="28" text-anchor="end">PHOTO COMING SOON</text>
+</svg>

@@ -16,6 +16,7 @@ export function Footer() {
                   width={28}
                   height={28}
                   className="object-contain"
+                  suppressHydrationWarning
                 />
               </div>
               <span className="font-serif text-[1.2rem] text-ink">

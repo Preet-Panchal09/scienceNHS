@@ -15,6 +15,7 @@ export function ImageWithSkeleton({
       <Image
         {...props}
         alt={alt}
+        suppressHydrationWarning
         className={cn(
           "transition-transform duration-500 ease-[var(--ease-out)]",
           className

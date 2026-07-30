@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Portrait placeholder for Jordan Reed</title>
+  <desc id="desc">A warm editorial placeholder with a simple portrait silhouette.</desc>
+  <rect width="1200" height="750" fill="#e7e9e5"/>
+  <rect x="0" y="0" width="22" height="750" fill="#b32635"/>
+  <circle cx="600" cy="281" r="127" fill="#bd967d"/>
+  <path d="M320 750c24-213 130-319 280-319s256 106 280 319" fill="#303b3a"/>
+  <path d="M482 226c25-95 180-128 244-30 16 25 22 57 20 91-58-8-110-34-143-74-32 34-71 57-119 68-8-19-8-37-2-55z" fill="#2a2522"/>
+  <text x="1140" y="690" fill="#4d5552" font-family="Arial, sans-serif" font-size="28" text-anchor="end">PHOTO COMING SOON</text>
+</svg>
