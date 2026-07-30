@@ -33,7 +33,7 @@ export default function AboutPage() {
       <main>
 
       {/* ── HEADER ── */}
-      <section className="editorial-reveal relative overflow-hidden border-b border-border py-16 lg:py-24">
+      <section className="editorial-reveal relative overflow-hidden border-b border-border py-32 lg:py-48">
         {/* Background image */}
         <div
           className="absolute inset-0 bg-[url('/photos/events/Earth_Day_Cleaning-25-26/main.jpg')] bg-cover bg-top bg-no-repeat"
