@@ -3,22 +3,23 @@ import { notFound } from "next/navigation";
 import { BlogDetail } from "@/components/blog-detail";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
-import { blogs } from "@/data/blogs";
-import { getPublishedBlogs } from "@/lib/blogs";
-
-const publishedBlogs = getPublishedBlogs(blogs);
+import {
+  loadBlog,
+  loadClubInfo,
+  loadPublishedBlogs,
+} from "@/lib/content";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return publishedBlogs.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  return (await loadPublishedBlogs()).map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = publishedBlogs.find((item) => item.slug === slug);
+  const post = await loadBlog(slug);
 
   if (!post) return { title: "Blog Post Not Found" };
 
@@ -38,12 +39,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = publishedBlogs.find((item) => item.slug === slug);
+  const [clubInfo, post, publishedBlogs] = await Promise.all([
+    loadClubInfo(),
+    loadBlog(slug),
+    loadPublishedBlogs(),
+  ]);
   if (!post) notFound();
 
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <BlogDetail post={post} posts={publishedBlogs} />
       <Footer />
     </>

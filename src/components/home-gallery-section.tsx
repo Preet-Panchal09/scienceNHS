@@ -4,26 +4,25 @@ import { useState } from "react";
 import BentoLightbox from "@/components/bento-gallery-client";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
-import { homeGallery } from "@/data/home-gallery";
+import type { GalleryItem } from "@/data/types";
 
-const bentoImages = homeGallery.slice(0, 4).map((slide, index) => ({
-  ...slide,
-  label: ["Science In The Real World", 
-          "Sharing STEM With The Future Generation",
-          "Exploring The Science Of Forensics", 
-          "Planting Seeds For A Greener Tomorrow"][index],
-  sublabel: ["Speaker Panel", 
-             "Science Elementary School Night", 
-             "Fall Festival", 
-             "Earth Day"][index],
-  gridColumnStart: index === 0 || index === 2 ? 1 : 6,
-  gridColumnSpan: index === 0 || index === 2 ? 5 : 4,
-  gridRowStart: index === 0 || index === 1 ? 1 : index === 2 ? 5 : 6,
-  gridRowSpan: index === 0 || index === 3 ? 4 : 5,
-}));
-
-export function HomeGallerySection() {
+export function HomeGallerySection({ gallery }: { gallery: GalleryItem[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const bentoImages = gallery.slice(0, 4).map((slide, index) => ({
+    ...slide,
+    label: ["Science In The Real World",
+            "Sharing STEM With The Future Generation",
+            "Exploring The Science Of Forensics",
+            "Planting Seeds For A Greener Tomorrow"][index],
+    sublabel: ["Speaker Panel",
+               "Science Elementary School Night",
+               "Fall Festival",
+               "Earth Day"][index],
+    gridColumnStart: index === 0 || index === 2 ? 1 : 6,
+    gridColumnSpan: index === 0 || index === 2 ? 5 : 4,
+    gridRowStart: index === 0 || index === 1 ? 1 : index === 2 ? 5 : 6,
+    gridRowSpan: index === 0 || index === 3 ? 4 : 5,
+  }));
 
   return (
     <>

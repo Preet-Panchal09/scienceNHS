@@ -4,11 +4,11 @@ import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import Carousel from "@/components/ui/carousel-card";
 import {
-  clubInfo,
-  stats,
-  leadership,
-} from "@/data/club-info";
-import { aboutGallery } from "@/data/about-gallery";
+  loadAboutGallery,
+  loadClubInfo,
+  loadLeadership,
+  loadStats,
+} from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -16,7 +16,13 @@ export const metadata: Metadata = {
     "Learn about Science National Honor Society at Center Grove High School — recognizing excellence in science and providing students with opportunities to lead, serve, and inspire.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [clubInfo, stats, leadership, aboutGallery] = await Promise.all([
+    loadClubInfo(),
+    loadStats(),
+    loadLeadership(),
+    loadAboutGallery(),
+  ]);
   // Map aboutGallery to CardData format expected by the carousel
   const cardData = aboutGallery.map((item, index) => ({
     imgUrl: item.image,
@@ -29,7 +35,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <main>
 
       {/* ── HEADER ── */}

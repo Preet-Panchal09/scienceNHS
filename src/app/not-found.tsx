@@ -3,16 +3,18 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
+import { loadClubInfo } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The requested Science NHS page could not be found.",
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const clubInfo = await loadClubInfo();
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <main className="flex flex-1 items-center bg-paper py-24">
         <div className="editorial-reveal mx-auto w-full max-w-7xl border-l border-primary px-6 sm:pl-10">
           <p className="eyebrow mb-4 text-primary">404</p>

@@ -1,8 +1,5 @@
 import type { MetadataRoute } from "next";
-import { blogs } from "@/data/blogs";
-import { events } from "@/data/events";
-import { getPublishedBlogs } from "@/lib/blogs";
-import { getPublishedEvents } from "@/lib/events";
+import { loadPublishedBlogs, loadPublishedEvents } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 const staticPages: MetadataRoute.Sitemap = [
@@ -18,15 +15,19 @@ const staticPages: MetadataRoute.Sitemap = [
   { url: `${siteUrl}/legal/accessibility`, changeFrequency: "yearly", priority: 0.3 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const eventPages = getPublishedEvents(events).map((event) => ({
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [events, blogs] = await Promise.all([
+    loadPublishedEvents(),
+    loadPublishedBlogs(),
+  ]);
+  const eventPages = events.map((event) => ({
     url: `${siteUrl}/events/${event.id}`,
     changeFrequency: "yearly" as const,
     priority: 0.7,
     images: [`${siteUrl}${event.primaryImage}`],
   }));
 
-  const blogPages = getPublishedBlogs(blogs).map((post) => ({
+  const blogPages = blogs.map((post) => ({
     url: `${siteUrl}/blogs/${post.slug}`,
     lastModified: post.publishedAt,
     changeFrequency: "yearly" as const,

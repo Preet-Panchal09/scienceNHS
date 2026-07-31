@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { Nav } from "@/components/nav";
-import { showcases, type Showcase } from "@/data/showcases";
+import type { Showcase } from "@/data/showcases";
+import { loadClubInfo, loadShowcases } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Student & Alumni Showcases",
@@ -74,10 +75,14 @@ function ShowcaseCard({
   );
 }
 
-export default function ShowcasesPage() {
+export default async function ShowcasesPage() {
+  const [clubInfo, showcases] = await Promise.all([
+    loadClubInfo(),
+    loadShowcases(),
+  ]);
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <main>
         <section className="editorial-reveal relative overflow-hidden border-b border-border bg-paper py-16 lg:py-24">
           <div

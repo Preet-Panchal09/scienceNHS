@@ -6,11 +6,12 @@ import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { clubInfo } from "@/data/club-info";
+import { clubInfo as siteConfig } from "@/data/club-info";
+import type { ClubInfo } from "@/lib/content";
 
-const links = clubInfo.navigation.filter((link) => link.label !== "Support SNHS");
+const links = siteConfig.navigation.filter((link) => link.label !== "Support SNHS");
 
-export function Nav() {
+export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);

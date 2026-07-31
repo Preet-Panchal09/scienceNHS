@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
-import { blogs } from "@/data/blogs";
-import { getPublishedBlogs } from "@/lib/blogs";
+import { loadClubInfo, loadPublishedBlogs } from "@/lib/content";
 import BlogsClient from "./blogs-client";
 
 export const metadata: Metadata = {
@@ -11,12 +10,15 @@ export const metadata: Metadata = {
     "Monthly stories, chapter updates, and reflections from Center Grove Science NHS.",
 };
 
-export default function BlogsPage() {
-  const publishedBlogs = getPublishedBlogs(blogs);
+export default async function BlogsPage() {
+  const [clubInfo, publishedBlogs] = await Promise.all([
+    loadClubInfo(),
+    loadPublishedBlogs(),
+  ]);
 
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <BlogsClient posts={publishedBlogs} />
       <Footer />
     </>

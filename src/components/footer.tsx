@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { clubInfo } from "@/data/club-info";
+import { loadClubInfo } from "@/lib/content";
 
-export function Footer() {
+export async function Footer() {
+  const clubInfo = await loadClubInfo();
   return (
     <footer className="mt-auto border-t-4 border-primary bg-surface">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:py-14">

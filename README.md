@@ -18,14 +18,14 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Content Updates
 
-Routine content should stay in the data files rather than being copied into
-components:
+Supabase is the production source of truth for events, blogs, showcases,
+galleries, leadership, statistics, and editable site copy. See
+[`SUPABASE_SETUP.md`](SUPABASE_SETUP.md) for schema, seeding, permissions, and
+environment setup.
 
-- `src/data/club-info.ts`: chapter details, contact information, statistics, and leadership.
-- `src/data/events.ts`: published and draft event records.
-- `src/data/page-content.ts`: homepage and future-support copy.
-- `src/data/home-gallery.ts` and `src/data/about-gallery.ts`: editable gallery labels and captions.
-- `src/data/event-galleries.ts`: generated event gallery entries.
+The files in `src/data` are retained as migration input and an availability
+fallback. They are no longer the primary production content source after
+Supabase is configured.
 
 To add photos, place them in the matching folder under `public/photos`, then run:
 
@@ -34,7 +34,8 @@ npm run generate:galleries
 ```
 
 The gallery generators preserve manually edited labels and captions for images
-that already exist.
+that already exist. Run `npm run supabase:seed` afterward when intentionally
+syncing those generated fallback records into Supabase.
 
 Draft events use `draft: true`. Complete the event's date, name, description,
 location, time, and image before removing that flag. Event page URLs are derived

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
-import { clubInfo } from "@/data/club-info";
+import { loadClubInfo } from "@/lib/content";
 
 const lastUpdated = "July 29, 2026";
 
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 
 const listClass = "ml-5 list-disc space-y-2";
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const clubInfo = await loadClubInfo();
   const sections = [
     {
       id: "scope",

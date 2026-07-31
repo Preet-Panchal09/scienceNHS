@@ -3,22 +3,23 @@ import { notFound } from "next/navigation";
 import { EventDetail } from "@/components/event-detail";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
-import { events } from "@/data/events";
-import { getPublishedEvents } from "@/lib/events";
-
-const publishedEvents = getPublishedEvents(events);
+import {
+  loadClubInfo,
+  loadEvent,
+  loadPublishedEvents,
+} from "@/lib/content";
 
 interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-export function generateStaticParams() {
-  return publishedEvents.map((event) => ({ id: event.id }));
+export async function generateStaticParams() {
+  return (await loadPublishedEvents()).map((event) => ({ id: event.id }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const event = publishedEvents.find((item) => item.id === id);
+  const event = await loadEvent(id);
 
   if (!event) return { title: "Event Not Found" };
 
@@ -35,12 +36,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function EventDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const event = publishedEvents.find((item) => item.id === id);
+  const [clubInfo, event, publishedEvents] = await Promise.all([
+    loadClubInfo(),
+    loadEvent(id),
+    loadPublishedEvents(),
+  ]);
   if (!event) notFound();
 
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <EventDetail event={event} events={publishedEvents} />
       <Footer />
     </>

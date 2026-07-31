@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import EventsClient from "./events-client";
-import { events } from "@/data/events";
-import { getPublishedEvents, toEventSummary } from "@/lib/events";
+import { loadClubInfo, loadPublishedEvents } from "@/lib/content";
+import { toEventSummary } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -11,13 +11,16 @@ export const metadata: Metadata = {
     "Science NHS events at Center Grove — outreach nights, community service, and monthly meetings throughout the year.",
 };
 
-export default function EventsPage() {
-  const publishedEvents = getPublishedEvents(events).map(toEventSummary);
+export default async function EventsPage() {
+  const [clubInfo, publishedEvents] = await Promise.all([
+    loadClubInfo(),
+    loadPublishedEvents(),
+  ]);
 
   return (
     <>
-      <Nav />
-      <EventsClient events={publishedEvents} />
+      <Nav clubInfo={clubInfo} />
+      <EventsClient events={publishedEvents.map(toEventSummary)} />
       <Footer />
     </>
   );

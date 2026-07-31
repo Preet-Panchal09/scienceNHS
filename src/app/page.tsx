@@ -4,17 +4,26 @@ import { Footer } from "@/components/footer";
 import { HomeGallerySection } from "@/components/home-gallery-section";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { Nav } from "@/components/nav";
-import { clubInfo } from "@/data/club-info";
-import { events } from "@/data/events";
-import { missionPillars } from "@/data/page-content";
+import {
+  loadClubInfo,
+  loadEvents,
+  loadHomeGallery,
+  loadMissionPillars,
+} from "@/lib/content";
 import { getEventHref, getNextEvent } from "@/lib/events";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [clubInfo, events, missionPillars, homeGallery] = await Promise.all([
+    loadClubInfo(),
+    loadEvents(),
+    loadMissionPillars(),
+    loadHomeGallery(),
+  ]);
   const nextEvent = getNextEvent(events);
 
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <main>
         <section className="overflow-hidden border-b border-border bg-paper">
           <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 lg:grid-cols-[0.88fr_1.12fr]">
@@ -77,7 +86,7 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="border-t border-foreground">
-              {missionPillars.map((pillar, index) => (
+              {missionPillars.map((pillar) => (
                 <article key={pillar.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-border py-7 sm:grid-cols-[4rem_12rem_1fr] sm:gap-6">
                   <h3 className="text-sm font-semibold text-ink">{pillar.title}</h3>
                   <p className="col-start-2 text-sm leading-relaxed text-muted-foreground sm:col-start-3">
@@ -89,7 +98,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <HomeGallerySection />
+        <HomeGallerySection gallery={homeGallery} />
 
         {nextEvent && (
           <section className="section-reveal bg-paper py-20 lg:py-28" aria-labelledby="next-event-heading">

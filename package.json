@@ -12,9 +12,11 @@
     "lint": "eslint",
     "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/events.test.ts",
     "typecheck": "tsc --noEmit --incremental false",
-    "generate:galleries": "node scripts/generate-home-gallery.mjs && node scripts/generate-about-gallery.mjs && node scripts/generate-event-galleries.mjs"
+    "generate:galleries": "node scripts/generate-home-gallery.mjs && node scripts/generate-about-gallery.mjs && node scripts/generate-event-galleries.mjs",
+    "supabase:seed": "tsx scripts/seed-supabase.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.111.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
@@ -23,6 +25,7 @@
     "photoswipe": "^5.4.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
@@ -35,6 +38,7 @@
     "image-size": "^2.0.2",
     "playwright": "^1.61.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.1",
     "typescript": "^5"
   },
   "overrides": {

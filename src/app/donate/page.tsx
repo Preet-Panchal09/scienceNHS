@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Beaker, School, ShieldCheck, Users } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
-import { clubInfo } from "@/data/club-info";
-import { futureSupportAreas } from "@/data/page-content";
+import { loadClubInfo, loadFutureSupportAreas } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Support SNHS",
@@ -14,10 +13,14 @@ export const metadata: Metadata = {
 
 const supportIcons = [School, Beaker, Users];
 
-export default function DonatePage() {
+export default async function DonatePage() {
+  const [clubInfo, futureSupportAreas] = await Promise.all([
+    loadClubInfo(),
+    loadFutureSupportAreas(),
+  ]);
   return (
     <>
-      <Nav />
+      <Nav clubInfo={clubInfo} />
       <main>
         <div className="border-b border-green-pale bg-green-ghost px-6 py-2.5">
           <p className="mx-auto max-w-7xl text-center text-xs text-primary">
