@@ -57,41 +57,41 @@ export const leadership = [
     name: "Katie Nyguen",
     grade: "12",
     image:
-      "/photos/officers/president/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png",
+      "/photos/officers/president/katie.png",
   },
   {
     role: "Vice President",
     name: "Marlow Brink",
     grade: "11",
     image:
-      "/photos/officers/vice-president/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png",
+      "/photos/officers/vice-president/marlow.png",
   },
   {
     role: "President Elect",
-    name: "Brodie Webb",
+    name: "Brody Webb",
     grade: "11",
     image:
-      "/photos/officers/president-elect/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png",
+      "/photos/officers/president-elect/brody.png",
   },
   {
     role: "Secretary",
     name: "Preet Panchal",
     grade: "12",
     image:
-      "/photos/officers/secretary/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png",
+      "/photos/officers/secretary/preet.png",
   },
   {
     role: "Treasurer",
     name: "Kanish Munjaal",
     grade: "12",
     image:
-      "/photos/officers/treasurer/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png",
+      "/photos/officers/treasurer/kanish.png",
   },
   {
     role: "Community Outreach Officer",
     name: "Alaina Tedrow",
     grade: "12",
     image:
-      "/photos/officers/community-outreach/64419163277__7A6D191C-8FD3-4EDF-99FA-ADC6DCF44B5D.png",
+      "/photos/officers/community-outreach/alaina.png",
   },
 ] as const;
