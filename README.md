@@ -20,26 +20,13 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Supabase is the production source of truth for events, blogs, showcases,
 galleries, leadership, statistics, and editable site copy. See
-[`SUPABASE_SETUP.md`](SUPABASE_SETUP.md) for schema, seeding, permissions, and
+[`SUPABASE_SETUP.md`](SUPABASE_SETUP.md) for schema, permissions, and
 environment setup.
 
-The files in `src/data` are retained as migration input and an availability
-fallback. They are no longer the primary production content source after
-Supabase is configured.
-
-To add photos, place them in the matching folder under `public/photos`, then run:
-
-```bash
-npm run generate:galleries
-```
-
-The gallery generators preserve manually edited labels and captions for images
-that already exist. Run `npm run supabase:seed` afterward when intentionally
-syncing those generated fallback records into Supabase.
-
-Draft events use `draft: true`. Complete the event's date, name, description,
-location, time, and image before removing that flag. Event page URLs are derived
-from the event `id` automatically.
+To add a photo, place it under `public/photos`, commit and deploy the file, then
+add its `/photos/...` path and display metadata to the appropriate
+`gallery_items` record in Supabase. Event page URLs come from the event `id`;
+blog page URLs come from the post `slug`.
 
 ## Legal And Privacy Maintenance
 
