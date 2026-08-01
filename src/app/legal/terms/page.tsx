@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "July 29, 2026";
+const lastUpdated = "July 31, 2026";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -168,21 +168,24 @@ export default async function TermsPage() {
     },
     {
       id: "support",
-      title: "Support and future donations",
+      title: "Support and donation preview",
       content: (
         <>
           <p>
-            The site does not currently accept or process donations. Do not email
-            cash details, payment-card information, bank information, or other
-            sensitive financial data.
+            The site includes a preview of future donation amounts, but it does
+            not currently accept or process donations. Amounts selected in the
+            preview remain in the visitor&apos;s browser and are not submitted,
+            stored, or charged. Do not email cash details, payment-card
+            information, bank information, or other sensitive financial data.
           </p>
           <p>
-            If giving is activated later, the support page will identify the
-            school-approved recipient and payment provider and will present any
-            additional payment, refund, donor-privacy, and receipt terms before a
-            transaction. The site makes no current representation that a future
-            payment will be tax deductible. Donors should rely on the official
-            receipt and consult their own tax advisor.
+            Giving will remain disabled until the school-approved recipient,
+            payment provider, charitable purpose, and public terms are confirmed.
+            Before a transaction is available, the support page will present
+            payment, refund, donor-privacy, restricted-gift, and receipt terms.
+            The site makes no current representation that a future payment will
+            be tax deductible. Donors should rely on the official receipt and
+            consult their own tax advisor.
           </p>
         </>
       ),

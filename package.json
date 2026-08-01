@@ -10,8 +10,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/events.test.ts src/lib/newsletter.test.ts",
-    "typecheck": "tsc --noEmit --incremental false"
+    "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/donations.test.ts src/lib/events.test.ts src/lib/newsletter.test.ts",
+    "typecheck": "tsc --noEmit --incremental false",
+    "verify:donation": "node scripts/donation-verify.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.111.0",

@@ -32,8 +32,9 @@ export default async function PrivacyPage() {
           <p>
             The site is primarily an informational record of chapter activities.
             It currently has no user accounts, event-registration forms,
-            advertising, or payment processing. It does offer an optional monthly
-            email newsletter signup.
+            advertising, or payment processing. Its donation page is a
+            non-submitting preview. The site does offer an optional monthly email
+            newsletter signup.
           </p>
         </>
       ),
@@ -54,6 +55,12 @@ export default async function PrivacyPage() {
             the site stores the email address you provide, your subscription status,
             signup and unsubscribe dates, and a random unsubscribe token. The signup
             form does not ask for your name, school, grade, or other profile details.
+          </p>
+          <p>
+            <strong>Donation preview.</strong> The amount controls on the support
+            page run only in your browser. The site does not transmit or store the
+            selected amount and does not request a name, email address, billing
+            address, or payment information through that preview.
           </p>
           <p>
             <strong>Anonymous site measurements.</strong> On Vercel deployments,
@@ -250,10 +257,11 @@ export default async function PrivacyPage() {
       intro="What this chapter site collects, what it deliberately does not collect, and how to raise a privacy or photo concern."
       summary={
         <p>
-          No accounts, ads, payments, or event registration. The site uses Vercel’s
-          anonymous, cookieless traffic and performance measurements. It stores an
-          email address only when someone chooses to join the monthly newsletter or
-          email the advisor.
+          No accounts, ads, payment processing, or event registration. The donation
+          amount preview does not submit or store information. The site uses
+          Vercel’s anonymous, cookieless traffic and performance measurements. It
+          stores an email address only when someone chooses to join the monthly
+          newsletter or email the advisor.
         </p>
       }
       lastUpdated={lastUpdated}
