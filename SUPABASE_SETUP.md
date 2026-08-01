@@ -13,7 +13,9 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
-The public site does not need a secret or service-role key.
+Public content does not need a secret or service-role key. The newsletter signup
+endpoint does require `SUPABASE_SERVICE_ROLE_KEY`; keep it server-only and add it
+only through the deployment environment settings.
 
 ## 2. Create the tables and policies
 
@@ -32,6 +34,7 @@ Add these two values to the Production, Preview, and Development environments:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (server-only; required for newsletter subscribers)
 
 Content queries are cached for five minutes. Supabase edits therefore appear on
 the public site within approximately five minutes without a deployment.
@@ -47,6 +50,7 @@ Supabase is the source of truth for:
 - leadership and public statistics
 - editable club information
 - mission pillars and future-support areas
+- private newsletter subscribers (accessible only to the service role)
 
 The repository remains the source of truth for:
 

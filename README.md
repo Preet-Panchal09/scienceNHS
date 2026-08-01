@@ -45,3 +45,16 @@ npm run build
 
 See `PROJECT_BRIEF.md` for the project's audience, content direction, privacy
 constraints, and long-term goals.
+
+## Monthly Newsletter
+
+The newsletter is sent at 14:00 UTC (morning Eastern time) on the first day of
+each month and summarizes the previous calendar month. Blog posts and events are selected by
+their dates. Add a `newsletterMonths` array such as `["2026-08"]` to a showcase's
+Supabase JSON to select it for an edition; if none are selected, the first two
+showcases are used.
+
+Before deploying, run the newsletter migration and configure
+`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NEWSLETTER_FROM`, and
+`CRON_SECRET`. Verify the sending domain in Resend. Subscriber data is never
+available through the public Supabase key.
