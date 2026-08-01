@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "July 29, 2026";
+const lastUpdated = "July 31, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
@@ -31,8 +31,10 @@ export default async function PrivacyPage() {
           </p>
           <p>
             The site is primarily an informational record of chapter activities.
-            It currently has no user accounts, contact forms, event-registration
-            forms, advertising, or payment processing.
+            It currently has no user accounts, event-registration forms,
+            advertising, or payment processing. Its donation page is a
+            non-submitting preview. The site does offer an optional monthly email
+            newsletter signup.
           </p>
         </>
       ),
@@ -47,6 +49,18 @@ export default async function PrivacyPage() {
             link opens your own email service. The website does not receive the
             message, but the chapter advisor and the relevant school email systems
             will receive the information you include.
+          </p>
+          <p>
+            <strong>Newsletter signup.</strong> If you join the monthly newsletter,
+            the site stores the email address you provide, your subscription status,
+            signup and unsubscribe dates, and a random unsubscribe token. The signup
+            form does not ask for your name, school, grade, or other profile details.
+          </p>
+          <p>
+            <strong>Donation preview.</strong> The amount controls on the support
+            page run only in your browser. The site does not transmit or store the
+            selected amount and does not request a name, email address, billing
+            address, or payment information through that preview.
           </p>
           <p>
             <strong>Anonymous site measurements.</strong> On Vercel deployments,
@@ -74,6 +88,7 @@ export default async function PrivacyPage() {
           <p>Information is used only as reasonably necessary to:</p>
           <ul className={listClass}>
             <li>respond to questions, partnership requests, or photo concerns;</li>
+            <li>send the requested monthly newsletter and process unsubscribes;</li>
             <li>understand which public pages are useful;</li>
             <li>measure and improve site accessibility, speed, and reliability;</li>
             <li>prevent abuse, investigate technical problems, and protect the site; and</li>
@@ -93,9 +108,11 @@ export default async function PrivacyPage() {
         <>
           <p>
             Information may be handled by Vercel as the site’s hosting,
-            analytics, and performance provider. Email communications may be
-            handled by Center Grove’s email and technology providers and shared
-            with appropriate school personnel when needed to respond.
+            analytics, and performance provider. Newsletter addresses are stored
+            in Supabase and sent to Resend only to deliver and manage the requested
+            newsletter. Other email communications may be handled by Center Grove’s
+            email and technology providers and shared with appropriate school
+            personnel when needed to respond.
           </p>
           <p>
             Information may also be disclosed when required by law, necessary to
@@ -115,9 +132,10 @@ export default async function PrivacyPage() {
           <p>
             This is a general-audience chapter information site and is not designed
             to collect personal information from children under 13. A child under
-            13 should not email personal information through a site link without a
-            parent or guardian. If you believe a child has sent personal
-            information, contact the advisor so the matter can be reviewed.
+            13 should not join the newsletter or email personal information through
+            a site link without a parent or guardian’s permission. If you believe a
+            child has submitted personal information, contact the advisor so the
+            matter can be reviewed and deleted where appropriate.
           </p>
           <p>
             The site includes photographs from chapter and community events. The
@@ -162,11 +180,13 @@ export default async function PrivacyPage() {
       content: (
         <>
           <p>
-            The website does not maintain a separate contact database. Email is
-            retained under normal school mailbox practices and any applicable
-            district record-retention requirements. Aggregated analytics and
-            technical data are retained according to Vercel’s settings and
-            policies.
+            Newsletter subscriptions remain active until the subscriber uses the
+            unsubscribe link or asks the advisor to remove the address. Unsubscribed
+            records may be retained in a suppression list so the site can honor the
+            request not to send future mail. Other email is retained under normal
+            school mailbox practices and any applicable district record-retention
+            requirements. Aggregated analytics and technical data are retained
+            according to Vercel’s settings and policies.
           </p>
           <p>
             Reasonable steps are used to limit collection and protect the site,
@@ -184,10 +204,11 @@ export default async function PrivacyPage() {
       content: (
         <>
           <p>
-            You may ask what information the chapter has received from you by
-            email, request a correction or deletion where appropriate, or raise a
-            concern about a photograph. Some records may need to be retained when
-            required by law or school policy.
+            Every newsletter includes an unsubscribe link. You may also ask what
+            information the chapter has received from you by email, request a
+            correction or deletion where appropriate, or raise a concern about a
+            photograph. Some records may need to be retained when required by law,
+            school policy, or to honor an unsubscribe request.
           </p>
           <p>
             Contact {clubInfo.contact.sponsorName} at{" "}
@@ -236,9 +257,11 @@ export default async function PrivacyPage() {
       intro="What this chapter site collects, what it deliberately does not collect, and how to raise a privacy or photo concern."
       summary={
         <p>
-          No accounts, forms, ads, or payments. The site uses Vercel’s anonymous,
-          cookieless traffic and performance measurements and receives personal
-          information only when someone chooses to email the advisor.
+          No accounts, ads, payment processing, or event registration. The donation
+          amount preview does not submit or store information. The site uses
+          Vercel’s anonymous, cookieless traffic and performance measurements. It
+          stores an email address only when someone chooses to join the monthly
+          newsletter or email the advisor.
         </p>
       }
       lastUpdated={lastUpdated}

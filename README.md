@@ -34,6 +34,18 @@ Public site policies live under `src/app/legal`. Review
 `LEGAL_REVIEW_CHECKLIST.md` before publishing new analytics, forms, event
 registration, or payment features, and before accepting any donation.
 
+## Donation Staging
+
+The support page includes a browser-only gift planner and reserved success and
+cancel routes. Checkout is intentionally disabled: there is no payment endpoint,
+no Stripe dependency, and no donation data is submitted or stored.
+
+Before connecting Stripe, complete the donation section in
+`LEGAL_REVIEW_CHECKLIST.md`, then configure `DONATION_RECIPIENT_NAME`,
+`STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` privately in the deployment
+environment. Set `DONATIONS_ENABLED=true` only after the server-side checkout,
+signed webhook handling, policies, and end-to-end tests are complete.
+
 ## Verification
 
 ```bash
@@ -45,3 +57,16 @@ npm run build
 
 See `PROJECT_BRIEF.md` for the project's audience, content direction, privacy
 constraints, and long-term goals.
+
+## Monthly Newsletter
+
+The newsletter is sent at 14:00 UTC (morning Eastern time) on the first day of
+each month and summarizes the previous calendar month. Blog posts and events are selected by
+their dates. Add a `newsletterMonths` array such as `["2026-08"]` to a showcase's
+Supabase JSON to select it for an edition; if none are selected, the first two
+showcases are used.
+
+Before deploying, run the newsletter migration and configure
+`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NEWSLETTER_FROM`, and
+`CRON_SECRET`. Verify the sending domain in Resend. Subscriber data is never
+available through the public Supabase key.

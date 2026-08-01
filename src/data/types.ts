@@ -184,6 +184,8 @@ export interface Showcase {
   contribution: string;
   photo: string;
   photoPosition?: string;
+  /** Optional YYYY-MM values identifying newsletter editions that feature this profile. */
+  newsletterMonths?: string[];
 }
 
 export interface ClubInfo {
