@@ -34,6 +34,18 @@ Public site policies live under `src/app/legal`. Review
 `LEGAL_REVIEW_CHECKLIST.md` before publishing new analytics, forms, event
 registration, or payment features, and before accepting any donation.
 
+## Donation Staging
+
+The support page includes a browser-only gift planner and reserved success and
+cancel routes. Checkout is intentionally disabled: there is no payment endpoint,
+no Stripe dependency, and no donation data is submitted or stored.
+
+Before connecting Stripe, complete the donation section in
+`LEGAL_REVIEW_CHECKLIST.md`, then configure `DONATION_RECIPIENT_NAME`,
+`STRIPE_SECRET_KEY`, and `STRIPE_WEBHOOK_SECRET` privately in the deployment
+environment. Set `DONATIONS_ENABLED=true` only after the server-side checkout,
+signed webhook handling, policies, and end-to-end tests are complete.
+
 ## Verification
 
 ```bash

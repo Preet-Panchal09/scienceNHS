@@ -35,6 +35,12 @@ Grove Community School Corporation or advice from an Indiana attorney.
   recipient. Never collect card or bank details by ordinary email.
 - Re-review the support page, Terms of Use, and Privacy Notice before enabling the
   first payment.
+- Keep `DONATIONS_ENABLED=false` until the live recipient name, Stripe account,
+  payout destination, signed webhook, receipts, refund process, and success and
+  cancellation flows have all been verified in production.
+- Test minimum, maximum, malformed, duplicate, abandoned, delayed, failed, and
+  refunded payments before launch. Confirm that no card or bank details pass
+  through application logs, analytics, Supabase, or email.
 
 ## Before adding registration or student forms
 

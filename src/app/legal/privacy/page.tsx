@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "July 29, 2026";
+const lastUpdated = "July 31, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
@@ -32,7 +32,8 @@ export default async function PrivacyPage() {
           <p>
             The site is primarily an informational record of chapter activities.
             It currently has no user accounts, contact forms, event-registration
-            forms, advertising, or payment processing.
+            forms, advertising, or payment processing. Its donation page is a
+            non-submitting preview.
           </p>
         </>
       ),
@@ -47,6 +48,12 @@ export default async function PrivacyPage() {
             link opens your own email service. The website does not receive the
             message, but the chapter advisor and the relevant school email systems
             will receive the information you include.
+          </p>
+          <p>
+            <strong>Donation preview.</strong> The amount controls on the support
+            page run only in your browser. The site does not transmit or store the
+            selected amount and does not request a name, email address, billing
+            address, or payment information through that preview.
           </p>
           <p>
             <strong>Anonymous site measurements.</strong> On Vercel deployments,
@@ -236,9 +243,11 @@ export default async function PrivacyPage() {
       intro="What this chapter site collects, what it deliberately does not collect, and how to raise a privacy or photo concern."
       summary={
         <p>
-          No accounts, forms, ads, or payments. The site uses Vercel’s anonymous,
-          cookieless traffic and performance measurements and receives personal
-          information only when someone chooses to email the advisor.
+          No accounts, ads, payment processing, or event registration. The donation
+          amount preview does not submit or store information. The site uses
+          Vercel’s anonymous, cookieless traffic and performance measurements and
+          receives personal information only when someone chooses to email the
+          advisor.
         </p>
       }
       lastUpdated={lastUpdated}
