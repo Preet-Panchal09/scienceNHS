@@ -147,3 +147,91 @@ export type EventSummary = Pick<
   | "featured"
   | "primaryImage"
 >;
+
+export type BlogStatus = "published" | "draft";
+export type BlogCategory = "Chapter News" | "Science & Service" | "Member Voices";
+
+export type BlogBodyBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "quote"; text: string; attribution?: string }
+  | { type: "image"; src: string; alt: string; caption?: string };
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  status: BlogStatus;
+  category: BlogCategory;
+  publishedAt: string;
+  author: string;
+  excerpt: string;
+  coverImage: string;
+  coverAlt: string;
+  body: BlogBodyBlock[];
+}
+
+export type ShowcaseGroup = "Student" | "Alumni";
+
+export interface Showcase {
+  id: string;
+  name: string;
+  group: ShowcaseGroup;
+  classYear: string;
+  focus: string;
+  currentPath: string;
+  quote: string;
+  contribution: string;
+  photo: string;
+  photoPosition?: string;
+}
+
+export interface ClubInfo {
+  name: string;
+  shortName: string;
+  chapter: string;
+  founded: string;
+  founder: string;
+  school: string;
+  city: string;
+  meetingDay: string;
+  meetingTime: string;
+  room: string;
+  sponsor: string;
+  nationalBody: string;
+  email: string;
+  instagram: string;
+  logoPath: string;
+  contact: {
+    sponsorName: string;
+    sponsorEmail: string;
+    sponsorLocation: string;
+  };
+  leadershipYear: string;
+  copyrightYear: string;
+  navigation: readonly { href: string; label: string }[];
+  eventColors: Record<EventCategory, { bg: string; text: string }>;
+}
+
+export interface SiteStat {
+  value: string;
+  label: string;
+}
+
+export interface LeadershipMember {
+  role: string;
+  name: string;
+  grade: string;
+  image: string;
+}
+
+export interface MissionPillar {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface SupportArea {
+  title: string;
+  description: string;
+}

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
-import { clubInfo } from "@/data/club-info";
+import { eventColors } from "@/config/site";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import type { EventSummary } from "@/data/types";
 import {
@@ -57,7 +57,7 @@ function buildEventArchive(events: EventSummary[]): EventArchive {
 }
 
 function EventCard({ event, eager = false }: { event: EventSummary; eager?: boolean }) {
-  const colors = clubInfo.eventColors[event.category];
+  const colors = eventColors[event.category];
 
   return (
     <Link

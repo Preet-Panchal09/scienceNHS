@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { Nav } from "@/components/nav";
-import type { Showcase } from "@/data/showcases";
+import type { Showcase } from "@/data/types";
 import { loadClubInfo, loadShowcases } from "@/lib/content";
 
 export const metadata: Metadata = {

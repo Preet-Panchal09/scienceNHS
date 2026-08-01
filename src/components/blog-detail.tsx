@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock3, PenLine } from "lucide-react";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
-import type { BlogPost } from "@/data/blogs";
+import type { BlogPost } from "@/data/types";
 import {
   formatBlogDate,
   getBlogHref,
