@@ -11,6 +11,10 @@ import {
 import { events as fallbackEvents } from "@/data/events";
 import { homeGallery as fallbackHomeGallery } from "@/data/home-gallery";
 import {
+  journalEntries as fallbackJournalEntries,
+  type JournalEntry,
+} from "@/data/journal";
+import {
   futureSupportAreas as fallbackFutureSupportAreas,
   missionPillars as fallbackMissionPillars,
 } from "@/data/page-content";
@@ -21,6 +25,7 @@ import {
 import type { Event, GalleryItem } from "@/data/types";
 import { getPublishedBlogs } from "@/lib/blogs";
 import { getPublishedEvents } from "@/lib/events";
+import { getPublishedJournalEntries } from "@/lib/journal";
 import { getSupabaseClient } from "@/lib/supabase/server";
 
 const CONTENT_REVALIDATE_SECONDS = 300;
@@ -154,6 +159,25 @@ async function readBlogs(): Promise<BlogPost[]> {
     : [...fallbackBlogs];
 }
 
+async function readJournalEntries(): Promise<JournalEntry[]> {
+  const supabase = getSupabaseClient();
+  if (!supabase) return [...fallbackJournalEntries];
+
+  const { data, error } = await supabase
+    .from("journal_entries")
+    .select("data")
+    .order("published_at", { ascending: false });
+
+  if (error) {
+    reportFallback("journal_entries", error.message);
+    return [...fallbackJournalEntries];
+  }
+
+  return data?.length
+    ? (data as JsonRow[]).map((row) => row.data as JournalEntry)
+    : [...fallbackJournalEntries];
+}
+
 async function readShowcases(): Promise<Showcase[]> {
   const supabase = getSupabaseClient();
   if (!supabase) return [...fallbackShowcases];
@@ -197,6 +221,27 @@ export async function loadPublishedBlogs(): Promise<BlogPost[]> {
 
 export async function loadBlog(slug: string): Promise<BlogPost | undefined> {
   return (await loadPublishedBlogs()).find((post) => post.slug === slug);
+}
+
+export const loadJournalEntries = unstable_cache(
+  readJournalEntries,
+  ["content-journal"],
+  {
+    tags: ["content", "journal"],
+    revalidate: CONTENT_REVALIDATE_SECONDS,
+  }
+);
+
+export async function loadPublishedJournalEntries(): Promise<JournalEntry[]> {
+  return getPublishedJournalEntries(await loadJournalEntries());
+}
+
+export async function loadJournalEntry(
+  slug: string
+): Promise<JournalEntry | undefined> {
+  return (await loadPublishedJournalEntries()).find(
+    (entry) => entry.slug === slug
+  );
 }
 
 export const loadShowcases = unstable_cache(

@@ -15,6 +15,8 @@ export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
     <header
@@ -48,15 +50,15 @@ export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              aria-current={pathname === l.href ? "page" : undefined}
+              aria-current={isActive(l.href) ? "page" : undefined}
               className={cn(
                 "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100",
-                pathname === l.href
+                isActive(l.href)
                   ? "font-medium text-ink after:scale-x-100"
                   : "text-muted-foreground hover:text-foreground"
               )}
@@ -71,7 +73,7 @@ export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
             href="/donate"
             aria-current={pathname === "/donate" ? "page" : undefined}
             className={cn(
-              "hidden h-9 items-center border px-5 text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:translate-y-px md:inline-flex",
+              "hidden h-9 items-center border px-5 text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:translate-y-px lg:inline-flex",
               pathname === "/donate"
                 ? "border-primary bg-primary text-white"
                 : "border-primary bg-primary text-white hover:bg-[oklch(.43_.19_24)]"
@@ -83,7 +85,7 @@ export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
             ref={menuButtonRef}
             type="button"
             onClick={() => setOpen(!open)}
-            className="custom-tooltip tooltip-below flex h-9 w-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground md:hidden"
+            className="custom-tooltip tooltip-below flex h-9 w-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-foreground hover:text-foreground lg:hidden"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             data-tooltip={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
@@ -99,7 +101,7 @@ export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "grid bg-surface transition-[grid-template-rows,border-color] duration-300 ease-[var(--ease-out)] md:hidden",
+          "grid bg-surface transition-[grid-template-rows,border-color] duration-300 ease-[var(--ease-out)] lg:hidden",
           open ? "grid-rows-[1fr] border-t border-border" : "pointer-events-none grid-rows-[0fr] border-t border-transparent"
         )}
       >
@@ -110,10 +112,10 @@ export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              aria-current={pathname === l.href ? "page" : undefined}
+              aria-current={isActive(l.href) ? "page" : undefined}
               className={cn(
                 "border-b border-border px-1 py-3 text-sm transition-colors",
-                pathname === l.href
+                isActive(l.href)
                   ? "font-medium text-primary"
                   : "text-muted-foreground hover:text-foreground"
               )}

@@ -26,6 +26,7 @@ export const clubInfo = {
     { href: "/", label: "Home" },
     { href: "/events", label: "Events" },
     { href: "/blogs", label: "Blog" },
+    { href: "/journal", label: "Journal" },
     { href: "/showcases", label: "Showcases" },
     { href: "/about", label: "About" },
     { href: "/donate", label: "Support SNHS" },

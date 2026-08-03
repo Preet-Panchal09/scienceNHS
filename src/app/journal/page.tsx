@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { Footer } from "@/components/footer";
+import { Nav } from "@/components/nav";
+import { loadClubInfo, loadPublishedJournalEntries } from "@/lib/content";
+import { journalSubmissionUrl } from "@/lib/site";
+import JournalClient from "./journal-client";
+
+export const metadata: Metadata = {
+  title: "Science NHS Journal",
+  description:
+    "Reproducible investigations, explanations, visuals, and reflections created by Center Grove students in grades 3–8.",
+  alternates: { canonical: "/journal" },
+};
+
+export default async function JournalPage() {
+  const [clubInfo, entries] = await Promise.all([
+    loadClubInfo(),
+    loadPublishedJournalEntries(),
+  ]);
+
+  return (
+    <>
+      <Nav clubInfo={clubInfo} />
+      <JournalClient entries={entries} submissionUrl={journalSubmissionUrl} />
+      <Footer />
+    </>
+  );
+}

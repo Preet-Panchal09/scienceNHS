@@ -10,7 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/events.test.ts",
+    "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/events.test.ts src/lib/journal.test.ts",
     "typecheck": "tsc --noEmit --incremental false",
     "generate:galleries": "node scripts/generate-home-gallery.mjs && node scripts/generate-about-gallery.mjs && node scripts/generate-event-galleries.mjs",
     "supabase:seed": "tsx scripts/seed-supabase.ts"

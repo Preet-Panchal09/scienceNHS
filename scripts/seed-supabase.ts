@@ -6,6 +6,7 @@ import { clubInfo, leadership, stats } from "../src/data/club-info";
 import { eventGalleries } from "../src/data/event-galleries";
 import { events } from "../src/data/events";
 import { homeGallery } from "../src/data/home-gallery";
+import { journalEntries } from "../src/data/journal";
 import { futureSupportAreas, missionPillars } from "../src/data/page-content";
 import { showcases } from "../src/data/showcases";
 
@@ -46,6 +47,10 @@ function galleryCollection(event: (typeof events)[number]): string | null {
 }
 
 async function upsert(table: string, rows: object[]) {
+  if (!rows.length) {
+    console.log(`Skipped ${table}; no repository fallback rows to seed.`);
+    return;
+  }
   const { error } = await supabase.from(table).upsert(rows);
   if (error) throw new Error(`${table}: ${error.message}`);
   console.log(`Seeded ${rows.length} row(s) into ${table}.`);
@@ -71,6 +76,15 @@ const blogRows = blogs.map((post) => ({
   status: post.status,
   published_at: post.publishedAt,
   data: post,
+}));
+
+const journalRows = journalEntries.map((entry) => ({
+  slug: entry.slug,
+  status: entry.status,
+  category: entry.category,
+  published_at: entry.publishedAt,
+  featured: entry.featured,
+  data: entry,
 }));
 
 const showcaseRows = showcases.map((showcase, sortOrder) => ({
@@ -116,6 +130,7 @@ const siteDocumentRows = [
 async function main() {
   await upsert("events", eventRows);
   await upsert("blog_posts", blogRows);
+  await upsert("journal_entries", journalRows);
   await upsert("showcases", showcaseRows);
   await upsert("gallery_items", galleryRows);
   await upsert("site_documents", siteDocumentRows);
