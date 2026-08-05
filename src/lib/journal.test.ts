@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { JournalEntry } from "../data/journal.ts";
+import type { JournalEntry } from "../data/types.ts";
 import {
   getJournalGradeBand,
   getJournalHref,

@@ -1,4 +1,4 @@
-import type { JournalEntry } from "../data/journal.ts";
+import type { JournalEntry } from "../data/types.ts";
 
 export function getJournalDate(
   entry: Pick<JournalEntry, "publishedAt">

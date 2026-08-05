@@ -5,6 +5,8 @@ import { loadClubInfo, loadPublishedJournalEntries } from "@/lib/content";
 import { journalSubmissionUrl } from "@/lib/site";
 import JournalClient from "./journal-client";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Science NHS Journal",
   description:

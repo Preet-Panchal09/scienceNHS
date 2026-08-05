@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/data/blogs";
+import type { BlogPost } from "@/data/types";
 
 export function getBlogDate(post: Pick<BlogPost, "publishedAt">): Date | null {
   const date = new Date(`${post.publishedAt}T12:00:00`);

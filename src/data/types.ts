@@ -147,3 +147,155 @@ export type EventSummary = Pick<
   | "featured"
   | "primaryImage"
 >;
+
+export type BlogStatus = "published" | "draft";
+export type BlogCategory = "Chapter News" | "Science & Service" | "Member Voices";
+
+export type BlogBodyBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "quote"; text: string; attribution?: string }
+  | { type: "image"; src: string; alt: string; caption?: string };
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  status: BlogStatus;
+  category: BlogCategory;
+  publishedAt: string;
+  author: string;
+  excerpt: string;
+  coverImage: string;
+  coverAlt: string;
+  body: BlogBodyBlock[];
+}
+
+export type JournalCategory =
+  | "Mini Investigations"
+  | "Science Explained"
+  | "Visual Sciences"
+  | "Opinions & Reflections";
+export type JournalStatus = "published" | "draft";
+
+export interface JournalAuthor {
+  /** Use only the public display name approved during editorial review. */
+  name: string;
+  /** Grade 3 through 8. */
+  grade: number;
+  /** Optional, and only published with approval. */
+  school?: string;
+}
+
+export interface JournalProcedureStep {
+  title: string;
+  description: string;
+}
+
+export interface JournalSource {
+  label: string;
+  url?: string;
+}
+
+export type JournalEvidenceBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "image"; src: string; alt: string; caption: string; source?: string }
+  | {
+      type: "table";
+      caption: string;
+      columns: string[];
+      rows: string[][];
+      summary: string;
+      source?: string;
+    };
+
+export interface JournalEntry {
+  /** Public URL: /journal/[slug]. Keep stable after publishing. */
+  slug: string;
+  title: string;
+  status: JournalStatus;
+  category: JournalCategory;
+  /** Use YYYY-MM-DD. */
+  publishedAt: string;
+  author: JournalAuthor;
+  editor?: string;
+  excerpt: string;
+  question: string;
+  coverImage: string;
+  coverAlt: string;
+  materials: string[];
+  safetyNotes: string[];
+  procedure: JournalProcedureStep[];
+  evidence: JournalEvidenceBlock[];
+  results: string[];
+  limitations: string[];
+  improvements: string[];
+  recreationNotes: string;
+  sources: JournalSource[];
+  featured: boolean;
+}
+
+export type ShowcaseGroup = "Student" | "Alumni";
+
+export interface Showcase {
+  id: string;
+  name: string;
+  group: ShowcaseGroup;
+  classYear: string;
+  focus: string;
+  currentPath: string;
+  quote: string;
+  contribution: string;
+  photo: string;
+  photoPosition?: string;
+}
+
+export interface ClubInfo {
+  name: string;
+  shortName: string;
+  chapter: string;
+  founded: string;
+  founder: string;
+  school: string;
+  city: string;
+  meetingDay: string;
+  meetingTime: string;
+  room: string;
+  sponsor: string;
+  nationalBody: string;
+  email: string;
+  instagram: string;
+  logoPath: string;
+  contact: {
+    sponsorName: string;
+    sponsorEmail: string;
+    sponsorLocation: string;
+  };
+  leadershipYear: string;
+  copyrightYear: string;
+  navigation: readonly { href: string; label: string }[];
+  eventColors: Record<EventCategory, { bg: string; text: string }>;
+}
+
+export interface SiteStat {
+  value: string;
+  label: string;
+}
+
+export interface LeadershipMember {
+  role: string;
+  name: string;
+  grade: string;
+  image: string;
+}
+
+export interface MissionPillar {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface SupportArea {
+  title: string;
+  description: string;
+}

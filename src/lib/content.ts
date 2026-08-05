@@ -1,28 +1,19 @@
 import "server-only";
 
 import { unstable_cache } from "next/cache";
-import { aboutGallery as fallbackAboutGallery } from "@/data/about-gallery";
-import { blogs as fallbackBlogs, type BlogPost } from "@/data/blogs";
-import {
-  clubInfo as fallbackClubInfo,
-  leadership as fallbackLeadership,
-  stats as fallbackStats,
-} from "@/data/club-info";
-import { events as fallbackEvents } from "@/data/events";
-import { homeGallery as fallbackHomeGallery } from "@/data/home-gallery";
-import {
-  journalEntries as fallbackJournalEntries,
-  type JournalEntry,
-} from "@/data/journal";
-import {
-  futureSupportAreas as fallbackFutureSupportAreas,
-  missionPillars as fallbackMissionPillars,
-} from "@/data/page-content";
-import {
-  showcases as fallbackShowcases,
-  type Showcase,
-} from "@/data/showcases";
-import type { Event, GalleryItem } from "@/data/types";
+import { eventColors, navigation } from "@/config/site";
+import type {
+  BlogPost,
+  ClubInfo,
+  Event,
+  GalleryItem,
+  JournalEntry,
+  LeadershipMember,
+  MissionPillar,
+  Showcase,
+  SiteStat,
+  SupportArea,
+} from "@/data/types";
 import { getPublishedBlogs } from "@/lib/blogs";
 import { getPublishedEvents } from "@/lib/events";
 import { getPublishedJournalEntries } from "@/lib/journal";
@@ -30,11 +21,7 @@ import { getSupabaseClient } from "@/lib/supabase/server";
 
 const CONTENT_REVALIDATE_SECONDS = 300;
 
-export type ClubInfo = typeof fallbackClubInfo;
-type Leadership = typeof fallbackLeadership;
-type Stats = typeof fallbackStats;
-type MissionPillars = typeof fallbackMissionPillars;
-type FutureSupportAreas = typeof fallbackFutureSupportAreas;
+type EditableClubInfo = Omit<ClubInfo, "navigation" | "eventColors">;
 
 interface JsonRow {
   data: unknown;
@@ -46,62 +33,38 @@ interface EventRow extends JsonRow {
 
 interface GalleryRow extends JsonRow {
   collection_key: string;
-  sort_order: number;
 }
 
-function reportFallback(collection: string, error: unknown) {
-  if (process.env.NODE_ENV !== "test") {
-    console.warn(
-      `[content] Supabase ${collection} query failed; using repository fallback.`,
-      error
-    );
-  }
+function queryError(collection: string, message: string): Error {
+  return new Error(`Supabase ${collection} query failed: ${message}`);
 }
 
-async function readSiteDocument<T>(key: string, fallback: T): Promise<T> {
-  const supabase = getSupabaseClient();
-  if (!supabase) return fallback;
-
-  const { data, error } = await supabase
+async function readSiteDocument<T>(key: string): Promise<T> {
+  const { data, error } = await getSupabaseClient()
     .from("site_documents")
     .select("data")
     .eq("key", key)
     .maybeSingle();
 
-  if (error) {
-    reportFallback(`site_documents.${key}`, error.message);
-    return fallback;
-  }
+  if (error) throw queryError(`site_documents.${key}`, error.message);
+  if (!data) throw new Error(`Supabase site document "${key}" is missing.`);
 
-  return data ? ((data as JsonRow).data as T) : fallback;
+  return (data as JsonRow).data as T;
 }
 
-async function readGallery(
-  collectionKey: string,
-  fallback: readonly GalleryItem[]
-): Promise<GalleryItem[]> {
-  const supabase = getSupabaseClient();
-  if (!supabase) return [...fallback];
-
-  const { data, error } = await supabase
+async function readGallery(collectionKey: string): Promise<GalleryItem[]> {
+  const { data, error } = await getSupabaseClient()
     .from("gallery_items")
-    .select("data, collection_key, sort_order")
+    .select("data, collection_key")
     .eq("collection_key", collectionKey)
     .order("sort_order");
 
-  if (error) {
-    reportFallback(`gallery_items.${collectionKey}`, error.message);
-    return [...fallback];
-  }
-
-  if (!data?.length) return [...fallback];
+  if (error) throw queryError(`gallery_items.${collectionKey}`, error.message);
   return (data as GalleryRow[]).map((row) => row.data as GalleryItem);
 }
 
 async function readEvents(): Promise<Event[]> {
   const supabase = getSupabaseClient();
-  if (!supabase) return [...fallbackEvents];
-
   const [eventsResult, galleriesResult] = await Promise.all([
     supabase
       .from("events")
@@ -109,29 +72,26 @@ async function readEvents(): Promise<Event[]> {
       .order("event_date", { ascending: true }),
     supabase
       .from("gallery_items")
-      .select("data, collection_key, sort_order")
+      .select("data, collection_key")
       .like("collection_key", "event:%")
       .order("sort_order"),
   ]);
 
-  if (eventsResult.error || galleriesResult.error) {
-    reportFallback(
-      "events",
-      eventsResult.error?.message ?? galleriesResult.error?.message
-    );
-    return [...fallbackEvents];
+  if (eventsResult.error) {
+    throw queryError("events", eventsResult.error.message);
+  }
+  if (galleriesResult.error) {
+    throw queryError("event galleries", galleriesResult.error.message);
   }
 
-  if (!eventsResult.data?.length) return [...fallbackEvents];
-
   const galleries = new Map<string, GalleryItem[]>();
-  for (const row of (galleriesResult.data ?? []) as GalleryRow[]) {
+  for (const row of galleriesResult.data as GalleryRow[]) {
     const items = galleries.get(row.collection_key) ?? [];
     items.push(row.data as GalleryItem);
     galleries.set(row.collection_key, items);
   }
 
-  return ((eventsResult.data ?? []) as EventRow[]).map((row) => {
+  return (eventsResult.data as EventRow[]).map((row) => {
     const event = row.data as Event;
     const gallery = row.gallery_collection
       ? galleries.get(row.gallery_collection)
@@ -141,60 +101,33 @@ async function readEvents(): Promise<Event[]> {
 }
 
 async function readBlogs(): Promise<BlogPost[]> {
-  const supabase = getSupabaseClient();
-  if (!supabase) return [...fallbackBlogs];
-
-  const { data, error } = await supabase
+  const { data, error } = await getSupabaseClient()
     .from("blog_posts")
     .select("data")
     .order("published_at", { ascending: false });
 
-  if (error) {
-    reportFallback("blog_posts", error.message);
-    return [...fallbackBlogs];
-  }
-
-  return data?.length
-    ? (data as JsonRow[]).map((row) => row.data as BlogPost)
-    : [...fallbackBlogs];
+  if (error) throw queryError("blog_posts", error.message);
+  return (data as JsonRow[]).map((row) => row.data as BlogPost);
 }
 
 async function readJournalEntries(): Promise<JournalEntry[]> {
-  const supabase = getSupabaseClient();
-  if (!supabase) return [...fallbackJournalEntries];
-
-  const { data, error } = await supabase
+  const { data, error } = await getSupabaseClient()
     .from("journal_entries")
     .select("data")
     .order("published_at", { ascending: false });
 
-  if (error) {
-    reportFallback("journal_entries", error.message);
-    return [...fallbackJournalEntries];
-  }
-
-  return data?.length
-    ? (data as JsonRow[]).map((row) => row.data as JournalEntry)
-    : [...fallbackJournalEntries];
+  if (error) throw queryError("journal_entries", error.message);
+  return (data as JsonRow[]).map((row) => row.data as JournalEntry);
 }
 
 async function readShowcases(): Promise<Showcase[]> {
-  const supabase = getSupabaseClient();
-  if (!supabase) return [...fallbackShowcases];
-
-  const { data, error } = await supabase
+  const { data, error } = await getSupabaseClient()
     .from("showcases")
     .select("data")
     .order("sort_order");
 
-  if (error) {
-    reportFallback("showcases", error.message);
-    return [...fallbackShowcases];
-  }
-
-  return data?.length
-    ? (data as JsonRow[]).map((row) => row.data as Showcase)
-    : [...fallbackShowcases];
+  if (error) throw queryError("showcases", error.message);
+  return (data as JsonRow[]).map((row) => row.data as Showcase);
 }
 
 export const loadEvents = unstable_cache(readEvents, ["content-events"], {
@@ -254,7 +187,7 @@ export const loadShowcases = unstable_cache(
 );
 
 export const loadHomeGallery = unstable_cache(
-  () => readGallery("home", fallbackHomeGallery),
+  () => readGallery("home"),
   ["content-gallery-home"],
   {
     tags: ["content", "galleries"],
@@ -263,7 +196,7 @@ export const loadHomeGallery = unstable_cache(
 );
 
 export const loadAboutGallery = unstable_cache(
-  () => readGallery("about", fallbackAboutGallery),
+  () => readGallery("about"),
   ["content-gallery-about"],
   {
     tags: ["content", "galleries"],
@@ -272,15 +205,11 @@ export const loadAboutGallery = unstable_cache(
 );
 
 export const loadClubInfo = unstable_cache(
-  async (): Promise<ClubInfo> => {
-    const editable = await readSiteDocument<Partial<ClubInfo>>("club_info", {});
-    return {
-      ...fallbackClubInfo,
-      ...editable,
-      navigation: fallbackClubInfo.navigation,
-      eventColors: fallbackClubInfo.eventColors,
-    } as ClubInfo;
-  },
+  async (): Promise<ClubInfo> => ({
+    ...(await readSiteDocument<EditableClubInfo>("club_info")),
+    navigation,
+    eventColors,
+  }),
   ["content-club-info"],
   {
     tags: ["content", "site-documents"],
@@ -289,7 +218,7 @@ export const loadClubInfo = unstable_cache(
 );
 
 export const loadStats = unstable_cache(
-  () => readSiteDocument<Stats>("stats", fallbackStats),
+  () => readSiteDocument<SiteStat[]>("stats"),
   ["content-stats"],
   {
     tags: ["content", "site-documents"],
@@ -298,7 +227,7 @@ export const loadStats = unstable_cache(
 );
 
 export const loadLeadership = unstable_cache(
-  () => readSiteDocument<Leadership>("leadership", fallbackLeadership),
+  () => readSiteDocument<LeadershipMember[]>("leadership"),
   ["content-leadership"],
   {
     tags: ["content", "site-documents"],
@@ -307,8 +236,7 @@ export const loadLeadership = unstable_cache(
 );
 
 export const loadMissionPillars = unstable_cache(
-  () =>
-    readSiteDocument<MissionPillars>("mission_pillars", fallbackMissionPillars),
+  () => readSiteDocument<MissionPillar[]>("mission_pillars"),
   ["content-mission-pillars"],
   {
     tags: ["content", "site-documents"],
@@ -317,14 +245,12 @@ export const loadMissionPillars = unstable_cache(
 );
 
 export const loadFutureSupportAreas = unstable_cache(
-  () =>
-    readSiteDocument<FutureSupportAreas>(
-      "future_support_areas",
-      fallbackFutureSupportAreas
-    ),
+  () => readSiteDocument<SupportArea[]>("future_support_areas"),
   ["content-future-support-areas"],
   {
     tags: ["content", "site-documents"],
     revalidate: CONTENT_REVALIDATE_SECONDS,
   }
 );
+
+export type { ClubInfo } from "@/data/types";

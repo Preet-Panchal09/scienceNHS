@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock3, PenLine } from "lucide-react";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
-import type { BlogPost } from "@/data/blogs";
+import type { BlogPost } from "@/data/types";
 import {
   formatBlogDate,
   formatBlogMonth,

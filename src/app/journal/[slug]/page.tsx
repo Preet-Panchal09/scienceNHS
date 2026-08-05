@@ -10,15 +10,12 @@ import {
 } from "@/lib/content";
 import { journalSubmissionUrl } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return (await loadPublishedJournalEntries()).map((entry) => ({
-    slug: entry.slug,
-  }));
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;

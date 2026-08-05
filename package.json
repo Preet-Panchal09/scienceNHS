@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.6.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "next dev",
@@ -11,9 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/events.test.ts src/lib/journal.test.ts",
-    "typecheck": "tsc --noEmit --incremental false",
-    "generate:galleries": "node scripts/generate-home-gallery.mjs && node scripts/generate-about-gallery.mjs && node scripts/generate-event-galleries.mjs",
-    "supabase:seed": "tsx scripts/seed-supabase.ts"
+    "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.111.0",
@@ -38,7 +36,6 @@
     "image-size": "^2.0.2",
     "playwright": "^1.61.1",
     "tailwindcss": "^4",
-    "tsx": "^4.23.1",
     "typescript": "^5"
   },
   "overrides": {

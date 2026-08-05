@@ -6,10 +6,10 @@ import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { clubInfo as siteConfig } from "@/data/club-info";
+import { navigation } from "@/config/site";
 import type { ClubInfo } from "@/lib/content";
 
-const links = siteConfig.navigation.filter((link) => link.label !== "Support SNHS");
+const links = navigation.filter((link) => link.label !== "Support SNHS");
 
 export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
   const pathname = usePathname();

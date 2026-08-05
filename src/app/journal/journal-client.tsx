@@ -13,11 +13,8 @@ import {
 } from "lucide-react";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { JournalSubmissionCta } from "@/components/journal-submission-cta";
-import {
-  journalCategories,
-  type JournalCategory,
-  type JournalEntry,
-} from "@/data/journal";
+import { journalCategories } from "@/data/journal";
+import type { JournalCategory, JournalEntry } from "@/data/types";
 import {
   formatJournalDate,
   getJournalGradeBand,

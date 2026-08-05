@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { JournalSubmissionCta } from "@/components/journal-submission-cta";
-import type { JournalEntry } from "@/data/journal";
+import type { JournalEntry } from "@/data/types";
 import {
   formatJournalDate,
   getJournalGradeBand,
