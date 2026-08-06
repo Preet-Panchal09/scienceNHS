@@ -109,33 +109,40 @@ export default async function AboutPage() {
 
       {/* ── CHAPTER FOUNDER ── */}
       <section className="section-reveal border-b border-border bg-green-ghost py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 md:grid-cols-[minmax(13rem,0.7fr)_minmax(0,1.8fr)] md:gap-16 lg:gap-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 md:grid-cols-[minmax(15rem,0.8fr)_minmax(0,1.45fr)] md:gap-16 lg:gap-24">
           <figure className="max-w-sm md:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden border border-border bg-surface-soft">
+            <div className="relative aspect-[2/3] overflow-hidden border border-border bg-surface-soft shadow-[var(--shadow-md)]">
               <ImageWithSkeleton
-                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'%3E%3Crect width='800' height='1000' fill='%23f4ebe5'/%3E%3Ccircle cx='400' cy='338' r='148' fill='%23913832'/%3E%3Cpath d='M138 908c22-233 119-354 262-354s240 121 262 354' fill='%2325201f'/%3E%3Cpath d='M180 908c30-173 98-259 220-259s190 86 220 259' fill='%23913832'/%3E%3C/svg%3E"
-                alt="Placeholder portrait for the Center Grove Science NHS chapter founder"
+                src="/photos/officers/founder/andra.PNG"
+                alt="Andra Veleta, founder of the Center Grove Science National Honor Society chapter"
                 fill
-                className="object-cover"
-                sizes="(max-width: 768px) calc(100vw - 3rem), 25vw"
+                quality={75}
+                className="object-cover object-[50%_42%]"
+                sizes="(max-width: 768px) min(100vw - 3rem, 24rem), (max-width: 1280px) 32vw, 23rem"
               />
             </div>
-            <figcaption className="border-t-2 border-primary pt-4">
+            <figcaption className="border-t-2 border-primary bg-surface/70 px-1 pt-4">
               <p className="display text-[1.35rem] text-ink">{clubInfo.founder}</p>
               <p className="eyebrow mt-1 text-[0.65rem] text-muted-foreground">Chapter Founder</p>
             </figcaption>
           </figure>
 
-          <div className="flex flex-col justify-center border-t border-ink pt-6 md:mt-10">
-            <p className="eyebrow mb-8 text-muted-foreground">Why She Started the Chapter</p>
-            <blockquote className="display max-w-3xl text-[1.75rem] leading-[1.18] text-ink sm:text-[2.25rem] lg:text-[3rem]">
-              <span aria-hidden="true" className="mr-1 text-primary">&ldquo;</span>
-              I started this chapter because [add the personal moment, need, or belief that inspired its beginning].
-              <span aria-hidden="true" className="ml-1 text-primary">&rdquo;</span>
-            </blockquote>
-            <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              A space for students to turn curiosity into service, leadership, and a stronger science community at Center Grove.
-            </p>
+          <div className="border-t border-ink pt-6">
+            <p className="eyebrow mb-10 text-muted-foreground">Why She Started the Chapter</p>
+            <div className="relative max-w-3xl pl-7 sm:pl-10">
+              <span aria-hidden="true" className="display absolute -left-1 -top-5 text-[4.5rem] leading-none text-primary sm:text-[5.5rem]">
+                &ldquo;
+              </span>
+              <blockquote className="display text-[1.55rem] leading-[1.28] text-ink sm:text-[1.9rem] lg:text-[2.2rem]">
+                I established our Science National Honor Society chapter when I found out my little sister didn&apos;t have a science class. Science was really impactful for me as a kid, so it didn&apos;t sit right with me that other kids in our district might not have the opportunity to learn about it. I wanted to bring more exposure to science education into our community, which gave me the idea for the Science National Honor Society.
+              </blockquote>
+              <footer className="mt-8 flex items-center gap-3">
+                <span aria-hidden="true" className="h-px w-10 bg-primary" />
+                <cite className="eyebrow text-[0.68rem] not-italic text-muted-foreground">
+                  Andra Veleta, Founder
+                </cite>
+              </footer>
+            </div>
           </div>
         </div>
       </section>
