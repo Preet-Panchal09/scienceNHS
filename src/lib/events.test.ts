@@ -63,3 +63,7 @@ test("selects the earliest future event regardless of data order", () => {
   assert.equal(getNextEvent([later, sooner], now)?.id, "sooner");
   assert.equal(getEventHref(sooner), "/events/sooner");
 });
+
+test("links the coming-soon placeholder to the events page", () => {
+  assert.equal(getEventHref({ id: "coming-soon" }), "/events");
+});

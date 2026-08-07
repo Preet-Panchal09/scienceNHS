@@ -69,7 +69,11 @@ export function formatSchoolYear(startYear: number): string {
   return `${startYear}-${String(startYear + 1).slice(-2)}`;
 }
 
-export function getEventHref(event: Pick<Event, "id">): `/events/${string}` {
+export function getEventHref(
+  event: Pick<Event, "id">
+): "/events" | `/events/${string}` {
+  if (event.id === "coming-soon") return "/events";
+
   return `/events/${event.id}`;
 }
 
