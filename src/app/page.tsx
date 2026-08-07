@@ -87,9 +87,9 @@ export default async function HomePage() {
             </div>
             <div className="border-t border-foreground">
               {missionPillars.map((pillar) => (
-                <article key={pillar.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-border py-7 sm:grid-cols-[4rem_12rem_1fr] sm:gap-6">
-                  <h3 className="text-sm font-semibold text-ink">{pillar.title}</h3>
-                  <p className="col-start-2 text-sm leading-relaxed text-muted-foreground sm:col-start-3">
+                <article key={pillar.title} className="grid grid-cols-1 gap-2 border-b border-border py-7 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
+                  <h3 className="text-sm font-semibold leading-snug text-ink">{pillar.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:col-start-2">
                     {pillar.description}
                   </p>
                 </article>
