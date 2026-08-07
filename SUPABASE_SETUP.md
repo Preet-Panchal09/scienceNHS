@@ -21,10 +21,14 @@ The tracked schema is:
 
 `supabase/migrations/202607310001_content.sql`
 
-It enables Row Level Security. Anonymous visitors can select published events
-and blogs plus public site content, but cannot write anything. Future schema
-changes should be added as new migration files and deployed through the enabled
-Supabase GitHub integration.
+Then run the community Journal migration:
+
+`supabase/migrations/202608010002_journal.sql`
+
+The migrations enable Row Level Security. Anonymous visitors can select
+published events, blogs, Journal entries, and public site content, but cannot
+write anything. Future schema changes should be added as new migration files
+and deployed through the enabled Supabase GitHub integration.
 
 ## 3. Configure Vercel
 
@@ -32,6 +36,7 @@ Add these two values to the Production, Preview, and Development environments:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+- `NEXT_PUBLIC_JOURNAL_SUBMISSION_URL` (the public Google Form URL)
 
 Content queries are cached for five minutes. Supabase edits therefore appear on
 the public site within approximately five minutes without a deployment.
@@ -42,6 +47,7 @@ Supabase is the source of truth for:
 
 - events and their gallery metadata
 - blog posts
+- approved community Journal entries
 - student and alumni showcases
 - home and about galleries
 - leadership and public statistics
@@ -54,3 +60,12 @@ The repository remains the source of truth for:
 - TypeScript types and validation
 - navigation destinations
 - event category colors and other visual configuration
+
+## Journal publishing workflow
+
+Journal submissions arrive through the configured Google Form. Review the
+student's public byline, reproducibility, safety notes, evidence, sources, and
+image permissions before manually entering the approved record into
+`journal_entries`. Create it with `status: "draft"`; change the status to
+`"published"` only after the final editorial review. Public visitors can never
+read draft rows or write to this table.

@@ -7,6 +7,7 @@ import type {
   ClubInfo,
   Event,
   GalleryItem,
+  JournalEntry,
   LeadershipMember,
   MissionPillar,
   Showcase,
@@ -15,6 +16,7 @@ import type {
 } from "@/data/types";
 import { getPublishedBlogs } from "@/lib/blogs";
 import { getPublishedEvents } from "@/lib/events";
+import { getPublishedJournalEntries } from "@/lib/journal";
 import { getSupabaseClient } from "@/lib/supabase/server";
 
 const CONTENT_REVALIDATE_SECONDS = 300;
@@ -108,6 +110,16 @@ async function readBlogs(): Promise<BlogPost[]> {
   return (data as JsonRow[]).map((row) => row.data as BlogPost);
 }
 
+async function readJournalEntries(): Promise<JournalEntry[]> {
+  const { data, error } = await getSupabaseClient()
+    .from("journal_entries")
+    .select("data")
+    .order("published_at", { ascending: false });
+
+  if (error) throw queryError("journal_entries", error.message);
+  return (data as JsonRow[]).map((row) => row.data as JournalEntry);
+}
+
 async function readShowcases(): Promise<Showcase[]> {
   const { data, error } = await getSupabaseClient()
     .from("showcases")
@@ -142,6 +154,27 @@ export async function loadPublishedBlogs(): Promise<BlogPost[]> {
 
 export async function loadBlog(slug: string): Promise<BlogPost | undefined> {
   return (await loadPublishedBlogs()).find((post) => post.slug === slug);
+}
+
+export const loadJournalEntries = unstable_cache(
+  readJournalEntries,
+  ["content-journal"],
+  {
+    tags: ["content", "journal"],
+    revalidate: CONTENT_REVALIDATE_SECONDS,
+  }
+);
+
+export async function loadPublishedJournalEntries(): Promise<JournalEntry[]> {
+  return getPublishedJournalEntries(await loadJournalEntries());
+}
+
+export async function loadJournalEntry(
+  slug: string
+): Promise<JournalEntry | undefined> {
+  return (await loadPublishedJournalEntries()).find(
+    (entry) => entry.slug === slug
+  );
 }
 
 export const loadShowcases = unstable_cache(
