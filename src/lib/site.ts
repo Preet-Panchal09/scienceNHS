@@ -6,8 +6,12 @@ const configuredSiteUrl =
 
 export const siteUrl = new URL(configuredSiteUrl).origin;
 
+const defaultJournalSubmissionUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeuTa-uBT99DWB_W7byDkXrZN9UnlANalb_iqJMvpvSi_KBWg/viewform";
+
 const configuredJournalSubmissionUrl =
-  process.env.NEXT_PUBLIC_JOURNAL_SUBMISSION_URL?.trim() ?? "";
+  process.env.NEXT_PUBLIC_JOURNAL_SUBMISSION_URL?.trim() ||
+  defaultJournalSubmissionUrl;
 
 function isGoogleFormUrl(value: string): boolean {
   if (!value) return false;
