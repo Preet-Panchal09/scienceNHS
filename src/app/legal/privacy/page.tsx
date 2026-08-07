@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "July 29, 2026";
+const lastUpdated = "August 1, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
@@ -31,8 +31,10 @@ export default async function PrivacyPage() {
           </p>
           <p>
             The site is primarily an informational record of chapter activities.
-            It currently has no user accounts, contact forms, event-registration
-            forms, advertising, or payment processing.
+            It currently has no user accounts, on-site contact forms,
+            event-registration forms, advertising, or payment processing. The
+            Science NHS Journal links to a separate Google Form for voluntary
+            community submissions.
           </p>
         </>
       ),
@@ -47,6 +49,13 @@ export default async function PrivacyPage() {
             link opens your own email service. The website does not receive the
             message, but the chapter advisor and the relevant school email systems
             will receive the information you include.
+          </p>
+          <p>
+            <strong>Journal submissions.</strong> Selecting “Submit to the
+            Journal” opens a Google Form operated outside this website. The form
+            may ask for project details and the information needed for editorial
+            review. Google and applicable school systems, rather than this public
+            website, process the form response.
           </p>
           <p>
             <strong>Anonymous site measurements.</strong> On Vercel deployments,
@@ -74,6 +83,7 @@ export default async function PrivacyPage() {
           <p>Information is used only as reasonably necessary to:</p>
           <ul className={listClass}>
             <li>respond to questions, partnership requests, or photo concerns;</li>
+            <li>review, edit, and—when approved—publish voluntary Journal submissions;</li>
             <li>understand which public pages are useful;</li>
             <li>measure and improve site accessibility, speed, and reliability;</li>
             <li>prevent abuse, investigate technical problems, and protect the site; and</li>
@@ -98,6 +108,12 @@ export default async function PrivacyPage() {
             with appropriate school personnel when needed to respond.
           </p>
           <p>
+            Journal form responses may be handled by Google and reviewed by
+            authorized Science NHS editors or appropriate school personnel. Only
+            approved public byline and project information should be transferred
+            to the public Journal database.
+          </p>
+          <p>
             Information may also be disclosed when required by law, necessary to
             protect safety or the integrity of the site, or submitted with your
             direction or consent. Messages sent to a public-school email account
@@ -114,10 +130,12 @@ export default async function PrivacyPage() {
         <>
           <p>
             This is a general-audience chapter information site and is not designed
-            to collect personal information from children under 13. A child under
-            13 should not email personal information through a site link without a
-            parent or guardian. If you believe a child has sent personal
-            information, contact the advisor so the matter can be reviewed.
+            to collect personal information from children under 13 directly on
+            the website. A child under 13 should not email personal information or
+            complete the linked Journal submission form without a parent,
+            guardian, or supervising educator. If you believe a child has sent
+            personal information, contact the advisor so the matter can be
+            reviewed.
           </p>
           <p>
             The site includes photographs from chapter and community events. The
@@ -166,7 +184,8 @@ export default async function PrivacyPage() {
             retained under normal school mailbox practices and any applicable
             district record-retention requirements. Aggregated analytics and
             technical data are retained according to Vercel’s settings and
-            policies.
+            policies. Journal form responses are retained according to the form
+            owner’s Google Workspace settings and applicable school practices.
           </p>
           <p>
             Reasonable steps are used to limit collection and protect the site,
@@ -236,9 +255,10 @@ export default async function PrivacyPage() {
       intro="What this chapter site collects, what it deliberately does not collect, and how to raise a privacy or photo concern."
       summary={
         <p>
-          No accounts, forms, ads, or payments. The site uses Vercel’s anonymous,
+          No accounts, on-site forms, ads, or payments. The site uses Vercel’s anonymous,
           cookieless traffic and performance measurements and receives personal
-          information only when someone chooses to email the advisor.
+          information only when someone chooses to email the advisor or use the
+          separate Google Form for Journal submissions.
         </p>
       }
       lastUpdated={lastUpdated}
