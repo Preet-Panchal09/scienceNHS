@@ -45,12 +45,16 @@ interface BlogRow extends JsonRow {
   published_at: string;
 }
 
-interface JournalRow extends JsonRow {
+interface JournalRow {
   slug: string;
   status: JournalEntry["status"];
   category: JournalEntry["category"];
   published_at: string;
-  featured: boolean;
+  title: string | null;
+  cover_image_href: string | null;
+  short_summary: string | null;
+  long_summary: string | null;
+  pdf_href: string | null;
 }
 
 interface ShowcaseRow extends JsonRow {
@@ -150,17 +154,22 @@ async function readBlogs(): Promise<BlogPost[]> {
 async function readJournalEntries(): Promise<JournalEntry[]> {
   const { data, error } = await getSupabaseClient()
     .from("journal_entries")
-    .select("slug, status, category, published_at, featured, data")
+    .select(
+      "slug, status, title, published_at, cover_image_href, short_summary, long_summary, pdf_href, category"
+    )
     .order("published_at", { ascending: false });
 
   if (error) throw queryError("journal_entries", error.message);
   return (data as JournalRow[]).map((row) => ({
-    ...(row.data as JournalEntry),
     slug: row.slug,
     status: row.status,
+    title: row.title ?? "",
     category: row.category,
     publishedAt: row.published_at,
-    featured: row.featured,
+    coverImageHref: row.cover_image_href ?? "",
+    shortSummary: row.short_summary ?? "",
+    longSummary: row.long_summary ?? "",
+    pdfHref: row.pdf_href ?? "",
   }));
 }
 

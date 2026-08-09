@@ -193,79 +193,26 @@ export type JournalCategory =
   | "Opinions & Reflections";
 export type JournalStatus = "published" | "draft";
 
-export interface JournalAuthor {
-  /** Use only the public display name approved during editorial review. */
-  name: string;
-  /** Grade 3 through 8. */
-  grade: number;
-  /** Optional, and only published with approval. */
-  school?: string;
-}
-
-export interface JournalProcedureStep {
-  title: string;
-  description: string;
-}
-
-export interface JournalSource {
-  label: string;
-  url?: string;
-}
-
-export type JournalEvidenceBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "image"; src: string; alt: string; caption: string; source?: string }
-  | {
-      type: "table";
-      caption: string;
-      columns: string[];
-      rows: string[][];
-      summary: string;
-      source?: string;
-    };
-
 export interface JournalEntry {
-  /** Public URL: /journal/[slug]. Keep stable after publishing. */
+  /** Operational field for a stable public URL: /journal/[slug]. */
   slug: string;
-  title: string;
+  /** Operational field used to keep drafts private. */
   status: JournalStatus;
-  category: JournalCategory;
+  title: string;
   /** Use YYYY-MM-DD. */
   publishedAt: string;
-  author: JournalAuthor;
-  editor?: string;
-  excerpt: string;
-  question: string;
-  coverImage: string;
-  coverAlt: string;
-  materials: string[];
-  safetyNotes: string[];
-  procedure: JournalProcedureStep[];
-  evidence: JournalEvidenceBlock[];
-  results: string[];
-  limitations: string[];
-  improvements: string[];
-  recreationNotes: string;
-  sources: JournalSource[];
-  featured: boolean;
+  /** `/journals/<encoded exact title>/main.<image extension>` */
+  coverImageHref: string;
+  /** One or two sentences used on journal cards. */
+  shortSummary: string;
+  /** Four or five sentences shown in the journal lightbox. */
+  longSummary: string;
+  /** `/journals/<encoded exact title>/info.pdf` */
+  pdfHref: string;
+  category: JournalCategory;
 }
 
-export interface JournalSummary
-  extends Pick<
-    JournalEntry,
-    | "slug"
-    | "title"
-    | "category"
-    | "publishedAt"
-    | "author"
-    | "excerpt"
-    | "question"
-    | "coverImage"
-    | "coverAlt"
-    | "featured"
-  > {
-  readingTime: number;
-}
+export type JournalSummary = Omit<JournalEntry, "status">;
 
 export type ShowcaseGroup = "Student" | "Alumni";
 

@@ -33,15 +33,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: entry.title,
-    description: entry.excerpt,
+    description: entry.shortSummary,
     alternates: { canonical: `/journal/${entry.slug}` },
     openGraph: {
       title: entry.title,
-      description: entry.excerpt,
+      description: entry.shortSummary,
       type: "article",
       publishedTime: entry.publishedAt,
-      authors: [entry.author.name],
-      images: [{ url: entry.coverImage, alt: entry.coverAlt }],
+      images: [{ url: entry.coverImageHref, alt: `Cover of ${entry.title}` }],
     },
   };
 }

@@ -359,6 +359,14 @@
   .newsletter-dialog {
     animation: newsletter-dialog-in 440ms var(--ease-emphasized) both;
   }
+
+  .journal-lightbox[open] {
+    animation: journal-lightbox-in 360ms var(--ease-emphasized) both;
+  }
+
+  .journal-lightbox[open]::backdrop {
+    animation: journal-backdrop-in 220ms var(--ease-out) both;
+  }
 }
 
 @keyframes newsletter-backdrop-in {
@@ -368,6 +376,16 @@
 
 @keyframes newsletter-dialog-in {
   from { opacity: 0; transform: translateY(1.25rem) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes journal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes journal-lightbox-in {
+  from { opacity: 0; transform: translateY(1rem) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 

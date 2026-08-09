@@ -46,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: entry.publishedAt,
     changeFrequency: "yearly" as const,
     priority: 0.7,
-    images: [`${siteUrl}${entry.coverImage}`],
+    images: [`${siteUrl}${entry.coverImageHref}`],
   }));
 
   return [...staticPages, ...eventPages, ...blogPages, ...journalPages];
