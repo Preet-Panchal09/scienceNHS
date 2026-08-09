@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -7,7 +7,7 @@ import { NewsletterPopup } from "@/components/newsletter-signup";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const displayFont = Instrument_Serif({
+const displayFont = Poppins({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-display-face",
