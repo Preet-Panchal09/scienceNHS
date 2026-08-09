@@ -103,7 +103,7 @@ export async function Footer() {
           <div>
             <p className="eyebrow mb-2 text-primary">Monthly field notes</p>
             <p className="font-serif text-xl leading-snug text-ink">
-              The month’s story, showcases, and events—in one email.
+              The month’s story, spotlights, and events—in one email.
             </p>
           </div>
           <NewsletterSignup compact />

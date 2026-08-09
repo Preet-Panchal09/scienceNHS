@@ -5,7 +5,7 @@ export const navigation = [
   { href: "/events", label: "Events" },
   { href: "/blogs", label: "Blog" },
   { href: "/journal", label: "Journal" },
-  { href: "/showcases", label: "Showcases" },
+  { href: "/showcases", label: "Spotlights" },
   { href: "/about", label: "About" },
   { href: "/donate", label: "Support SNHS" },
 ] as const;

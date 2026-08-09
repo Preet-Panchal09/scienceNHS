@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { ExternalLink, UserRoundPlus } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { Nav } from "@/components/nav";
 import type { Showcase } from "@/data/types";
 import { loadClubInfo, loadShowcases } from "@/lib/content";
+import { showcaseNominationUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Student & Alumni Showcases",
+  title: "Student & Alumni Spotlights",
   alternates: { canonical: "/showcases" },
   description:
     "Meet Center Grove Science NHS students and alumni, and learn how science, service, and chapter experiences have shaped their paths.",
@@ -94,7 +96,7 @@ export default async function ShowcasesPage() {
             <div>
               <p className="eyebrow mb-4 text-primary">People of Science NHS</p>
               <h1 className="display max-w-3xl text-[2.5rem] leading-[1.02] text-ink sm:text-[3.4rem] lg:text-[4.5rem]">
-                Student &amp; Alumni Showcases
+                Student &amp; Alumni Spotlights
               </h1>
             </div>
             <p className="max-w-md border-l border-primary pl-6 text-sm leading-relaxed text-muted-foreground">
@@ -130,6 +132,39 @@ export default async function ShowcasesPage() {
                 />
               ))}
             </div>
+
+            <aside
+              className="grain relative mt-12 overflow-hidden border-y border-primary/30 bg-ink px-6 py-10 text-paper sm:px-10 lg:mt-16 lg:px-14 lg:py-12"
+              aria-labelledby="showcase-nomination-heading"
+            >
+              <div className="relative z-20 grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
+                <div>
+                  <p className="eyebrow mb-3 text-primary">Share their story</p>
+                  <h2
+                    id="showcase-nomination-heading"
+                    className="display max-w-2xl text-[clamp(1.8rem,4vw,3.5rem)] leading-[1.04] text-paper"
+                  >
+                    Know someone we should spotlight?
+                  </h2>
+                  <p className="mt-4 max-w-2xl text-sm leading-6 text-paper/70 sm:text-base">
+                    Nominate a Science NHS student or alum whose curiosity,
+                    service, and next steps deserve to be shared with our community.
+                  </p>
+                </div>
+
+                <a
+                  href={showcaseNominationUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="action-primary w-fit shrink-0"
+                  aria-label="Nominate someone for a Science NHS spotlight using Google Forms (opens in a new tab)"
+                >
+                  <UserRoundPlus className="h-4 w-4" aria-hidden="true" />
+                  Nominate someone
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </aside>
           </div>
         </section>
       </main>
