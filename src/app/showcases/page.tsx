@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { ExternalLink, UserRoundPlus } from "lucide-react";
+import { ExternalLink, Quote, UserRoundPlus } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { Nav } from "@/components/nav";
 import type { Showcase } from "@/data/types";
 import { loadClubInfo, loadShowcases } from "@/lib/content";
+import { getVisibleShowcases } from "@/lib/showcases";
 import { showcaseNominationUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ function ShowcaseCard({
       <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-soft">
         <ImageWithSkeleton
           src={showcase.photo}
-          alt={`Placeholder portrait for ${showcase.name}`}
+          alt={`Portrait of ${showcase.name}`}
           fill
           quality={75}
           loading={eager ? "eager" : "lazy"}
@@ -78,11 +79,62 @@ function ShowcaseCard({
   );
 }
 
+function SpotlightsComingSoonCard() {
+  return (
+    <div className="grain relative overflow-hidden border border-border bg-surface">
+      <div className="relative z-20 grid min-h-[24rem] lg:grid-cols-[0.72fr_1.28fr]">
+        <div className="relative flex min-h-52 items-end overflow-hidden border-b border-border bg-ink p-7 text-paper lg:min-h-full lg:border-b-0 lg:border-r lg:p-10">
+          <Quote
+            aria-hidden="true"
+            strokeWidth={1}
+            className="absolute -right-8 -top-10 h-52 w-52 text-primary/55 lg:-right-12 lg:h-64 lg:w-64"
+          />
+          <div className="relative">
+            <p className="eyebrow mb-3 text-primary">First edition</p>
+            <p className="max-w-xs font-serif text-xl leading-snug text-paper/80">
+              New voices from across our Science NHS community are on the way.
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between p-7 sm:p-10 lg:p-12">
+          <div>
+            <div className="mb-8 flex items-center gap-3" aria-label="Status: in preparation">
+              <span className="h-2 w-2 bg-primary" aria-hidden="true" />
+              <p className="eyebrow text-[0.62rem] text-muted-foreground">
+                In preparation
+              </p>
+            </div>
+            <h3 className="display max-w-xl text-[clamp(2rem,5vw,4rem)] text-ink">
+              Spotlights coming soon
+            </h3>
+            <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+              We&apos;re gathering the first student and alumni stories now. Check
+              back soon to meet the people whose curiosity and service shape our
+              chapter.
+            </p>
+          </div>
+
+          <div className="mt-10 flex items-center gap-4 border-t border-border pt-5">
+            <span className="font-mono text-xs text-primary">01</span>
+            <span className="h-px flex-1 bg-border" aria-hidden="true" />
+            <span className="eyebrow text-[0.58rem] text-muted-foreground">
+              People of Science NHS
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default async function ShowcasesPage() {
-  const [clubInfo, showcases] = await Promise.all([
+  const [clubInfo, allShowcases] = await Promise.all([
     loadClubInfo(),
     loadShowcases(),
   ]);
+  const showcases = getVisibleShowcases(allShowcases);
+  const hasShowcases = showcases.length > 0;
   return (
     <>
       <Nav clubInfo={clubInfo} />
@@ -119,19 +171,25 @@ export default async function ShowcasesPage() {
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                Placeholder profiles will be replaced as student and alumni stories are collected.
+                {hasShowcases
+                  ? "Meet the members and alumni turning scientific curiosity into meaningful work."
+                  : "Our first student and alumni stories are currently being collected."}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              {showcases.map((showcase, index) => (
-                <ShowcaseCard
-                  key={showcase.id}
-                  showcase={showcase}
-                  eager={index < 2}
-                />
-              ))}
-            </div>
+            {hasShowcases ? (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+                {showcases.map((showcase, index) => (
+                  <ShowcaseCard
+                    key={showcase.id}
+                    showcase={showcase}
+                    eager={index < 2}
+                  />
+                ))}
+              </div>
+            ) : (
+              <SpotlightsComingSoonCard />
+            )}
 
             <aside
               className="grain relative mt-12 overflow-hidden border-y border-primary/30 bg-ink px-6 py-10 text-paper sm:px-10 lg:mt-16 lg:px-14 lg:py-12"
