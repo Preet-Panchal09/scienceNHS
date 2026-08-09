@@ -6,8 +6,6 @@ import {
 } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
-
 const staticPages: MetadataRoute.Sitemap = [
   { url: siteUrl, changeFrequency: "weekly", priority: 1 },
   { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.8 },

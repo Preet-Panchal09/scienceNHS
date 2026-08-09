@@ -81,20 +81,20 @@ export async function Footer() {
           <div>
             <p className="eyebrow mb-4 text-primary">Contact</p>
             <ul className="space-y-2.5">
-              <li className="text-sm text-muted-foreground">
-                {clubInfo.contact.sponsorName}
-              </li>
-              <li>
-                <a
-                  href={`mailto:${clubInfo.contact.sponsorEmail}`}
-                  className="animated-underline break-all text-sm text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {clubInfo.contact.sponsorEmail}
-                </a>
-              </li>
-              <li className="text-sm text-muted-foreground">
-                {clubInfo.contact.sponsorLocation}
-              </li>
+              {clubInfo.sponsors.map((sponsor) => (
+                <li key={sponsor.email} className="space-y-1">
+                  <p className="text-sm text-muted-foreground">{sponsor.name}</p>
+                  <a
+                    href={`mailto:${sponsor.email}`}
+                    className="animated-underline break-all text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {sponsor.email}
+                  </a>
+                  {sponsor.location && (
+                    <p className="text-sm text-muted-foreground">{sponsor.location}</p>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>

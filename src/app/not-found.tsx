@@ -8,6 +8,7 @@ import { loadClubInfo } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The requested Science NHS page could not be found.",
+  robots: { index: false, follow: false },
 };
 
 export default async function NotFound() {

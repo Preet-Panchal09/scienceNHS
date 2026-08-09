@@ -77,29 +77,6 @@ async function createLightbox(
   });
 
   lightbox.on("close", onClose);
-  const handleKeyDown = (event: KeyboardEvent) => {
-    const viewer = lightbox.pswp;
-    if (!viewer) return;
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
-      viewer.close();
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      event.stopPropagation();
-      viewer.prev();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      event.stopPropagation();
-      viewer.next();
-    }
-  };
-
-  document.addEventListener("keydown", handleKeyDown, true);
-  lightbox.on("destroy", () => {
-    document.removeEventListener("keydown", handleKeyDown, true);
-  });
   lightbox.init();
   return lightbox;
 }

@@ -21,15 +21,27 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const event = await loadEvent(id);
 
-  if (!event) return { title: "Event Not Found" };
+  if (!event) {
+    return {
+      title: "Event Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   return {
     title: event.title,
     description: event.descriptions.summary ?? event.descriptions.short,
+    alternates: { canonical: `/events/${event.id}` },
     openGraph: {
       title: event.title,
       description: event.descriptions.summary ?? event.descriptions.short,
       type: "article",
+      images: [
+        {
+          url: event.primaryImage,
+          alt: `${event.title} at ${event.location.name}`,
+        },
+      ],
     },
   };
 }

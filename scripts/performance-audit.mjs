@@ -31,6 +31,9 @@ const results = [];
 for (const profile of profiles) {
   for (const route of routes) {
     const context = await browser.newContext(profile.context);
+    await context.addInitScript(() => {
+      window.localStorage.setItem("snhs-newsletter-invitation-v1", "dismissed");
+    });
     const page = await context.newPage();
     const errors = [];
     page.on("console", (message) => {
@@ -128,6 +131,15 @@ for (const profile of profiles) {
     });
 
     const slug = route === "/" ? "home" : route.slice(1).replaceAll("/", "-");
+    await page.evaluate(async () => {
+      const step = Math.max(300, Math.floor(window.innerHeight * 0.75));
+      for (let top = 0; top < document.documentElement.scrollHeight; top += step) {
+        window.scrollTo(0, top);
+        await new Promise((resolve) => window.setTimeout(resolve, 60));
+      }
+      window.scrollTo(0, 0);
+      await new Promise((resolve) => window.setTimeout(resolve, 120));
+    });
     await page.screenshot({
       path: path.join(outputDir, `${label}-${profile.name}-${slug}.png`),
       fullPage: true,
@@ -151,3 +163,7 @@ console.table(results.map((result) => ({
   scriptKiB: Math.round((result.totals.script?.transfer ?? 0) / 1024),
   errors: result.errors.length,
 })));
+
+if (results.some((result) => result.errors.length > 0 || result.nextErrorOverlay)) {
+  process.exitCode = 1;
+}

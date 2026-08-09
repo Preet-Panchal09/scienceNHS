@@ -7,6 +7,7 @@ import { loadClubInfo, loadFutureSupportAreas } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Support SNHS",
+  alternates: { canonical: "/donate" },
   description:
     "Learn how future community support will help Center Grove Science NHS expand science outreach and hands-on learning.",
 };
@@ -49,7 +50,7 @@ export default async function DonatePage() {
             </h2>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {futureSupportAreas.map((area, index) => {
-                const Icon = supportIcons[index];
+                const Icon = supportIcons[index % supportIcons.length];
                 return (
                   <article key={area.title} className="border-l-2 border-green-pale pl-6">
                     <Icon className="mb-4 h-5 w-5 text-primary" aria-hidden="true" />
@@ -85,13 +86,13 @@ export default async function DonatePage() {
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
             <div>
               <p className="eyebrow mb-2 text-muted-foreground">Questions or Partnerships</p>
-              <h2 className="display text-[1.5rem] text-ink">Talk with the chapter advisor.</h2>
+              <h2 className="display text-[1.5rem] text-ink">Talk with the chapter sponsors.</h2>
             </div>
             <a
-              href={`mailto:${clubInfo.contact.sponsorEmail}`}
+              href={`mailto:${clubInfo.sponsors.map((sponsor) => sponsor.email).join(",")}`}
               className="action-primary"
             >
-              Contact {clubInfo.contact.sponsorName}
+              Contact the sponsors
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>

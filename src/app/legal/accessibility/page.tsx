@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
+import { SponsorContactLinks } from "@/components/sponsor-contact-links";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "July 29, 2026";
+const lastUpdated = "August 9, 2026";
 
 export const metadata: Metadata = {
   title: "Accessibility Statement",
@@ -84,11 +85,8 @@ export default async function AccessibilityPage() {
       content: (
         <>
           <p>
-            Email {clubInfo.contact.sponsorName} at{" "}
-            <a href={`mailto:${clubInfo.contact.sponsorEmail}`}>
-              {clubInfo.contact.sponsorEmail}
-            </a>
-            . To help reproduce the issue, include as much of the following as you
+            Email <SponsorContactLinks sponsors={clubInfo.sponsors} />. To help
+            reproduce the issue, include as much of the following as you
             are comfortable sharing:
           </p>
           <ul className={listClass}>

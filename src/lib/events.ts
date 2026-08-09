@@ -1,4 +1,8 @@
 import type { Event, EventSummary } from "@/data/types";
+import {
+  isLocalImagePath,
+  isSafeRouteSegment,
+} from "./content-validation.ts";
 
 const MONTH_INDEX: Record<string, number> = {
   jan: 0,
@@ -80,6 +84,13 @@ export function getEventHref(
 export function isPublishedEvent(event: Event): boolean {
   return (
     event.status === "published" &&
+    isSafeRouteSegment(event.id) &&
+    isLocalImagePath(event.primaryImage) &&
+    (event.gallery?.every(
+      (image) =>
+        isLocalImagePath(image.image) && Boolean(image.label.trim())
+    ) ??
+      true) &&
     Boolean(
       event.id.trim() &&
         event.title.trim() &&

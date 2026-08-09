@@ -1,4 +1,10 @@
-import { loadClubInfo, loadPublishedBlogs, loadPublishedEvents, loadShowcases } from "@/lib/content";
+import { createHash, timingSafeEqual } from "node:crypto";
+import {
+  loadClubInfo,
+  loadPublishedBlogs,
+  loadPublishedEvents,
+  loadShowcases,
+} from "@/lib/content";
 import {
   buildNewsletterIssue,
   isNewsletterSenderForDomain,
@@ -11,9 +17,26 @@ import {
 import { ensureNewsletterBroadcastDraft } from "@/lib/resend-marketing";
 import { siteUrl } from "@/lib/site";
 
+const NO_STORE_HEADERS = { "cache-control": "private, no-store" };
+
+function secureEqual(left: string, right: string): boolean {
+  const leftDigest = createHash("sha256").update(left).digest();
+  const rightDigest = createHash("sha256").update(right).digest();
+  return timingSafeEqual(leftDigest, rightDigest);
+}
+
+function json(body: unknown, status = 200) {
+  return Response.json(body, { status, headers: NO_STORE_HEADERS });
+}
+
 export async function GET(request: Request) {
-  if (!process.env.CRON_SECRET || request.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
-    return new Response("Unauthorized", { status: 401 });
+  const cronSecret = process.env.CRON_SECRET;
+  const authorization = request.headers.get("authorization") ?? "";
+  if (!cronSecret || !secureEqual(authorization, `Bearer ${cronSecret}`)) {
+    return new Response("Unauthorized", {
+      status: 401,
+      headers: NO_STORE_HEADERS,
+    });
   }
 
   const resendApiKey = process.env.RESEND_API_KEY;
@@ -21,15 +44,19 @@ export async function GET(request: Request) {
   const segmentId = process.env.RESEND_NEWSLETTER_SEGMENT_ID;
 
   if (!resendApiKey || !newsletterFrom || !segmentId) {
-    return Response.json({ error: "Newsletter draft creation is not configured." }, { status: 503 });
+    return json({ error: "Newsletter draft creation is not configured." }, 503);
   }
   if (!isNewsletterSenderForDomain(newsletterFrom, NEWSLETTER_SENDING_DOMAIN)) {
-    console.error(`NEWSLETTER_FROM must use the verified ${NEWSLETTER_SENDING_DOMAIN} domain.`);
-    return Response.json({ error: "Newsletter sender configuration is invalid." }, { status: 503 });
+    console.error(
+      `NEWSLETTER_FROM must use the verified ${NEWSLETTER_SENDING_DOMAIN} domain.`
+    );
+    return json({ error: "Newsletter sender configuration is invalid." }, 503);
   }
   if (siteUrl !== NEWSLETTER_SITE_ORIGIN) {
-    console.error(`NEXT_PUBLIC_SITE_URL must be ${NEWSLETTER_SITE_ORIGIN} for newsletter delivery.`);
-    return Response.json({ error: "Newsletter site URL configuration is invalid." }, { status: 503 });
+    console.error(
+      `NEXT_PUBLIC_SITE_URL must be ${NEWSLETTER_SITE_ORIGIN} for newsletter delivery.`
+    );
+    return json({ error: "Newsletter site URL configuration is invalid." }, 503);
   }
 
   try {
@@ -51,7 +78,7 @@ export async function GET(request: Request) {
       { apiKey: resendApiKey, segmentId }
     );
 
-    return Response.json({
+    return json({
       ok: true,
       issue: issue.monthKey,
       broadcastId: draft.id,
@@ -60,6 +87,6 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     console.error("Monthly newsletter draft failed", error);
-    return Response.json({ error: "Monthly newsletter draft creation failed." }, { status: 500 });
+    return json({ error: "Monthly newsletter draft creation failed." }, 500);
   }
 }

@@ -14,12 +14,11 @@ import {
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { JournalSubmissionCta } from "@/components/journal-submission-cta";
 import { journalCategories } from "@/data/journal";
-import type { JournalCategory, JournalEntry } from "@/data/types";
+import type { JournalCategory, JournalSummary } from "@/data/types";
 import {
   formatJournalDate,
   getJournalGradeBand,
   getJournalHref,
-  getJournalReadingTime,
 } from "@/lib/journal";
 
 type GradeFilter = "All grades" | "Grades 3–5" | "Grades 6–8";
@@ -50,7 +49,7 @@ const categoryDetails: Record<
   },
 };
 
-function JournalCard({ entry, eager = false }: { entry: JournalEntry; eager?: boolean }) {
+function JournalCard({ entry, eager = false }: { entry: JournalSummary; eager?: boolean }) {
   return (
     <Link
       href={getJournalHref(entry)}
@@ -81,7 +80,7 @@ function JournalCard({ entry, eager = false }: { entry: JournalEntry; eager?: bo
           <p className="font-medium text-ink">By {entry.author.name}</p>
           <p className="mt-1 flex items-center gap-1.5">
             <Clock3 className="h-3 w-3" aria-hidden="true" />
-            {getJournalReadingTime(entry)} min · {formatJournalDate(entry)}
+            {entry.readingTime} min · {formatJournalDate(entry)}
           </p>
         </div>
         <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
@@ -100,7 +99,7 @@ export default function JournalClient({
   entries,
   submissionUrl,
 }: {
-  entries: JournalEntry[];
+  entries: JournalSummary[];
   submissionUrl: string;
 }) {
   const [category, setCategory] = useState<"All" | JournalCategory>("All");

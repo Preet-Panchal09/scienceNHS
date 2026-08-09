@@ -3,10 +3,12 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import EventsClient from "./events-client";
 import { loadClubInfo, loadPublishedEvents } from "@/lib/content";
+import { getDateKeyInTimeZone } from "@/lib/dates";
 import { toEventSummary } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Events",
+  alternates: { canonical: "/events" },
   description:
     "Science NHS events at Center Grove — outreach nights, community service, and monthly meetings throughout the year.",
 };
@@ -20,7 +22,13 @@ export default async function EventsPage() {
   return (
     <>
       <Nav clubInfo={clubInfo} />
-      <EventsClient events={publishedEvents.map(toEventSummary)} />
+      <EventsClient
+        events={publishedEvents.map(toEventSummary)}
+        today={getDateKeyInTimeZone(
+          new Date(),
+          "America/Indiana/Indianapolis"
+        )}
+      />
       <Footer />
     </>
   );

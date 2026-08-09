@@ -1,22 +1,49 @@
-import type { BlogPost } from "@/data/types";
+import type { BlogPost, BlogSummary } from "@/data/types";
+import {
+  isLocalImagePath,
+  isSafeRouteSegment,
+} from "./content-validation.ts";
+import { parseDateOnly } from "./dates.ts";
 
 export function getBlogDate(post: Pick<BlogPost, "publishedAt">): Date | null {
-  const date = new Date(`${post.publishedAt}T12:00:00`);
-  return Number.isNaN(date.getTime()) ? null : date;
+  return parseDateOnly(post.publishedAt);
+}
+
+function hasValidBody(post: Pick<BlogPost, "body">): boolean {
+  return (
+    post.body.length > 0 &&
+    post.body.every((block) => {
+      if (block.type === "list") {
+        return (
+          block.items.length > 0 &&
+          block.items.every((item) => Boolean(item.trim()))
+        );
+      }
+      if (block.type === "image") {
+        return (
+          isLocalImagePath(block.src) &&
+          Boolean(block.alt.trim())
+        );
+      }
+      return Boolean(block.text.trim());
+    })
+  );
 }
 
 export function isPublishedBlog(post: BlogPost): boolean {
   return (
     post.status === "published" &&
+    isSafeRouteSegment(post.slug) &&
+    isLocalImagePath(post.coverImage) &&
     Boolean(
       post.slug.trim() &&
         post.title.trim() &&
         post.author.trim() &&
         post.excerpt.trim() &&
         post.coverImage.trim() &&
-        post.coverAlt.trim() &&
-        post.body.length
+        post.coverAlt.trim()
     ) &&
+    hasValidBody(post) &&
     getBlogDate(post) !== null
   );
 }
@@ -42,6 +69,7 @@ export function formatBlogDate(post: Pick<BlogPost, "publishedAt">): string {
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 
@@ -55,7 +83,9 @@ export function getBlogSchoolYear(
   const date = getBlogDate(post);
   if (!date) return null;
 
-  return date.getMonth() >= 7 ? date.getFullYear() : date.getFullYear() - 1;
+  return date.getUTCMonth() >= 7
+    ? date.getUTCFullYear()
+    : date.getUTCFullYear() - 1;
 }
 
 export function formatBlogSchoolYear(startYear: number): string {
@@ -69,6 +99,7 @@ export function formatBlogMonth(post: Pick<BlogPost, "publishedAt">): string {
   return new Intl.DateTimeFormat("en-US", {
     month: "long",
     year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 
@@ -83,4 +114,29 @@ export function getReadingTime(post: Pick<BlogPost, "body">): number {
   }, 0);
 
   return Math.max(1, Math.ceil(wordCount / 220));
+}
+
+export function toBlogSummary(post: BlogPost): BlogSummary {
+  const {
+    slug,
+    title,
+    category,
+    publishedAt,
+    author,
+    excerpt,
+    coverImage,
+    coverAlt,
+  } = post;
+
+  return {
+    slug,
+    title,
+    category,
+    publishedAt,
+    author,
+    excerpt,
+    coverImage,
+    coverAlt,
+    readingTime: getReadingTime(post),
+  };
 }

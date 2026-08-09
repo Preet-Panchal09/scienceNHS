@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { loadClubInfo, loadPublishedJournalEntries } from "@/lib/content";
+import { toJournalSummary } from "@/lib/journal";
 import { journalSubmissionUrl } from "@/lib/site";
 import JournalClient from "./journal-client";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Science NHS Journal",
@@ -23,7 +22,10 @@ export default async function JournalPage() {
   return (
     <>
       <Nav clubInfo={clubInfo} />
-      <JournalClient entries={entries} submissionUrl={journalSubmissionUrl} />
+      <JournalClient
+        entries={entries.map(toJournalSummary)}
+        submissionUrl={journalSubmissionUrl}
+      />
       <Footer />
     </>
   );

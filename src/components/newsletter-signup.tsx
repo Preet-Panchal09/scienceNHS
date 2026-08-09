@@ -21,11 +21,16 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
     setMessage("");
 
     const form = event.currentTarget;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10_000);
     const response = await fetch("/api/newsletter/subscribe", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(Object.fromEntries(new FormData(form))),
-    }).catch(() => null);
+      signal: controller.signal,
+    })
+      .catch(() => null)
+      .finally(() => window.clearTimeout(timeout));
 
     const result = response
       ? ((await response.json().catch(() => ({}))) as { message?: string })
@@ -130,7 +135,7 @@ export function NewsletterPopup() {
   useEffect(() => {
     if (invitationWasSeen()) return;
 
-    const timer = window.setTimeout(() => setOpen(true), 700);
+    const timer = window.setTimeout(() => setOpen(true), 12_000);
     return () => window.clearTimeout(timer);
   }, []);
 

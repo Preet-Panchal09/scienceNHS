@@ -12,6 +12,7 @@ import {
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about" },
   description:
     "Learn about Science National Honor Society at Center Grove High School — recognizing excellence in science and providing students with opportunities to lead, serve, and inspire.",
 };
@@ -41,9 +42,16 @@ export default async function AboutPage() {
       {/* ── HEADER ── */}
       <section className="editorial-reveal relative overflow-hidden border-b border-border py-32 lg:py-48">
         {/* Background image */}
-        <div
-          className="absolute inset-0 bg-[url('/photos/events/Earth_Day_Cleaning-25-26/main.jpg')] bg-cover bg-top bg-no-repeat"
-        />
+        <div className="absolute inset-0">
+          <ImageWithSkeleton
+            src="/photos/events/Earth_Day_Cleaning-25-26/main.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-top"
+          />
+        </div>
 
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/45" />
@@ -74,18 +82,24 @@ export default async function AboutPage() {
                 {[
                   { label: "Founded", value: clubInfo.founded },
                   { label: "Chapter", value: clubInfo.chapter },
-                  { label: "Members", value: `${stats[0].value} Active` },
+                  {
+                    label: "Members",
+                    value: stats[0]?.value ? `${stats[0].value} Active` : "Updating",
+                  },
                   { label: "Meetings", value: `${clubInfo.meetingDay}, ${clubInfo.meetingTime}` },
                   { label: "Room", value: clubInfo.room },
-                  { label: "Sponsor", value: clubInfo.sponsor },
+                  {
+                    label: "Sponsors",
+                    value: clubInfo.sponsors.map((sponsor) => sponsor.name).join(" & "),
+                  },
                   { label: "National Body", value: clubInfo.nationalBody },
                 ].map((row) => (
                   <div
                     key={row.label}
-                    className="flex items-center justify-between py-3 border-b border-border last:border-0"
+                    className="flex items-start justify-between gap-4 border-b border-border py-3 last:border-0"
                   >
-                    <span className="eyebrow text-[0.65rem] text-muted-foreground">{row.label}</span>
-                    <span className="text-sm font-medium text-ink">{row.value}</span>
+                    <span className="eyebrow shrink-0 text-[0.65rem] text-muted-foreground">{row.label}</span>
+                    <span className="text-right text-sm font-medium text-ink">{row.value}</span>
                   </div>
                 ))}
               </div>
@@ -183,7 +197,7 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-muted-foreground mb-3">Gallery</p>
           <h2 className="display text-[1.9rem] text-ink mb-10">Club in Action</h2>
-          <Carousel data={cardData} showCarousel={true} cardsPerView={3} />
+          <Carousel data={cardData} showCarousel />
         </div>
       </section>
 

@@ -12,6 +12,9 @@ for (const profile of [
   { name: "desktop", options: { viewport: { width: 1440, height: 900 } } },
 ]) {
   const context = await browser.newContext(profile.options);
+  await context.addInitScript(() => {
+    window.localStorage.setItem("snhs-newsletter-invitation-v1", "dismissed");
+  });
   const page = await context.newPage();
   const errors = [];
   page.on("console", (message) => {
@@ -28,13 +31,15 @@ for (const profile of [
     await page.getByRole("button", { name: "Close navigation menu" }).click();
   }
 
-  const homeGalleryButton = page.getByRole("button", {
-    name: /View Experiments in motion in lightbox/,
-  });
+  const homeGalleryButton = page
+    .locator('section[aria-labelledby="gallery-heading"]')
+    .getByRole("button")
+    .first();
   await homeGalleryButton.scrollIntoViewIfNeeded();
   await homeGalleryButton.click();
   await page.locator(".pswp--open").waitFor();
-  const homeLightboxSrc = await page.locator(".pswp__img").first().getAttribute("src");
+  await page.waitForTimeout(300);
+  const homeLightboxSrc = await page.locator(".pswp__img[src]").first().getAttribute("src");
   await page.keyboard.press("Escape");
   await page.locator(".pswp--open").waitFor({ state: "detached" });
 
@@ -57,16 +62,21 @@ for (const profile of [
   const eventLightboxButton = eventCarousel.getByRole("button", { name: /Open .* in the photo viewer/ }).first();
   await eventLightboxButton.click();
   await page.locator(".pswp--open").waitFor();
-  const eventLightboxSrc = await page.locator(".pswp__img").first().getAttribute("src");
+  await page.waitForTimeout(300);
+  const eventLightboxSrc = await page.locator(".pswp__img[src]").first().getAttribute("src");
   await page.keyboard.press("Escape");
   await page.locator(".pswp--open").waitFor({ state: "detached" });
 
   await page.goto(`${baseURL}/about`, { waitUntil: "domcontentloaded" });
-  const aboutGalleryButton = page.locator('button[aria-label^="Open "]').first();
+  const aboutGalleryButton = page
+    .getByRole("region", { name: "Club photo carousel" })
+    .getByRole("button", { name: /^Open / })
+    .first();
   await aboutGalleryButton.scrollIntoViewIfNeeded();
   await aboutGalleryButton.click();
   await page.locator(".pswp--open").waitFor();
-  const aboutLightboxSrc = await page.locator(".pswp__img").first().getAttribute("src");
+  await page.waitForTimeout(300);
+  const aboutLightboxSrc = await page.locator(".pswp__img[src]").first().getAttribute("src");
   await page.keyboard.press("Escape");
   await page.locator(".pswp--open").waitFor({ state: "detached" });
 
@@ -82,6 +92,7 @@ for (const profile of [
     eventFilter: "pass",
     eventPage: "pass",
     lightboxes: "pass",
+    lightboxSources: [homeLightboxSrc, eventLightboxSrc, aboutLightboxSrc],
     optimizedLightboxImages: [homeLightboxSrc, eventLightboxSrc, aboutLightboxSrc]
       .every((src) => src?.includes("/_next/image?")),
   });
@@ -91,3 +102,17 @@ for (const profile of [
 await browser.close();
 await writeFile(path.join(outputDir, "interaction-verification.json"), JSON.stringify(report, null, 2));
 console.table(report);
+
+if (
+  report.some(
+    (entry) =>
+      entry.errors.length > 0 ||
+      entry.navigation !== "pass" ||
+      entry.eventFilter !== "pass" ||
+      entry.eventPage !== "pass" ||
+      entry.lightboxes !== "pass" ||
+      !entry.optimizedLightboxImages
+  )
+) {
+  process.exitCode = 1;
+}

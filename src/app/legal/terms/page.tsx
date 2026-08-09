@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
+import { SponsorContactLinks } from "@/components/sponsor-contact-links";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "July 29, 2026";
+const lastUpdated = "August 9, 2026";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -143,11 +144,8 @@ export default async function TermsPage() {
           <p>
             A person shown in a photograph, or that person’s parent or guardian,
             may request review or removal by identifying the page and image in an
-            email to{" "}
-            <a href={`mailto:${clubInfo.contact.sponsorEmail}`}>
-              {clubInfo.contact.sponsorEmail}
-            </a>
-            . A request will be evaluated in light of applicable permissions,
+            email to <SponsorContactLinks sponsors={clubInfo.sponsors} />. A request
+            will be evaluated in light of applicable permissions,
             school policy, and legal obligations.
           </p>
         </>
@@ -227,11 +225,7 @@ export default async function TermsPage() {
             terms do not modify any official school or district policy.
           </p>
           <p>
-            Questions may be sent to {clubInfo.contact.sponsorName} at{" "}
-            <a href={`mailto:${clubInfo.contact.sponsorEmail}`}>
-              {clubInfo.contact.sponsorEmail}
-            </a>
-            .
+            Questions may be sent to <SponsorContactLinks sponsors={clubInfo.sponsors} />.
           </p>
         </>
       ),

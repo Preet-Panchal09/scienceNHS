@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
+import { SponsorContactLinks } from "@/components/sponsor-contact-links";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "August 8, 2026";
+const lastUpdated = "August 9, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
@@ -152,11 +153,7 @@ export default async function PrivacyPage() {
             permissions and to avoid identifying younger children. If you are
             pictured, or you are the parent or guardian of someone pictured, you
             may request review, correction, or removal by identifying the page and
-            image in an email to{" "}
-            <a href={`mailto:${clubInfo.contact.sponsorEmail}`}>
-              {clubInfo.contact.sponsorEmail}
-            </a>
-            .
+            image in an email to <SponsorContactLinks sponsors={clubInfo.sponsors} />.
           </p>
         </>
       ),
@@ -222,11 +219,8 @@ export default async function PrivacyPage() {
             school policy, or to honor an unsubscribe request.
           </p>
           <p>
-            Contact {clubInfo.contact.sponsorName} at{" "}
-            <a href={`mailto:${clubInfo.contact.sponsorEmail}`}>
-              {clubInfo.contact.sponsorEmail}
-            </a>
-            . You may also review the{" "}
+            Contact <SponsorContactLinks sponsors={clubInfo.sponsors} />. You may
+            also review the{" "}
             <a
               href="https://www.centergrove.k12.in.us/privacy-policy"
               target="_blank"

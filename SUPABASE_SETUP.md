@@ -26,10 +26,20 @@ Then run the community Journal migration:
 
 `supabase/migrations/202608010002_journal.sql`
 
+Finally, apply the public-content hardening migration:
+
+`supabase/migrations/202608090003_harden_public_content.sql`
+
+Then apply the club-sponsor content migration:
+
+`supabase/migrations/202608090004_add_club_sponsor_amy_ho.sql`
+
 The migrations enable Row Level Security. Anonymous visitors can select
 published events, blogs, Journal entries, and public site content, but cannot
-write anything. Future schema changes should be added as new migration files
-and deployed through the enabled Supabase GitHub integration.
+write anything. Gallery rows are public only when they belong to the home or
+about galleries, or to a published event, and only the approved public site
+document keys are readable. Future schema changes should be added as new
+migration files and deployed through the enabled Supabase GitHub integration.
 
 ## 3. Configure Vercel
 

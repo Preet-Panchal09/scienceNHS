@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Clock3, PenLine } from "lucide-react";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
-import type { BlogPost } from "@/data/types";
+import type { BlogSummary } from "@/data/types";
 import {
   formatBlogDate,
   formatBlogMonth,
@@ -12,11 +12,10 @@ import {
   getBlogHref,
   getBlogMonthKey,
   getBlogSchoolYear,
-  getReadingTime,
 } from "@/lib/blogs";
 
-function BlogCard({ post, eager = false }: { post: BlogPost; eager?: boolean }) {
-  const date = new Date(`${post.publishedAt}T12:00:00`);
+function BlogCard({ post, eager = false }: { post: BlogSummary; eager?: boolean }) {
+  const date = new Date(`${post.publishedAt}T12:00:00Z`);
 
   return (
     <Link
@@ -43,8 +42,11 @@ function BlogCard({ post, eager = false }: { post: BlogPost; eager?: boolean }) 
               {String(date.getDate()).padStart(2, "0")}
             </p>
             <p className="eyebrow mt-0.5 text-[0.6rem] text-muted-foreground">
-              {date.toLocaleDateString("en-US", { month: "short" })}{" "}
-              {date.getFullYear()}
+              {date.toLocaleDateString("en-US", {
+                month: "short",
+                timeZone: "UTC",
+              })}{" "}
+              {date.getUTCFullYear()}
             </p>
           </div>
           <span className="shrink-0 border border-primary/20 bg-primary/5 px-2.5 py-1 font-mono text-[0.6rem] font-medium text-primary">
@@ -66,7 +68,7 @@ function BlogCard({ post, eager = false }: { post: BlogPost; eager?: boolean }) 
           </span>
           <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock3 className="h-3 w-3 shrink-0" aria-hidden="true" />
-            {getReadingTime(post)} min read · {formatBlogDate(post)}
+            {post.readingTime} min read · {formatBlogDate(post)}
           </span>
         </div>
 
@@ -82,9 +84,9 @@ function BlogCard({ post, eager = false }: { post: BlogPost; eager?: boolean }) 
   );
 }
 
-export default function BlogsClient({ posts }: { posts: BlogPost[] }) {
+export default function BlogsClient({ posts }: { posts: BlogSummary[] }) {
   const archive = useMemo(() => {
-    const grouped = new Map<number, BlogPost[]>();
+    const grouped = new Map<number, BlogSummary[]>();
 
     for (const post of posts) {
       const schoolYear = getBlogSchoolYear(post);
@@ -99,8 +101,11 @@ export default function BlogsClient({ posts }: { posts: BlogPost[] }) {
   const [activeYear, setActiveYear] = useState(
     () => archive.schoolYears[0] ?? 0
   );
-  const activePosts = archive.grouped.get(activeYear) ?? [];
-  const monthlyPosts = new Map<string, BlogPost[]>();
+  const selectedYear = archive.schoolYears.includes(activeYear)
+    ? activeYear
+    : (archive.schoolYears[0] ?? 0);
+  const activePosts = archive.grouped.get(selectedYear) ?? [];
+  const monthlyPosts = new Map<string, BlogSummary[]>();
 
   for (const post of activePosts) {
     const key = getBlogMonthKey(post);
@@ -144,9 +149,9 @@ export default function BlogsClient({ posts }: { posts: BlogPost[] }) {
                   key={schoolYear}
                   type="button"
                   onClick={() => setActiveYear(schoolYear)}
-                  aria-pressed={activeYear === schoolYear}
+                  aria-pressed={selectedYear === schoolYear}
                   className={
-                    activeYear === schoolYear
+                    selectedYear === schoolYear
                       ? "rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground"
                       : "rounded-md border border-border px-4 py-2 text-sm transition-colors hover:bg-muted"
                   }

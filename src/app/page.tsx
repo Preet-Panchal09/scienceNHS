@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import { Footer } from "@/components/footer";
@@ -11,6 +12,10 @@ import {
   loadMissionPillars,
 } from "@/lib/content";
 import { getEventHref, getNextEvent } from "@/lib/events";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const [clubInfo, events, missionPillars, homeGallery] = await Promise.all([
@@ -98,7 +103,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <HomeGallerySection gallery={homeGallery} />
+        <HomeGallerySection gallery={homeGallery.slice(0, 4)} />
 
         {nextEvent && (
           <section className="section-reveal bg-paper py-20 lg:py-28" aria-labelledby="next-event-heading">

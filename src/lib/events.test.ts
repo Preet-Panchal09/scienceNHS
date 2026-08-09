@@ -53,6 +53,11 @@ test("publishes only complete, dated, non-draft events", () => {
   const incomplete = event({ id: "incomplete", title: "" });
 
   assert.deepEqual(getPublishedEvents([draft, incomplete, published]), [published]);
+  assert.deepEqual(getPublishedEvents([event({ id: "../private" })]), []);
+  assert.deepEqual(
+    getPublishedEvents([event({ primaryImage: "https://tracker.example/event.jpg" })]),
+    []
+  );
 });
 
 test("selects the earliest future event regardless of data order", () => {

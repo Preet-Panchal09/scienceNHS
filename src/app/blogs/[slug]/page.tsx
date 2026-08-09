@@ -21,11 +21,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const post = await loadBlog(slug);
 
-  if (!post) return { title: "Blog Post Not Found" };
+  if (!post) {
+    return {
+      title: "Blog Post Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blogs/${post.slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt,

@@ -6,6 +6,7 @@ import {
   getJournalHref,
   getPublishedJournalEntries,
   isPublishedJournalEntry,
+  toJournalSummary,
 } from "./journal.ts";
 
 function entry(overrides: Partial<JournalEntry> = {}): JournalEntry {
@@ -55,6 +56,13 @@ test("publishes only complete, reproducible entries for grades 3 through 8", () 
   );
   assert.equal(isPublishedJournalEntry(entry({ procedure: [] })), false);
   assert.equal(isPublishedJournalEntry(entry({ limitations: [] })), false);
+  assert.equal(isPublishedJournalEntry(entry({ publishedAt: "2026-02-30" })), false);
+  assert.equal(
+    isPublishedJournalEntry(
+      entry({ sources: [{ label: "Unsafe", url: "javascript:alert(1)" }] })
+    ),
+    false
+  );
 });
 
 test("sorts published entries newest first and hides incomplete records", () => {
@@ -75,4 +83,11 @@ test("builds stable Journal links and grade bands", () => {
     "Grades 3–5"
   );
   assert.equal(getJournalGradeBand(entry()), "Grades 6–8");
+});
+
+test("Journal summaries omit evidence and procedure from client payloads", () => {
+  const summary = toJournalSummary(entry());
+  assert.equal(summary.readingTime >= 1, true);
+  assert.equal("evidence" in summary, false);
+  assert.equal("procedure" in summary, false);
 });

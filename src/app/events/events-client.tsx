@@ -23,9 +23,12 @@ interface EventArchive {
   past: Record<number, EventSummary[]>;
 }
 
-function buildEventArchive(events: EventSummary[]): EventArchive {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+function buildEventArchive(
+  events: EventSummary[],
+  todayKey: string
+): EventArchive {
+  const [year, month, day] = todayKey.split("-").map(Number);
+  const today = new Date(year, month - 1, day);
 
   const grouped: Record<number, EventSummary[]> = {};
   for (const event of events) {
@@ -146,11 +149,17 @@ function EventSection({
   );
 }
 
-export default function EventsClient({ events }: EventsClientProps) {
-  const archive = useMemo(() => buildEventArchive(events), [events]);
+export default function EventsClient({
+  events,
+  today,
+}: EventsClientProps & { today: string }) {
+  const archive = useMemo(() => buildEventArchive(events, today), [events, today]);
   const [activeYear, setActiveYear] = useState(() => archive.schoolYears[0] ?? 0);
-  const upcoming = archive.upcoming[activeYear] ?? [];
-  const past = archive.past[activeYear] ?? [];
+  const selectedYear = archive.schoolYears.includes(activeYear)
+    ? activeYear
+    : (archive.schoolYears[0] ?? 0);
+  const upcoming = archive.upcoming[selectedYear] ?? [];
+  const past = archive.past[selectedYear] ?? [];
 
   return (
     <main>
@@ -181,9 +190,9 @@ export default function EventsClient({ events }: EventsClientProps) {
                   key={schoolYear}
                   type="button"
                   onClick={() => setActiveYear(schoolYear)}
-                  aria-pressed={activeYear === schoolYear}
+                  aria-pressed={selectedYear === schoolYear}
                   className={
-                    activeYear === schoolYear
+                    selectedYear === schoolYear
                       ? "rounded-md bg-primary px-4 py-2 text-sm text-primary-foreground"
                       : "rounded-md border border-border px-4 py-2 text-sm transition-colors hover:bg-muted"
                   }

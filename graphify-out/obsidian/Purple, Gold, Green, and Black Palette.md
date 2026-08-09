@@ -1,0 +1,16 @@
+---
+source_file: "public/snhs-logo.png"
+type: "concept"
+community: "Science NHS Brand"
+tags:
+  - graphify/concept
+  - graphify/EXTRACTED
+  - community/Science_NHS_Brand
+---
+
+# Purple, Gold, Green, and Black Palette
+
+## Connections
+- [[Science NHS Shield Emblem]] - `implements` [EXTRACTED]
+
+#graphify/concept #graphify/EXTRACTED #community/Science_NHS_Brand

@@ -7,6 +7,7 @@ import { loadClubInfo, loadShowcases } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Student & Alumni Showcases",
+  alternates: { canonical: "/showcases" },
   description:
     "Meet Center Grove Science NHS students and alumni, and learn how science, service, and chapter experiences have shaped their paths.",
 };

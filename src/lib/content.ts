@@ -5,6 +5,7 @@ import { eventColors, navigation } from "@/config/site";
 import type {
   BlogPost,
   ClubInfo,
+  ClubSponsor,
   Event,
   GalleryItem,
   JournalEntry,
@@ -22,13 +23,38 @@ import { getSupabaseClient } from "@/lib/supabase/server";
 const CONTENT_REVALIDATE_SECONDS = 300;
 
 type EditableClubInfo = Omit<ClubInfo, "navigation" | "eventColors">;
+type StoredClubInfo = Omit<EditableClubInfo, "sponsors"> & {
+  sponsors?: ClubSponsor[];
+};
 
 interface JsonRow {
   data: unknown;
 }
 
 interface EventRow extends JsonRow {
+  id: string;
+  status: Event["status"];
+  category: Event["category"];
+  featured: boolean;
   gallery_collection: string | null;
+}
+
+interface BlogRow extends JsonRow {
+  slug: string;
+  status: BlogPost["status"];
+  published_at: string;
+}
+
+interface JournalRow extends JsonRow {
+  slug: string;
+  status: JournalEntry["status"];
+  category: JournalEntry["category"];
+  published_at: string;
+  featured: boolean;
+}
+
+interface ShowcaseRow extends JsonRow {
+  id: string;
 }
 
 interface GalleryRow extends JsonRow {
@@ -68,7 +94,7 @@ async function readEvents(): Promise<Event[]> {
   const [eventsResult, galleriesResult] = await Promise.all([
     supabase
       .from("events")
-      .select("data, gallery_collection")
+      .select("id, status, category, featured, data, gallery_collection")
       .order("event_date", { ascending: true }),
     supabase
       .from("gallery_items")
@@ -92,7 +118,13 @@ async function readEvents(): Promise<Event[]> {
   }
 
   return (eventsResult.data as EventRow[]).map((row) => {
-    const event = row.data as Event;
+    const event = {
+      ...(row.data as Event),
+      id: row.id,
+      status: row.status,
+      category: row.category,
+      featured: row.featured,
+    };
     const gallery = row.gallery_collection
       ? galleries.get(row.gallery_collection)
       : undefined;
@@ -103,31 +135,46 @@ async function readEvents(): Promise<Event[]> {
 async function readBlogs(): Promise<BlogPost[]> {
   const { data, error } = await getSupabaseClient()
     .from("blog_posts")
-    .select("data")
+    .select("slug, status, published_at, data")
     .order("published_at", { ascending: false });
 
   if (error) throw queryError("blog_posts", error.message);
-  return (data as JsonRow[]).map((row) => row.data as BlogPost);
+  return (data as BlogRow[]).map((row) => ({
+    ...(row.data as BlogPost),
+    slug: row.slug,
+    status: row.status,
+    publishedAt: row.published_at,
+  }));
 }
 
 async function readJournalEntries(): Promise<JournalEntry[]> {
   const { data, error } = await getSupabaseClient()
     .from("journal_entries")
-    .select("data")
+    .select("slug, status, category, published_at, featured, data")
     .order("published_at", { ascending: false });
 
   if (error) throw queryError("journal_entries", error.message);
-  return (data as JsonRow[]).map((row) => row.data as JournalEntry);
+  return (data as JournalRow[]).map((row) => ({
+    ...(row.data as JournalEntry),
+    slug: row.slug,
+    status: row.status,
+    category: row.category,
+    publishedAt: row.published_at,
+    featured: row.featured,
+  }));
 }
 
 async function readShowcases(): Promise<Showcase[]> {
   const { data, error } = await getSupabaseClient()
     .from("showcases")
-    .select("data")
+    .select("id, data")
     .order("sort_order");
 
   if (error) throw queryError("showcases", error.message);
-  return (data as JsonRow[]).map((row) => row.data as Showcase);
+  return (data as ShowcaseRow[]).map((row) => ({
+    ...(row.data as Showcase),
+    id: row.id,
+  }));
 }
 
 export const loadEvents = unstable_cache(readEvents, ["content-events"], {
@@ -205,11 +252,25 @@ export const loadAboutGallery = unstable_cache(
 );
 
 export const loadClubInfo = unstable_cache(
-  async (): Promise<ClubInfo> => ({
-    ...(await readSiteDocument<EditableClubInfo>("club_info")),
-    navigation,
-    eventColors,
-  }),
+  async (): Promise<ClubInfo> => {
+    const clubInfo = await readSiteDocument<StoredClubInfo>("club_info");
+    const sponsors = clubInfo.sponsors?.length
+      ? clubInfo.sponsors
+      : [
+          {
+            name: clubInfo.contact.sponsorName,
+            email: clubInfo.contact.sponsorEmail,
+            location: clubInfo.contact.sponsorLocation,
+          },
+        ];
+
+    return {
+      ...clubInfo,
+      sponsors,
+      navigation,
+      eventColors,
+    };
+  },
   ["content-club-info"],
   {
     tags: ["content", "site-documents"],

@@ -1,10 +1,15 @@
-import type { JournalEntry } from "../data/types.ts";
+import type { JournalEntry, JournalSummary } from "../data/types.ts";
+import {
+  isLocalImagePath,
+  isSafeHttpsUrl,
+  isSafeRouteSegment,
+} from "./content-validation.ts";
+import { parseDateOnly } from "./dates.ts";
 
 export function getJournalDate(
   entry: Pick<JournalEntry, "publishedAt">
 ): Date | null {
-  const date = new Date(`${entry.publishedAt}T12:00:00`);
-  return Number.isNaN(date.getTime()) ? null : date;
+  return parseDateOnly(entry.publishedAt);
 }
 
 function hasText(items: readonly string[]): boolean {
@@ -17,7 +22,10 @@ function hasValidEvidence(entry: JournalEntry): boolean {
     entry.evidence.every((block) => {
       if (block.type === "paragraph") return Boolean(block.text.trim());
       if (block.type === "image") {
-        return Boolean(block.src.trim() && block.alt.trim() && block.caption.trim());
+        return (
+          isLocalImagePath(block.src) &&
+          Boolean(block.alt.trim() && block.caption.trim())
+        );
       }
 
       return Boolean(
@@ -31,9 +39,19 @@ function hasValidEvidence(entry: JournalEntry): boolean {
   );
 }
 
+function hasValidSources(entry: JournalEntry): boolean {
+  return entry.sources.every(
+    (source) =>
+      Boolean(source.label.trim()) &&
+      (!source.url || isSafeHttpsUrl(source.url))
+  );
+}
+
 export function isPublishedJournalEntry(entry: JournalEntry): boolean {
   return (
     entry.status === "published" &&
+    isSafeRouteSegment(entry.slug) &&
+    isLocalImagePath(entry.coverImage) &&
     entry.author.grade >= 3 &&
     entry.author.grade <= 8 &&
     Boolean(
@@ -52,6 +70,7 @@ export function isPublishedJournalEntry(entry: JournalEntry): boolean {
       (step) => step.title.trim() && step.description.trim()
     ) &&
     hasValidEvidence(entry) &&
+    hasValidSources(entry) &&
     hasText(entry.results) &&
     hasText(entry.limitations) &&
     getJournalDate(entry) !== null
@@ -86,6 +105,7 @@ export function formatJournalDate(
     month: "long",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   }).format(date);
 }
 
@@ -123,4 +143,33 @@ export function getJournalReadingTime(entry: JournalEntry): number {
     1,
     Math.ceil((evidenceWords + procedureWords + otherWords) / 220)
   );
+}
+
+export function toJournalSummary(entry: JournalEntry): JournalSummary {
+  const {
+    slug,
+    title,
+    category,
+    publishedAt,
+    author,
+    excerpt,
+    question,
+    coverImage,
+    coverAlt,
+    featured,
+  } = entry;
+
+  return {
+    slug,
+    title,
+    category,
+    publishedAt,
+    author,
+    excerpt,
+    question,
+    coverImage,
+    coverAlt,
+    featured,
+    readingTime: getJournalReadingTime(entry),
+  };
 }

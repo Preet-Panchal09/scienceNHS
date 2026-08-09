@@ -26,6 +26,9 @@ const report = [];
 
 for (const profile of profiles) {
   const context = await browser.newContext(profile.options);
+  await context.addInitScript(() => {
+    window.localStorage.setItem("snhs-newsletter-invitation-v1", "dismissed");
+  });
 
   for (const route of routes) {
     const page = await context.newPage();

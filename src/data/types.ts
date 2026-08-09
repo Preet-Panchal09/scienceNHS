@@ -171,6 +171,21 @@ export interface BlogPost {
   body: BlogBodyBlock[];
 }
 
+export interface BlogSummary
+  extends Pick<
+    BlogPost,
+    | "slug"
+    | "title"
+    | "category"
+    | "publishedAt"
+    | "author"
+    | "excerpt"
+    | "coverImage"
+    | "coverAlt"
+  > {
+  readingTime: number;
+}
+
 export type JournalCategory =
   | "Mini Investigations"
   | "Science Explained"
@@ -235,6 +250,23 @@ export interface JournalEntry {
   featured: boolean;
 }
 
+export interface JournalSummary
+  extends Pick<
+    JournalEntry,
+    | "slug"
+    | "title"
+    | "category"
+    | "publishedAt"
+    | "author"
+    | "excerpt"
+    | "question"
+    | "coverImage"
+    | "coverAlt"
+    | "featured"
+  > {
+  readingTime: number;
+}
+
 export type ShowcaseGroup = "Student" | "Alumni";
 
 export interface Showcase {
@@ -252,6 +284,12 @@ export interface Showcase {
   newsletterMonths?: string[];
 }
 
+export interface ClubSponsor {
+  name: string;
+  email: string;
+  location?: string;
+}
+
 export interface ClubInfo {
   name: string;
   shortName: string;
@@ -264,6 +302,7 @@ export interface ClubInfo {
   meetingTime: string;
   room: string;
   sponsor: string;
+  sponsors: ClubSponsor[];
   nationalBody: string;
   email: string;
   instagram: string;

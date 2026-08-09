@@ -1,0 +1,1192 @@
+{
+  "components.json": {
+    "mtime": 1782149702.073359,
+    "ast_hash": "fc5c9e9a7b93eeb2f7b4e1ce0959e4a6",
+    "semantic_hash": "fc5c9e9a7b93eeb2f7b4e1ce0959e4a6"
+  },
+  "eslint.config.mjs": {
+    "mtime": 1782148802.198381,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
+  },
+  "next.config.ts": {
+    "mtime": 1782151966.9622035,
+    "ast_hash": "177da090d51a38dda501023c7b45b814",
+    "semantic_hash": "177da090d51a38dda501023c7b45b814"
+  },
+  "package.json": {
+    "mtime": 1783278343.739776,
+    "ast_hash": "235dcaea30aac9f81c4daa7952ecb2b7",
+    "semantic_hash": ""
+  },
+  "postcss.config.mjs": {
+    "mtime": 1782148802.3009746,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "src/app/about/page.tsx": {
+    "mtime": 1783381613.3015373,
+    "ast_hash": "1cc679a0171c0e4874ff40175f974f3e",
+    "semantic_hash": ""
+  },
+  "src/app/donate/page.tsx": {
+    "mtime": 1782792600.8817277,
+    "ast_hash": "3c7c590b729327d2df4cb33f2d0477e2",
+    "semantic_hash": ""
+  },
+  "src/app/events/page.tsx": {
+    "mtime": 1783376639.2197726,
+    "ast_hash": "248743999d21ac7a9807719ef94551fd",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1783048407.302932,
+    "ast_hash": "137ab7f664a1899736a67d0368c8afb3",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1783379989.414473,
+    "ast_hash": "66a4b1f2b4dfd3e97786f6ccb68d8752",
+    "semantic_hash": ""
+  },
+  "src/components/footer.tsx": {
+    "mtime": 1783022316.8958342,
+    "ast_hash": "6fc0ef5e0ca4540fe208405a81d94cf7",
+    "semantic_hash": ""
+  },
+  "src/components/nav.tsx": {
+    "mtime": 1783022278.6705487,
+    "ast_hash": "0aece7d23d88b0413a99d085eddfee42",
+    "semantic_hash": ""
+  },
+  "src/lib/utils.ts": {
+    "mtime": 1782149755.2700982,
+    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
+    "semantic_hash": "5a6fd53fdcf2be529e9cc0b718fde352"
+  },
+  "tsconfig.json": {
+    "mtime": 1782148823.532628,
+    "ast_hash": "ee17fd1c97c735e9f3564e3f5251f125",
+    "semantic_hash": "ee17fd1c97c735e9f3564e3f5251f125"
+  },
+  "AGENTS.md": {
+    "mtime": 1782148950.0313983,
+    "ast_hash": "9e09241799026ac05be315a2f0b50055",
+    "semantic_hash": "9e09241799026ac05be315a2f0b50055"
+  },
+  "README.md": {
+    "mtime": 1782148802.12143,
+    "ast_hash": "f15aaa42d5d299d091b1171097ea56ad",
+    "semantic_hash": "f15aaa42d5d299d091b1171097ea56ad"
+  },
+  "public/file.svg": {
+    "mtime": 1782148802.3482914,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71"
+  },
+  "public/globe.svg": {
+    "mtime": 1782148802.3929906,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": "2aaafa6a49b6563925fe440891e32717"
+  },
+  "public/next.svg": {
+    "mtime": 1782148802.4496946,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": "8e061864f388b47f33a1c3780831193e"
+  },
+  "public/vercel.svg": {
+    "mtime": 1782148802.4994125,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": "c0af2f507b369b085b35ef4bbe3bcf1e"
+  },
+  "public/window.svg": {
+    "mtime": 1782148802.5428154,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": "a2760511c65806022ad20adf74370ff3"
+  },
+  "src/app/events/[id]/page.tsx": {
+    "mtime": 1783378725.0810888,
+    "ast_hash": "1cad7f49d64ec46a8777d37b0d30992d",
+    "semantic_hash": ""
+  },
+  "src/components/photo-carousel.tsx": {
+    "mtime": 1783219458.7151287,
+    "ast_hash": "7066810cd42576a2711e53907f730d1f",
+    "semantic_hash": ""
+  },
+  "HERMES.md": {
+    "mtime": 1783377451.854384,
+    "ast_hash": "e2343ada3d8d8523bc04e7b4b089a301",
+    "semantic_hash": ""
+  },
+  "public/snhs-logo.png": {
+    "mtime": 1782793677.7638774,
+    "ast_hash": "e7602cea2e17b6596073630c085a8c4b",
+    "semantic_hash": ""
+  },
+  "public/trojan-logo.png": {
+    "mtime": 1782792941.4398906,
+    "ast_hash": "9c459adfc43adb42f2e8a7c648aafa67",
+    "semantic_hash": ""
+  },
+  "C:\\c\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\events\\page.tsx": {
+    "mtime": 1783374593.2789023,
+    "ast_hash": "9422cb8c0087764da59a0233624766ba",
+    "semantic_hash": ""
+  },
+  "src/app/events/events-client.tsx": {
+    "mtime": 1783380675.3328311,
+    "ast_hash": "de85e6b397e5a35a168edb09fd19aabf",
+    "semantic_hash": ""
+  },
+  "public/photos/about-gallery/4.jpg": {
+    "mtime": 1783111092.5764768,
+    "ast_hash": "e0ca024d9f731acf85fcc941bee5dd85",
+    "semantic_hash": ""
+  },
+  "public/photos/about-gallery/IMG_2208.JPG": {
+    "mtime": 1783138569.7679577,
+    "ast_hash": "1e557ad2c132bd45fd1596cdbce20280",
+    "semantic_hash": ""
+  },
+  "public/photos/about-gallery/IMG_3830.JPG": {
+    "mtime": 1783138574.109718,
+    "ast_hash": "186ae1ae47fd3c804fa271c4115f8dcc",
+    "semantic_hash": ""
+  },
+  "public/photos/about-gallery/IMG_5566.JPG": {
+    "mtime": 1783138567.6764827,
+    "ast_hash": "a1733eaeb07cd2351470546af63b9b85",
+    "semantic_hash": ""
+  },
+  "public/photos/about-gallery/IMG_6890.JPG": {
+    "mtime": 1783138567.2322235,
+    "ast_hash": "2d4a425f2815b6ccf298f1e26ad42315",
+    "semantic_hash": ""
+  },
+  "public/photos/about-gallery/IMG_7017.JPG": {
+    "mtime": 1783138572.6485548,
+    "ast_hash": "296bc271e95d78ccefafc0fd658a34e8",
+    "semantic_hash": ""
+  },
+  "public/photos/about-gallery/main.jpg": {
+    "mtime": 1783111028.0510044,
+    "ast_hash": "abf0b0b69fd5486b73b7264ac8334e4e",
+    "semantic_hash": ""
+  },
+  "public/photos/home-gallery/2.jpg": {
+    "mtime": 1783110755.6355195,
+    "ast_hash": "747c664185c8a152e6b6e7f69e34f707",
+    "semantic_hash": ""
+  },
+  "public/photos/home-gallery/4.jpg": {
+    "mtime": 1783111092.5764768,
+    "ast_hash": "e0ca024d9f731acf85fcc941bee5dd85",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\.vscode\\settings.json": {
+    "mtime": 1784159991.381014,
+    "ast_hash": "c35c3ed0678d2b0bed686303a6fce7cd",
+    "semantic_hash": "c35c3ed0678d2b0bed686303a6fce7cd"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\components.json": {
+    "mtime": 1783464273.9026437,
+    "ast_hash": "42111952b0659c0f06694e3f60c4bc12",
+    "semantic_hash": "42111952b0659c0f06694e3f60c4bc12"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\eslint.config.mjs": {
+    "mtime": 1782148802.198381,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\next.config.ts": {
+    "mtime": 1784158903.0937617,
+    "ast_hash": "592c8616cadab53048d7afc0af843c86",
+    "semantic_hash": "592c8616cadab53048d7afc0af843c86"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\package.json": {
+    "mtime": 1786243268.9515083,
+    "ast_hash": "9a42ea78ea0f3841846a98e917f51190",
+    "semantic_hash": "9a42ea78ea0f3841846a98e917f51190"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\postcss.config.mjs": {
+    "mtime": 1782148802.3009746,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\scripts\\interaction-verify.mjs": {
+    "mtime": 1784158903.1277277,
+    "ast_hash": "7986f6aa1605f14da675c243264e1bd1",
+    "semantic_hash": "7986f6aa1605f14da675c243264e1bd1"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\scripts\\legal-verify.mjs": {
+    "mtime": 1785381118.7922533,
+    "ast_hash": "cf1fd7f2ce4b1a6f696d99e7a1acc767",
+    "semantic_hash": "cf1fd7f2ce4b1a6f696d99e7a1acc767"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\scripts\\performance-audit.mjs": {
+    "mtime": 1784158903.1287923,
+    "ast_hash": "41212c7262e05a8198949c90a0c5faf6",
+    "semantic_hash": "41212c7262e05a8198949c90a0c5faf6"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\about\\page.tsx": {
+    "mtime": 1786243118.7791219,
+    "ast_hash": "4f0f8ffc5ed35dc4888b63501c8bb2cf",
+    "semantic_hash": "4f0f8ffc5ed35dc4888b63501c8bb2cf"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\api\\cron\\monthly-newsletter\\route.ts": {
+    "mtime": 1786243133.009436,
+    "ast_hash": "6ccf4b0f94e32abe35db2c0966cedfa8",
+    "semantic_hash": "6ccf4b0f94e32abe35db2c0966cedfa8"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\api\\newsletter\\subscribe\\route.ts": {
+    "mtime": 1786243133.0108838,
+    "ast_hash": "265f43ad18a72edc93bd621f70ed3502",
+    "semantic_hash": "265f43ad18a72edc93bd621f70ed3502"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\blogs\\[slug]\\page.tsx": {
+    "mtime": 1785536804.2957666,
+    "ast_hash": "b3737fa63fca864a99936864d37bd9b5",
+    "semantic_hash": "b3737fa63fca864a99936864d37bd9b5"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\blogs\\blogs-client.tsx": {
+    "mtime": 1785895109.643584,
+    "ast_hash": "ec601f8196499e825c41559efc525092",
+    "semantic_hash": "ec601f8196499e825c41559efc525092"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\blogs\\page.tsx": {
+    "mtime": 1785536787.60838,
+    "ast_hash": "da1b7d06e69ab0f69407c4ba026cc0c5",
+    "semantic_hash": "da1b7d06e69ab0f69407c4ba026cc0c5"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\donate\\page.tsx": {
+    "mtime": 1786066441.9946864,
+    "ast_hash": "313c09e452feb20c8c8c4dd8c53d7747",
+    "semantic_hash": "313c09e452feb20c8c8c4dd8c53d7747"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\events\\[id]\\page.tsx": {
+    "mtime": 1785536770.9803724,
+    "ast_hash": "97c6de1eddf38b1e61e0e00aca1b0d1c",
+    "semantic_hash": "97c6de1eddf38b1e61e0e00aca1b0d1c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\events\\events-client.tsx": {
+    "mtime": 1785895109.6471226,
+    "ast_hash": "4bdcca1a858d88e9b26952aa32704d10",
+    "semantic_hash": "4bdcca1a858d88e9b26952aa32704d10"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\events\\page.tsx": {
+    "mtime": 1785536754.3001351,
+    "ast_hash": "23463e9a3e44e897dda30ad3f25f2e81",
+    "semantic_hash": "23463e9a3e44e897dda30ad3f25f2e81"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\journal\\[slug]\\page.tsx": {
+    "mtime": 1786243118.785837,
+    "ast_hash": "ff478ed5714265eb35ba94311ea7386e",
+    "semantic_hash": "ff478ed5714265eb35ba94311ea7386e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\journal\\journal-client.tsx": {
+    "mtime": 1786243118.7869942,
+    "ast_hash": "9ecd66af347f5ad5282df522bbf5f350",
+    "semantic_hash": "9ecd66af347f5ad5282df522bbf5f350"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\journal\\page.tsx": {
+    "mtime": 1786243118.7869942,
+    "ast_hash": "5d62d451f771825244da5763e2c2cd69",
+    "semantic_hash": "5d62d451f771825244da5763e2c2cd69"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\layout.tsx": {
+    "mtime": 1786243133.012324,
+    "ast_hash": "6de2d91ad4d506cf300a8d94125711e5",
+    "semantic_hash": "6de2d91ad4d506cf300a8d94125711e5"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\legal\\_components\\legal-document.tsx": {
+    "mtime": 1785380325.6189282,
+    "ast_hash": "062cabf477a15a1f3d7863fb83b4a3e8",
+    "semantic_hash": "062cabf477a15a1f3d7863fb83b4a3e8"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\legal\\accessibility\\page.tsx": {
+    "mtime": 1785536936.9092295,
+    "ast_hash": "2ad2a74d4c1af11122a6b2717a6b486b",
+    "semantic_hash": "2ad2a74d4c1af11122a6b2717a6b486b"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\legal\\layout.tsx": {
+    "mtime": 1785536903.502255,
+    "ast_hash": "f96212dec4e61acb6a97b6b9ffe395c9",
+    "semantic_hash": "f96212dec4e61acb6a97b6b9ffe395c9"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\legal\\page.tsx": {
+    "mtime": 1785380359.4175615,
+    "ast_hash": "d3e546aa5ba4ca867d3e4cff21d3e48e",
+    "semantic_hash": "d3e546aa5ba4ca867d3e4cff21d3e48e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\legal\\privacy\\page.tsx": {
+    "mtime": 1786243321.4474874,
+    "ast_hash": "9cc0b859bfb0062c481ef3534481ee1c",
+    "semantic_hash": "9cc0b859bfb0062c481ef3534481ee1c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\legal\\terms\\page.tsx": {
+    "mtime": 1786066442.0024402,
+    "ast_hash": "d6c82d38d7fda3e420687734659f5450",
+    "semantic_hash": "d6c82d38d7fda3e420687734659f5450"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\not-found.tsx": {
+    "mtime": 1785536920.2150183,
+    "ast_hash": "1cfd2170fd168a83b0ad5131bbc382fc",
+    "semantic_hash": "1cfd2170fd168a83b0ad5131bbc382fc"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\page.tsx": {
+    "mtime": 1786243118.7949674,
+    "ast_hash": "68d59045431a5313f5b20255d4b10c2c",
+    "semantic_hash": "68d59045431a5313f5b20255d4b10c2c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\robots.ts": {
+    "mtime": 1785374995.7337973,
+    "ast_hash": "8b6c17268f56346107013d206b81246f",
+    "semantic_hash": "8b6c17268f56346107013d206b81246f"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\showcases\\page.tsx": {
+    "mtime": 1785895109.6511903,
+    "ast_hash": "7671e482c4e3d06fd2607c4cce1d3dac",
+    "semantic_hash": "7671e482c4e3d06fd2607c4cce1d3dac"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\app\\sitemap.ts": {
+    "mtime": 1786243118.797151,
+    "ast_hash": "4a7076bca0cb6ac36332f1529b70347d",
+    "semantic_hash": "4a7076bca0cb6ac36332f1529b70347d"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\bento-gallery-client.tsx": {
+    "mtime": 1784158903.1362069,
+    "ast_hash": "13d7ef0766b62c1856a4caee973b7e20",
+    "semantic_hash": "13d7ef0766b62c1856a4caee973b7e20"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\blog-detail.tsx": {
+    "mtime": 1785895109.657188,
+    "ast_hash": "b4c551b3ba12afadb596c0d16068d832",
+    "semantic_hash": "b4c551b3ba12afadb596c0d16068d832"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\event-detail.tsx": {
+    "mtime": 1784158903.1362069,
+    "ast_hash": "1183a03d45880582ff390c4bd0f3cee4",
+    "semantic_hash": "1183a03d45880582ff390c4bd0f3cee4"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\footer.tsx": {
+    "mtime": 1786243133.015852,
+    "ast_hash": "fc9d5b2c27ab9d3cd630b4969a5d3ead",
+    "semantic_hash": "fc9d5b2c27ab9d3cd630b4969a5d3ead"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\home-gallery-section.tsx": {
+    "mtime": 1785536525.2737484,
+    "ast_hash": "70014756758fba6adf51a81311522447",
+    "semantic_hash": "70014756758fba6adf51a81311522447"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\image-with-skeleton.tsx": {
+    "mtime": 1785441934.0965884,
+    "ast_hash": "0efb7483785801367dec4ed64b0e49b8",
+    "semantic_hash": "0efb7483785801367dec4ed64b0e49b8"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\journal-entry-detail.tsx": {
+    "mtime": 1786243118.7997823,
+    "ast_hash": "e88b03c31b6a57c87c1b1124b001bc02",
+    "semantic_hash": "e88b03c31b6a57c87c1b1124b001bc02"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\journal-submission-cta.tsx": {
+    "mtime": 1786243118.8015325,
+    "ast_hash": "879893447b8cfb8a82b588c6cd1ba4cf",
+    "semantic_hash": "879893447b8cfb8a82b588c6cd1ba4cf"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\nav.tsx": {
+    "mtime": 1786243118.8023067,
+    "ast_hash": "3e3b031f84796e04108203ea34237746",
+    "semantic_hash": "3e3b031f84796e04108203ea34237746"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\newsletter-signup.tsx": {
+    "mtime": 1786243133.01685,
+    "ast_hash": "6b4aba7a964fe56c9f2852470d955d58",
+    "semantic_hash": "6b4aba7a964fe56c9f2852470d955d58"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\photo-carousel.tsx": {
+    "mtime": 1784158903.1432087,
+    "ast_hash": "20e968c9bc323fd9d8f0bd3c6cd59b68",
+    "semantic_hash": "20e968c9bc323fd9d8f0bd3c6cd59b68"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\scroll-reveal.tsx": {
+    "mtime": 1784158903.1436894,
+    "ast_hash": "496959093567cbe06ad8b8857b4704f2",
+    "semantic_hash": "496959093567cbe06ad8b8857b4704f2"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\ui\\bento-grid.tsx": {
+    "mtime": 1783918249.3889518,
+    "ast_hash": "fa7b833145609fc615dd10b12de4a942",
+    "semantic_hash": "fa7b833145609fc615dd10b12de4a942"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\components\\ui\\carousel-card.tsx": {
+    "mtime": 1784158903.1436894,
+    "ast_hash": "938c1cd3d1cf4f689ee8717c9f5f805c",
+    "semantic_hash": "938c1cd3d1cf4f689ee8717c9f5f805c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\config\\site.ts": {
+    "mtime": 1786243118.8043191,
+    "ast_hash": "3ee666704803531e3e73db2bc8d38d78",
+    "semantic_hash": "3ee666704803531e3e73db2bc8d38d78"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\data\\journal.ts": {
+    "mtime": 1786243118.8063326,
+    "ast_hash": "3799571607bbcaa4cbb12eeaaf9babda",
+    "semantic_hash": "3799571607bbcaa4cbb12eeaaf9babda"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\data\\types.ts": {
+    "mtime": 1786243133.0178444,
+    "ast_hash": "185542dd91a3d9739323f1f46e9179e3",
+    "semantic_hash": "185542dd91a3d9739323f1f46e9179e3"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\blogs.ts": {
+    "mtime": 1785895109.684865,
+    "ast_hash": "b3cb4b48dd1fdc88aceb21a9defd9297",
+    "semantic_hash": "b3cb4b48dd1fdc88aceb21a9defd9297"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\content.ts": {
+    "mtime": 1786243118.809589,
+    "ast_hash": "256798a169e14c273ff82b5bb0fe384e",
+    "semantic_hash": "256798a169e14c273ff82b5bb0fe384e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\events.test.ts": {
+    "mtime": 1786243118.809589,
+    "ast_hash": "d16ca2b5acbd753db899d26f69b205f8",
+    "semantic_hash": "d16ca2b5acbd753db899d26f69b205f8"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\events.ts": {
+    "mtime": 1786243118.812731,
+    "ast_hash": "042b9077d176ec0da568281cb739fba2",
+    "semantic_hash": "042b9077d176ec0da568281cb739fba2"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\journal.test.ts": {
+    "mtime": 1786243118.8138132,
+    "ast_hash": "d6ca836586a43e071d8176f3bda2bd02",
+    "semantic_hash": "d6ca836586a43e071d8176f3bda2bd02"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\journal.ts": {
+    "mtime": 1786243118.816015,
+    "ast_hash": "a9e5cfef29a1144f606eab3a4fc071a0",
+    "semantic_hash": "a9e5cfef29a1144f606eab3a4fc071a0"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\newsletter.test.ts": {
+    "mtime": 1786243133.0197814,
+    "ast_hash": "07f4863e3dbb76944d0436f472d68bfa",
+    "semantic_hash": "07f4863e3dbb76944d0436f472d68bfa"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\newsletter.ts": {
+    "mtime": 1786243133.0208623,
+    "ast_hash": "dc968763e2e1db209177a038e6e34085",
+    "semantic_hash": "dc968763e2e1db209177a038e6e34085"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\resend-marketing.test.ts": {
+    "mtime": 1786243133.0218997,
+    "ast_hash": "423a842049c935cf978d02c7548c5ea0",
+    "semantic_hash": "423a842049c935cf978d02c7548c5ea0"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\resend-marketing.ts": {
+    "mtime": 1786243133.0229077,
+    "ast_hash": "6e85e39aedce48acb01dbb66b1a06ca9",
+    "semantic_hash": "6e85e39aedce48acb01dbb66b1a06ca9"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\site.ts": {
+    "mtime": 1786243118.8175378,
+    "ast_hash": "e94bf3b82c1e94412c08b79d33c41350",
+    "semantic_hash": "e94bf3b82c1e94412c08b79d33c41350"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\supabase\\server.ts": {
+    "mtime": 1786243377.0872614,
+    "ast_hash": "f9729b06d9c68be4139b19374f3f0265",
+    "semantic_hash": "f9729b06d9c68be4139b19374f3f0265"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\src\\lib\\utils.ts": {
+    "mtime": 1782149755.2700982,
+    "ast_hash": "5a6fd53fdcf2be529e9cc0b718fde352",
+    "semantic_hash": "5a6fd53fdcf2be529e9cc0b718fde352"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\supabase\\migrations\\202607310001_content.sql": {
+    "mtime": 1785536289.4354858,
+    "ast_hash": "b61e404c06be58c3df8c2d3185138f2f",
+    "semantic_hash": "b61e404c06be58c3df8c2d3185138f2f"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\supabase\\migrations\\202608010002_journal.sql": {
+    "mtime": 1786243118.8195536,
+    "ast_hash": "f4321cbbce6d16f75691ab4418ced850",
+    "semantic_hash": "f4321cbbce6d16f75691ab4418ced850"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\tsconfig.json": {
+    "mtime": 1783914434.0865476,
+    "ast_hash": "2475a2038f696d58a4659a5c89a49d76",
+    "semantic_hash": "2475a2038f696d58a4659a5c89a49d76"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\vercel.json": {
+    "mtime": 1786243133.0259223,
+    "ast_hash": "87406fa1a3178ebc46db67cfc5c77b8e",
+    "semantic_hash": "87406fa1a3178ebc46db67cfc5c77b8e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\AGENTS.md": {
+    "mtime": 1783824888.5090995,
+    "ast_hash": "df3345af1ec633102ac69298b04863b5",
+    "semantic_hash": "df3345af1ec633102ac69298b04863b5"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\HERMES.md": {
+    "mtime": 1783824399.340907,
+    "ast_hash": "21c00d1ba81ecd159ce90afee4af33ac",
+    "semantic_hash": "21c00d1ba81ecd159ce90afee4af33ac"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\LEGAL_REVIEW_CHECKLIST.md": {
+    "mtime": 1786066441.96723,
+    "ast_hash": "53990e149dbe6d30e5bcb76edf6a309a",
+    "semantic_hash": "53990e149dbe6d30e5bcb76edf6a309a"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\PROJECT_BRIEF.md": {
+    "mtime": 1783910671.1289096,
+    "ast_hash": "989752d1fe53063335a7d36b9a8b6e03",
+    "semantic_hash": "989752d1fe53063335a7d36b9a8b6e03"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\README.md": {
+    "mtime": 1786243423.4008777,
+    "ast_hash": "c460487132321a390fe33c4b8928cbed",
+    "semantic_hash": "c460487132321a390fe33c4b8928cbed"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\SUPABASE_SETUP.md": {
+    "mtime": 1786243241.805353,
+    "ast_hash": "d504b3c10032028bb0e40b29515fab02",
+    "semantic_hash": "d504b3c10032028bb0e40b29515fab02"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\graphify-out\\memory\\query_20260809_030109_when_i_try_to_sign_up_for_the_newsletter__it_says.md": {
+    "mtime": 1786244469.673151,
+    "ast_hash": "97ade9b1f7602ada94ff40330dcef785",
+    "semantic_hash": "97ade9b1f7602ada94ff40330dcef785"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\file.svg": {
+    "mtime": 1782148802.3482914,
+    "ast_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71",
+    "semantic_hash": "d09f95206c3fa0bb9bd9fefabfd0ea71"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\globe.svg": {
+    "mtime": 1782148802.3929906,
+    "ast_hash": "2aaafa6a49b6563925fe440891e32717",
+    "semantic_hash": "2aaafa6a49b6563925fe440891e32717"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\next.svg": {
+    "mtime": 1782148802.4496946,
+    "ast_hash": "8e061864f388b47f33a1c3780831193e",
+    "semantic_hash": "8e061864f388b47f33a1c3780831193e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\2.jpg": {
+    "mtime": 1783110755.6355195,
+    "ast_hash": "747c664185c8a152e6b6e7f69e34f707",
+    "semantic_hash": "747c664185c8a152e6b6e7f69e34f707"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\4.jpg": {
+    "mtime": 1783111092.5764768,
+    "ast_hash": "e0ca024d9f731acf85fcc941bee5dd85",
+    "semantic_hash": "e0ca024d9f731acf85fcc941bee5dd85"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\IMG_2208.JPG": {
+    "mtime": 1783138569.7679577,
+    "ast_hash": "1e557ad2c132bd45fd1596cdbce20280",
+    "semantic_hash": "1e557ad2c132bd45fd1596cdbce20280"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\IMG_3830.JPG": {
+    "mtime": 1783138574.109718,
+    "ast_hash": "186ae1ae47fd3c804fa271c4115f8dcc",
+    "semantic_hash": "186ae1ae47fd3c804fa271c4115f8dcc"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\IMG_5566.JPG": {
+    "mtime": 1783138567.6764827,
+    "ast_hash": "a1733eaeb07cd2351470546af63b9b85",
+    "semantic_hash": "a1733eaeb07cd2351470546af63b9b85"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\IMG_6890.JPG": {
+    "mtime": 1783138567.2322235,
+    "ast_hash": "2d4a425f2815b6ccf298f1e26ad42315",
+    "semantic_hash": "2d4a425f2815b6ccf298f1e26ad42315"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\IMG_7017.JPG": {
+    "mtime": 1783138572.6485548,
+    "ast_hash": "296bc271e95d78ccefafc0fd658a34e8",
+    "semantic_hash": "296bc271e95d78ccefafc0fd658a34e8"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\about-gallery\\main.jpg": {
+    "mtime": 1783111028.0510044,
+    "ast_hash": "abf0b0b69fd5486b73b7264ac8334e4e",
+    "semantic_hash": "abf0b0b69fd5486b73b7264ac8334e4e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Cleaning-25-26\\2.jpg": {
+    "mtime": 1783109236.8925788,
+    "ast_hash": "9d2ea7166e2d58dfcfefe188a1b91653",
+    "semantic_hash": "9d2ea7166e2d58dfcfefe188a1b91653"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Cleaning-25-26\\4.jpg": {
+    "mtime": 1783826089.686035,
+    "ast_hash": "c8a373797a51371efed2275967d5fe0f",
+    "semantic_hash": "c8a373797a51371efed2275967d5fe0f"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Cleaning-25-26\\IMG_7038.JPG": {
+    "mtime": 1783215080.1375976,
+    "ast_hash": "b6d0bcea4efb315bde7d717a0535d9bc",
+    "semantic_hash": "b6d0bcea4efb315bde7d717a0535d9bc"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Cleaning-25-26\\main.jpg": {
+    "mtime": 1783826089.6934433,
+    "ast_hash": "351579c47430872eacaa7c12226f04b1",
+    "semantic_hash": "351579c47430872eacaa7c12226f04b1"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Planting-24-25\\1.jpg": {
+    "mtime": 1783111095.8607614,
+    "ast_hash": "7a58666895be2df4a70b20f5a3b6b9ae",
+    "semantic_hash": "7a58666895be2df4a70b20f5a3b6b9ae"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Planting-24-25\\2.jpg": {
+    "mtime": 1783111104.485641,
+    "ast_hash": "45584f364534a8f985cce0467feb3e69",
+    "semantic_hash": "45584f364534a8f985cce0467feb3e69"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Planting-24-25\\3.jpg": {
+    "mtime": 1783111106.8278644,
+    "ast_hash": "a3059ebe1a28be08cd714262425ab3b9",
+    "semantic_hash": "a3059ebe1a28be08cd714262425ab3b9"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Planting-24-25\\4.jpg": {
+    "mtime": 1783111092.5764768,
+    "ast_hash": "e0ca024d9f731acf85fcc941bee5dd85",
+    "semantic_hash": "e0ca024d9f731acf85fcc941bee5dd85"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Earth_Day_Planting-24-25\\main.jpg": {
+    "mtime": 1783216965.305694,
+    "ast_hash": "89242ed3aa8885bb9302b75174ee1d4e",
+    "semantic_hash": "89242ed3aa8885bb9302b75174ee1d4e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\10.jpg": {
+    "mtime": 1783110805.6606054,
+    "ast_hash": "82c0344a2902f90e78e92b53bec73588",
+    "semantic_hash": "82c0344a2902f90e78e92b53bec73588"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\11.jpg": {
+    "mtime": 1783110778.1978698,
+    "ast_hash": "39385b83aa10a1bafc3b3c78063b9b56",
+    "semantic_hash": "39385b83aa10a1bafc3b3c78063b9b56"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\3.jpg": {
+    "mtime": 1783111380.255144,
+    "ast_hash": "12562f944051061592ed5d0ff324be61",
+    "semantic_hash": "12562f944051061592ed5d0ff324be61"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\Egg_Drop-24-25123.jpg": {
+    "mtime": 1784158903.0937617,
+    "ast_hash": "ad25e0455512f59e6174be60db69199b",
+    "semantic_hash": "ad25e0455512f59e6174be60db69199b"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_6883.JPG": {
+    "mtime": 1783138566.9558768,
+    "ast_hash": "cb45b0a143ca29a6c21418c09c62b42e",
+    "semantic_hash": "cb45b0a143ca29a6c21418c09c62b42e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_6902.JPG": {
+    "mtime": 1783138571.0426838,
+    "ast_hash": "b7ecaad5d3aac75f084434c1be6b7c75",
+    "semantic_hash": "b7ecaad5d3aac75f084434c1be6b7c75"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_6963.JPG": {
+    "mtime": 1783138572.9024649,
+    "ast_hash": "0b5cd4e75f432d3171a691c8d6a9091b",
+    "semantic_hash": "0b5cd4e75f432d3171a691c8d6a9091b"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_6965.JPG": {
+    "mtime": 1783138573.0455108,
+    "ast_hash": "31872e47e59723bfce3f6b64db4698f6",
+    "semantic_hash": "31872e47e59723bfce3f6b64db4698f6"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_6967.JPG": {
+    "mtime": 1783138572.8185036,
+    "ast_hash": "1a58d3e9b0440aa97d9b2d9cad303b62",
+    "semantic_hash": "1a58d3e9b0440aa97d9b2d9cad303b62"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_6969.JPG": {
+    "mtime": 1783138573.3485415,
+    "ast_hash": "35d7c360daa0106a20ba7f6af969ce8a",
+    "semantic_hash": "35d7c360daa0106a20ba7f6af969ce8a"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_6973.JPG": {
+    "mtime": 1783138573.0139563,
+    "ast_hash": "3580f816b253eb0c498201c972d53c72",
+    "semantic_hash": "3580f816b253eb0c498201c972d53c72"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-24-25\\IMG_7027.JPG": {
+    "mtime": 1783138572.8707776,
+    "ast_hash": "8bac28adc53c6447740e07875e72054c",
+    "semantic_hash": "8bac28adc53c6447740e07875e72054c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\4.jpg": {
+    "mtime": 1783110784.8550181,
+    "ast_hash": "c92d1fd9a446922f6f5c1af08faad219",
+    "semantic_hash": "c92d1fd9a446922f6f5c1af08faad219"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\5.jpg": {
+    "mtime": 1783110786.7668846,
+    "ast_hash": "6b825107212ec938f79915734320274b",
+    "semantic_hash": "6b825107212ec938f79915734320274b"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\7.jpg": {
+    "mtime": 1783110793.9461007,
+    "ast_hash": "50619660e037ac3c259da65bc10c2316",
+    "semantic_hash": "50619660e037ac3c259da65bc10c2316"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\8.jpg": {
+    "mtime": 1783110796.4254024,
+    "ast_hash": "ca03561dc5a8cc894c8ae045255adce7",
+    "semantic_hash": "ca03561dc5a8cc894c8ae045255adce7"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\9.jpg": {
+    "mtime": 1783110802.3558967,
+    "ast_hash": "d0700f279dc813734c7324f0767ff3a0",
+    "semantic_hash": "d0700f279dc813734c7324f0767ff3a0"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\IMG_6878.JPG": {
+    "mtime": 1783138567.438501,
+    "ast_hash": "ebc77630102f086732d4d90ebe16866c",
+    "semantic_hash": "ebc77630102f086732d4d90ebe16866c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\IMG_6890.JPG": {
+    "mtime": 1783138567.2322235,
+    "ast_hash": "2d4a425f2815b6ccf298f1e26ad42315",
+    "semantic_hash": "2d4a425f2815b6ccf298f1e26ad42315"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\IMG_6971.JPG": {
+    "mtime": 1783138573.2032835,
+    "ast_hash": "dc3d7683280aa681fe70649636014b42",
+    "semantic_hash": "dc3d7683280aa681fe70649636014b42"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\IMG_6994.JPG": {
+    "mtime": 1783138572.918498,
+    "ast_hash": "1cfd5c5f276f5a761fa68305fbdadd79",
+    "semantic_hash": "1cfd5c5f276f5a761fa68305fbdadd79"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Egg_Drop-25-26\\main.jpg": {
+    "mtime": 1784158903.101508,
+    "ast_hash": "898a59b7bfaea69b5a9fce0ef119c1c4",
+    "semantic_hash": "898a59b7bfaea69b5a9fce0ef119c1c4"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\11.jpg": {
+    "mtime": 1783110663.2388263,
+    "ast_hash": "4a314616783b02cca3ff1a1880dabcbf",
+    "semantic_hash": "4a314616783b02cca3ff1a1880dabcbf"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\12.jpg": {
+    "mtime": 1783111745.670423,
+    "ast_hash": "993036f1f5066d68df4824b7643e0b05",
+    "semantic_hash": "993036f1f5066d68df4824b7643e0b05"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\13.jpg": {
+    "mtime": 1783826089.705951,
+    "ast_hash": "ca6abe5633e0dac58f7cce0b7bbf6d7e",
+    "semantic_hash": "ca6abe5633e0dac58f7cce0b7bbf6d7e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\2.jpg": {
+    "mtime": 1783111054.5508423,
+    "ast_hash": "d5f066b7cb49e26d0fb9c2cf64e9e4a2",
+    "semantic_hash": "d5f066b7cb49e26d0fb9c2cf64e9e4a2"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\3.jpg": {
+    "mtime": 1783111174.5561652,
+    "ast_hash": "7552dfba0a5aa0359a9f08facbf62cc0",
+    "semantic_hash": "7552dfba0a5aa0359a9f08facbf62cc0"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\5.jpg": {
+    "mtime": 1783111184.480618,
+    "ast_hash": "6e4a0e21859f3dd18b2c0247fb751682",
+    "semantic_hash": "6e4a0e21859f3dd18b2c0247fb751682"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\6.jpg": {
+    "mtime": 1783111231.3562894,
+    "ast_hash": "39f9bdff98f8c6f31724934d7acab482",
+    "semantic_hash": "39f9bdff98f8c6f31724934d7acab482"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\7.jpg": {
+    "mtime": 1783111241.6727433,
+    "ast_hash": "504010d94829c99dc5bf09a6b37368b3",
+    "semantic_hash": "504010d94829c99dc5bf09a6b37368b3"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\8.jpg": {
+    "mtime": 1783111257.1702569,
+    "ast_hash": "584786fe37ae27242511e0ff6ba8fd75",
+    "semantic_hash": "584786fe37ae27242511e0ff6ba8fd75"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\9.jpg": {
+    "mtime": 1783111270.5624897,
+    "ast_hash": "4229b7a36bef38bf028778dfee6e3a75",
+    "semantic_hash": "4229b7a36bef38bf028778dfee6e3a75"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5508.JPG": {
+    "mtime": 1783138569.29646,
+    "ast_hash": "4c2534dc01c94662eb1afc4f766683a6",
+    "semantic_hash": "4c2534dc01c94662eb1afc4f766683a6"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5509.JPG": {
+    "mtime": 1783138572.0766673,
+    "ast_hash": "de4e8529389e48a9c59a87f90b36bcfe",
+    "semantic_hash": "de4e8529389e48a9c59a87f90b36bcfe"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5510.JPG": {
+    "mtime": 1783138569.6618435,
+    "ast_hash": "0d6cc1f44051060fbd8748bb67a65453",
+    "semantic_hash": "0d6cc1f44051060fbd8748bb67a65453"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5511.JPG": {
+    "mtime": 1783138570.215946,
+    "ast_hash": "cc0583b274d80184c11a20a2ac221143",
+    "semantic_hash": "cc0583b274d80184c11a20a2ac221143"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5530.JPG": {
+    "mtime": 1783138571.1425917,
+    "ast_hash": "2ec39513819600cbc71b61a0cfde1df2",
+    "semantic_hash": "2ec39513819600cbc71b61a0cfde1df2"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5536.JPG": {
+    "mtime": 1783138568.5369747,
+    "ast_hash": "e9fc6d30602fa67524689367b9735292",
+    "semantic_hash": "e9fc6d30602fa67524689367b9735292"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5559.JPG": {
+    "mtime": 1783138572.1104107,
+    "ast_hash": "a6eb45b0d7723b9145bcfbc75022841b",
+    "semantic_hash": "a6eb45b0d7723b9145bcfbc75022841b"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\IMG_5560.JPG": {
+    "mtime": 1783138568.263878,
+    "ast_hash": "a1b5d0d7a50afcc9e4d0f38dabb05708",
+    "semantic_hash": "a1b5d0d7a50afcc9e4d0f38dabb05708"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-24-25\\main.jpg": {
+    "mtime": 1783826089.7124865,
+    "ast_hash": "dbfb55012bdb99026714a420fd2fd793",
+    "semantic_hash": "dbfb55012bdb99026714a420fd2fd793"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\1.jpg": {
+    "mtime": 1783109198.457906,
+    "ast_hash": "c7c1c11fdb784b44001544c2633ede51",
+    "semantic_hash": "c7c1c11fdb784b44001544c2633ede51"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\IMG_5512.JPG": {
+    "mtime": 1783138570.9178424,
+    "ast_hash": "d15eb8d03f3add38538c011c6deea631",
+    "semantic_hash": "d15eb8d03f3add38538c011c6deea631"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\IMG_5516.JPG": {
+    "mtime": 1783138570.9873464,
+    "ast_hash": "a67b374e378b896aa73657df5d85f629",
+    "semantic_hash": "a67b374e378b896aa73657df5d85f629"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\IMG_5534.JPG": {
+    "mtime": 1783138570.5662003,
+    "ast_hash": "69b899085e74633dd2ef475e0a98bbb8",
+    "semantic_hash": "69b899085e74633dd2ef475e0a98bbb8"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\IMG_5536.JPG": {
+    "mtime": 1783138568.5369747,
+    "ast_hash": "e9fc6d30602fa67524689367b9735292",
+    "semantic_hash": "e9fc6d30602fa67524689367b9735292"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\IMG_5539.JPG": {
+    "mtime": 1783138570.0893192,
+    "ast_hash": "97cfed5eac977d63d79ca299ea0570a6",
+    "semantic_hash": "97cfed5eac977d63d79ca299ea0570a6"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\IMG_5565.JPG": {
+    "mtime": 1783138568.8669517,
+    "ast_hash": "cf4d4d7516e6cd1573ca3d48e65146e5",
+    "semantic_hash": "cf4d4d7516e6cd1573ca3d48e65146e5"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\IMG_5566.JPG": {
+    "mtime": 1783138567.6764827,
+    "ast_hash": "a1733eaeb07cd2351470546af63b9b85",
+    "semantic_hash": "a1733eaeb07cd2351470546af63b9b85"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Elementary_Night-25-26\\main.jpg": {
+    "mtime": 1783826089.7183776,
+    "ast_hash": "35c263398732e942f40958a82ad7c922",
+    "semantic_hash": "35c263398732e942f40958a82ad7c922"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\2.jpg": {
+    "mtime": 1783110755.6355195,
+    "ast_hash": "747c664185c8a152e6b6e7f69e34f707",
+    "semantic_hash": "747c664185c8a152e6b6e7f69e34f707"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\3.jpg": {
+    "mtime": 1783110741.9065585,
+    "ast_hash": "dd634330b79673e502273d6b55075565",
+    "semantic_hash": "dd634330b79673e502273d6b55075565"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\4.jpg": {
+    "mtime": 1783110751.352245,
+    "ast_hash": "a060b388d862687d7ddcaf049ffc36d3",
+    "semantic_hash": "a060b388d862687d7ddcaf049ffc36d3"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\67.JPG": {
+    "mtime": 1783217663.034319,
+    "ast_hash": "a93480bc54aef3b5189f3b33652787f6",
+    "semantic_hash": "a93480bc54aef3b5189f3b33652787f6"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2134.JPG": {
+    "mtime": 1783138572.2514305,
+    "ast_hash": "56d5c8db1b70878ef940c9a906b86e9f",
+    "semantic_hash": "56d5c8db1b70878ef940c9a906b86e9f"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2141.JPG": {
+    "mtime": 1783138572.2835402,
+    "ast_hash": "c78c6333583e138da2ec35f12994c145",
+    "semantic_hash": "c78c6333583e138da2ec35f12994c145"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2166.JPG": {
+    "mtime": 1783138569.2644186,
+    "ast_hash": "508e057c9a6e1711bac150d1d1113b46",
+    "semantic_hash": "508e057c9a6e1711bac150d1d1113b46"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2172.JPG": {
+    "mtime": 1783138569.4241562,
+    "ast_hash": "7f4ec1db68081acda7f950439ca03800",
+    "semantic_hash": "7f4ec1db68081acda7f950439ca03800"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2208.JPG": {
+    "mtime": 1783138569.7679577,
+    "ast_hash": "1e557ad2c132bd45fd1596cdbce20280",
+    "semantic_hash": "1e557ad2c132bd45fd1596cdbce20280"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2210(1).JPG": {
+    "mtime": 1783138576.0852213,
+    "ast_hash": "5e9442cfe1b25da5976a5c6f7ae0ae61",
+    "semantic_hash": "5e9442cfe1b25da5976a5c6f7ae0ae61"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2213.JPG": {
+    "mtime": 1783138576.4424586,
+    "ast_hash": "e768fc5ef01179c72ea8ac3aff6a755c",
+    "semantic_hash": "e768fc5ef01179c72ea8ac3aff6a755c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2215.JPG": {
+    "mtime": 1783138576.3706186,
+    "ast_hash": "d6d1d6d1d30e2edfdd317e1154397f4a",
+    "semantic_hash": "d6d1d6d1d30e2edfdd317e1154397f4a"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2218.JPG": {
+    "mtime": 1783138575.9060848,
+    "ast_hash": "cc6ad8e9504a4f7237791986df033964",
+    "semantic_hash": "cc6ad8e9504a4f7237791986df033964"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2226.JPG": {
+    "mtime": 1783138575.720754,
+    "ast_hash": "65a0145b21da6fd0bf754341d8f69b0e",
+    "semantic_hash": "65a0145b21da6fd0bf754341d8f69b0e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2245.JPG": {
+    "mtime": 1783138575.0503237,
+    "ast_hash": "930556b6e6c29ee70ca183be7942481f",
+    "semantic_hash": "930556b6e6c29ee70ca183be7942481f"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\IMG_2256.JPG": {
+    "mtime": 1783138574.6187968,
+    "ast_hash": "55190a3668696bf652b4d3307feb153d",
+    "semantic_hash": "55190a3668696bf652b4d3307feb153d"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Fall_Fest_Table-25-26\\main.JPG": {
+    "mtime": 1783217798.65122,
+    "ast_hash": "ad37fb9bb28ba0ba22a049ea9444a1ea",
+    "semantic_hash": "ad37fb9bb28ba0ba22a049ea9444a1ea"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\IceCream_Day-24-25\\main.jpg": {
+    "mtime": 1783111028.0510044,
+    "ast_hash": "abf0b0b69fd5486b73b7264ac8334e4e",
+    "semantic_hash": "abf0b0b69fd5486b73b7264ac8334e4e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\1.jpg": {
+    "mtime": 1783826089.727867,
+    "ast_hash": "9883ebd79b51bacb1f9c6594810a07b3",
+    "semantic_hash": "9883ebd79b51bacb1f9c6594810a07b3"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3792.JPG": {
+    "mtime": 1783138574.9646666,
+    "ast_hash": "bf50ddef4fc0273024ca1d4d9880eba0",
+    "semantic_hash": "bf50ddef4fc0273024ca1d4d9880eba0"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3799.JPG": {
+    "mtime": 1783138574.4441102,
+    "ast_hash": "451732ef2f7d7ac1564bd7b44ec94c09",
+    "semantic_hash": "451732ef2f7d7ac1564bd7b44ec94c09"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3802.JPG": {
+    "mtime": 1783138574.1729193,
+    "ast_hash": "32c94d6e2bcbc8566f74e9ee0c560dfd",
+    "semantic_hash": "32c94d6e2bcbc8566f74e9ee0c560dfd"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3809.JPG": {
+    "mtime": 1783138574.0083928,
+    "ast_hash": "5ff9c151cb74867a63dc2190c9e9b86a",
+    "semantic_hash": "5ff9c151cb74867a63dc2190c9e9b86a"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3812.JPG": {
+    "mtime": 1783138573.7281835,
+    "ast_hash": "bb340415d1367fc9a950706283a24b05",
+    "semantic_hash": "bb340415d1367fc9a950706283a24b05"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3813.JPG": {
+    "mtime": 1783138573.6960387,
+    "ast_hash": "7225e4ca91f0e4bae35424f97e5fc1a1",
+    "semantic_hash": "7225e4ca91f0e4bae35424f97e5fc1a1"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3823.JPG": {
+    "mtime": 1783138573.1714756,
+    "ast_hash": "0c5a35e5d5f129e9a67eff45d6f49d66",
+    "semantic_hash": "0c5a35e5d5f129e9a67eff45d6f49d66"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3825.JPG": {
+    "mtime": 1783138573.892641,
+    "ast_hash": "e5b4b7f9e823f50e841ea017a62277c6",
+    "semantic_hash": "e5b4b7f9e823f50e841ea017a62277c6"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3828.JPG": {
+    "mtime": 1783138573.5219114,
+    "ast_hash": "a5421cc9cef1d544ac10e62ae214d95b",
+    "semantic_hash": "a5421cc9cef1d544ac10e62ae214d95b"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\IMG_3830.JPG": {
+    "mtime": 1783138574.109718,
+    "ast_hash": "186ae1ae47fd3c804fa271c4115f8dcc",
+    "semantic_hash": "186ae1ae47fd3c804fa271c4115f8dcc"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Morning_Meetings-Graham-Cracker-Houses-25-26\\main.jpg": {
+    "mtime": 1783826089.7377355,
+    "ast_hash": "3a27e6a95ee94784e7d5e53ebfd4403d",
+    "semantic_hash": "3a27e6a95ee94784e7d5e53ebfd4403d"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Speaker_Panel-24-25\\1.jpg": {
+    "mtime": 1783109230.2987552,
+    "ast_hash": "b5adaf20fa62c8fac22c41fcb79f94fa",
+    "semantic_hash": "b5adaf20fa62c8fac22c41fcb79f94fa"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Speaker_Panel-24-25\\2.jpg": {
+    "mtime": 1783111310.0216403,
+    "ast_hash": "851ccfb61a20758865514c283e9431fa",
+    "semantic_hash": "851ccfb61a20758865514c283e9431fa"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Speaker_Panel-24-25\\3.jpg": {
+    "mtime": 1783111315.9753509,
+    "ast_hash": "d2f5abcac9f42aec03c22868289e892c",
+    "semantic_hash": "d2f5abcac9f42aec03c22868289e892c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Speaker_Panel-24-25\\4.jpg": {
+    "mtime": 1783111318.1026928,
+    "ast_hash": "379e36bbfe58891b7d0afacabfaee83d",
+    "semantic_hash": "379e36bbfe58891b7d0afacabfaee83d"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Speaker_Panel-24-25\\5.jpg": {
+    "mtime": 1783111322.417952,
+    "ast_hash": "03dc0520ec6d09b66102684fd1d23906",
+    "semantic_hash": "03dc0520ec6d09b66102684fd1d23906"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\Speaker_Panel-24-25\\main.jpg": {
+    "mtime": 1783111306.2683985,
+    "ast_hash": "c5380e08fecfd028eb3b0b71fa71ebeb",
+    "semantic_hash": "c5380e08fecfd028eb3b0b71fa71ebeb"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\events\\event-coming-soon.png": {
+    "mtime": 1784158903.1158905,
+    "ast_hash": "bee2fcee9b63d39c78b0fa5c122dc2fe",
+    "semantic_hash": "bee2fcee9b63d39c78b0fa5c122dc2fe"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\home-gallery\\1.jpg": {
+    "mtime": 1784158903.1172943,
+    "ast_hash": "379e36bbfe58891b7d0afacabfaee83d",
+    "semantic_hash": "379e36bbfe58891b7d0afacabfaee83d"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\home-gallery\\2.jpg": {
+    "mtime": 1784158903.1172943,
+    "ast_hash": "6e4a0e21859f3dd18b2c0247fb751682",
+    "semantic_hash": "6e4a0e21859f3dd18b2c0247fb751682"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\home-gallery\\3.JPG": {
+    "mtime": 1784158903.1172943,
+    "ast_hash": "ad37fb9bb28ba0ba22a049ea9444a1ea",
+    "semantic_hash": "ad37fb9bb28ba0ba22a049ea9444a1ea"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\home-gallery\\4.jpg": {
+    "mtime": 1784158903.125972,
+    "ast_hash": "a3059ebe1a28be08cd714262425ab3b9",
+    "semantic_hash": "a3059ebe1a28be08cd714262425ab3b9"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\officers\\community-outreach\\alaina.png": {
+    "mtime": 1786243118.697366,
+    "ast_hash": "0beae48bb8bc3a411de9477a6460525e",
+    "semantic_hash": "0beae48bb8bc3a411de9477a6460525e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\officers\\founder\\andra.PNG": {
+    "mtime": 1786243118.7157977,
+    "ast_hash": "e6c347ccea4062159db0d1eea8b48fd3",
+    "semantic_hash": "e6c347ccea4062159db0d1eea8b48fd3"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\officers\\president-elect\\brody.jpeg": {
+    "mtime": 1786243118.749044,
+    "ast_hash": "2c6f6202f0540ac0d2ae4d8a92e8a712",
+    "semantic_hash": "2c6f6202f0540ac0d2ae4d8a92e8a712"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\officers\\president\\katie.jpg": {
+    "mtime": 1786243118.754589,
+    "ast_hash": "1bb29ba6b8f45016aaf447a7c4b7d1eb",
+    "semantic_hash": "1bb29ba6b8f45016aaf447a7c4b7d1eb"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\officers\\secretary\\preet.png": {
+    "mtime": 1785895109.637246,
+    "ast_hash": "c1eb8a6bc4e1e5f0491e1de77805f2f2",
+    "semantic_hash": "c1eb8a6bc4e1e5f0491e1de77805f2f2"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\officers\\treasurer\\kanish.jpeg": {
+    "mtime": 1786243118.7739642,
+    "ast_hash": "706bf0481670e6f6dcd8e3e67a33593c",
+    "semantic_hash": "706bf0481670e6f6dcd8e3e67a33593c"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\officers\\vice-president\\marlow.jpg": {
+    "mtime": 1786243118.777104,
+    "ast_hash": "281acdf11ec66a980c9be5ca59c9a7a9",
+    "semantic_hash": "281acdf11ec66a980c9be5ca59c9a7a9"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\showcases\\aisha-patel.svg": {
+    "mtime": 1785441388.9375732,
+    "ast_hash": "356f50961fdff2acc0fec93569a9331d",
+    "semantic_hash": "356f50961fdff2acc0fec93569a9331d"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\showcases\\eli-thompson.svg": {
+    "mtime": 1785896395.3134985,
+    "ast_hash": "2fc733f68965e90f43f36836c8170813",
+    "semantic_hash": "2fc733f68965e90f43f36836c8170813"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\showcases\\jordan-reed.svg": {
+    "mtime": 1785896395.3134985,
+    "ast_hash": "eaf24a734efaa1219903e7649e96ee33",
+    "semantic_hash": "eaf24a734efaa1219903e7649e96ee33"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\photos\\showcases\\maya-chen.svg": {
+    "mtime": 1785896395.3159823,
+    "ast_hash": "88357f47d22bcaff5bab21ec28c3e745",
+    "semantic_hash": "88357f47d22bcaff5bab21ec28c3e745"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\snhs-logo.png": {
+    "mtime": 1782793677.7638774,
+    "ast_hash": "e7602cea2e17b6596073630c085a8c4b",
+    "semantic_hash": "e7602cea2e17b6596073630c085a8c4b"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\trojan-logo.png": {
+    "mtime": 1782792941.4398906,
+    "ast_hash": "9c459adfc43adb42f2e8a7c648aafa67",
+    "semantic_hash": "9c459adfc43adb42f2e8a7c648aafa67"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\vercel.svg": {
+    "mtime": 1782148802.4994125,
+    "ast_hash": "c0af2f507b369b085b35ef4bbe3bcf1e",
+    "semantic_hash": "c0af2f507b369b085b35ef4bbe3bcf1e"
+  },
+  "C:\\Users\\Preet\\ScienceNHSDonorPlatform\\public\\window.svg": {
+    "mtime": 1782148802.5428154,
+    "ast_hash": "a2760511c65806022ad20adf74370ff3",
+    "semantic_hash": "a2760511c65806022ad20adf74370ff3"
+  }
+}

@@ -155,14 +155,16 @@ Officers are already included on the site.
 
 The founder, Andra Veleta, should also be mentioned. They should ideally have their own subtle section on the About page.
 
-Faculty advisor:
+Club sponsors:
 
-- Alisha Milligan.
+- Ms. Alisha Milligan.
+- Mrs. Amy Ho.
 
 Contact information:
 
 - The site should include contact information.
 - Milligan's email is already on the site.
+- Ho's email is `hoa@centergrove.k12.in.us`.
 
 Privacy:
 

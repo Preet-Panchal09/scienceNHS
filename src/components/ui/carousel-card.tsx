@@ -18,7 +18,6 @@ interface CardData {
 interface CarouselProps {
   data?: CardData[];
   showCarousel?: boolean;
-  cardsPerView?: number;
 }
 
 export default function Carousel({ data = [], showCarousel = true }: CarouselProps) {
