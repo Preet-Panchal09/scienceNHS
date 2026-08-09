@@ -4,6 +4,9 @@ import type { BlogPost, Event, Showcase } from "../data/types.ts";
 import {
   buildNewsletterIssue,
   getPreviousMonth,
+  isNewsletterSenderForDomain,
+  NEWSLETTER_SENDING_DOMAIN,
+  RESEND_UNSUBSCRIBE_URL,
   renderNewsletterHtml,
 } from "./newsletter.ts";
 
@@ -60,8 +63,29 @@ test("monthly issue selects dated content and tagged showcases", () => {
 
 test("email HTML escapes managed content and contains unsubscribe link", () => {
   const issue = buildNewsletterIssue([blog], [event], [showcase], new Date("2026-07-01T12:00:00Z"));
-  const html = renderNewsletterHtml(issue, "https://example.org", "https://example.org/unsubscribe");
+  const html = renderNewsletterHtml(issue, "https://example.org", RESEND_UNSUBSCRIBE_URL);
   assert.match(html, /July &lt;Notes&gt;/);
   assert.doesNotMatch(html, /July <Notes>/);
-  assert.match(html, /https:\/\/example\.org\/unsubscribe/);
+  assert.match(html, /\{\{\{RESEND_UNSUBSCRIBE_URL\}\}\}/);
+});
+
+test("newsletter sender must use the verified sending subdomain", () => {
+  assert.equal(
+    isNewsletterSenderForDomain(
+      "Center Grove Science NHS <newsletter@news.centergrovesciencenhs.org>",
+      NEWSLETTER_SENDING_DOMAIN
+    ),
+    true
+  );
+  assert.equal(
+    isNewsletterSenderForDomain("newsletter@news.centergrovesciencenhs.org", NEWSLETTER_SENDING_DOMAIN),
+    true
+  );
+  assert.equal(
+    isNewsletterSenderForDomain(
+      "Center Grove Science NHS <newsletter@news.yourdomain.com>",
+      NEWSLETTER_SENDING_DOMAIN
+    ),
+    false
+  );
 });

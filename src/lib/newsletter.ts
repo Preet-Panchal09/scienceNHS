@@ -10,6 +10,16 @@ export interface NewsletterIssue {
   showcases: Showcase[];
 }
 
+export const NEWSLETTER_SENDING_DOMAIN = "news.centergrovesciencenhs.org";
+export const NEWSLETTER_SITE_ORIGIN = "https://www.centergrovesciencenhs.org";
+export const RESEND_UNSUBSCRIBE_URL = "{{{RESEND_UNSUBSCRIBE_URL}}}";
+
+export function isNewsletterSenderForDomain(sender: string, domain: string): boolean {
+  const address = (sender.match(/<([^<>]+)>\s*$/)?.[1] ?? sender).trim().toLowerCase();
+  const parts = address.split("@");
+  return parts.length === 2 && Boolean(parts[0]) && parts[1] === domain.toLowerCase();
+}
+
 function toMonthKey(date: Date): string {
   return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
 }

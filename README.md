@@ -48,13 +48,24 @@ constraints, and long-term goals.
 
 ## Monthly Newsletter
 
-The newsletter is sent at 14:00 UTC (morning Eastern time) on the first day of
-each month and summarizes the previous calendar month. Blog posts and events are selected by
-their dates. Add a `newsletterMonths` array such as `["2026-08"]` to a showcase's
-Supabase JSON to select it for an edition; if none are selected, the first two
-showcases are used.
+Resend is the newsletter source of truth. Website signups become Resend Contacts
+inside the configured newsletter Segment, and Resend handles Broadcast
+unsubscribes. Each signup immediately receives a welcome email confirming that
+they are on the list; this is single opt-in and requires no link or further action.
 
-Before deploying, run the newsletter migration and configure
-`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `NEWSLETTER_FROM`, and
-`CRON_SECRET`. Verify the sending domain in Resend. Subscriber data is never
-available through the public Supabase key.
+At 14:00 UTC (morning Eastern time) on the first day of each month, Vercel creates
+an editable Resend Broadcast draft summarizing the previous calendar month. The
+job never sends the Broadcast. Open the draft in Resend to adjust the wording or
+design, send a test, and schedule or send the finished edition.
+
+Blog posts and events are selected by their dates. Add a `newsletterMonths`
+array such as `["2026-08"]` to a showcase's Supabase JSON to select it for an
+edition; if none are selected, the first two showcases are used.
+
+Configure `SUPABASE_SERVICE_ROLE_KEY`, a Full access `RESEND_API_KEY`,
+`RESEND_NEWSLETTER_SEGMENT_ID`, `NEWSLETTER_FROM`, `NEXT_PUBLIC_SITE_URL`, and
+`CRON_SECRET`. Use
+`Center Grove Science NHS <newsletter@news.centergrovesciencenhs.org>` as the
+sender and `https://www.centergrovesciencenhs.org` as the canonical site URL.
+The `news.centergrovesciencenhs.org` sending domain must remain verified in
+Resend.
