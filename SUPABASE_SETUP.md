@@ -13,7 +13,8 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 ```
 
-The public site does not need a secret or service-role key.
+Public content does not need a secret or service-role key. Newsletter subscribers
+are managed separately in Resend rather than stored in Supabase.
 
 ## 2. Create the tables and policies
 
