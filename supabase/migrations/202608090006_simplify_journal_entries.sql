@@ -10,28 +10,43 @@ alter table public.journal_entries
 
 -- Preserve any values that already exist in the legacy JSON document. Legacy
 -- rows without the new PDF and summary fields stay readable in Supabase but
--- are excluded by application validation until an editor completes them.
-update public.journal_entries
-set
-  title = coalesce(title, data ->> 'title'),
-  cover_image_href = coalesce(
-    cover_image_href,
-    data ->> 'coverImageHref',
-    data ->> 'coverImage'
-  ),
-  short_summary = coalesce(
-    short_summary,
-    data ->> 'shortSummary',
-    data ->> 'excerpt'
-  ),
-  long_summary = coalesce(long_summary, data ->> 'longSummary'),
-  pdf_href = coalesce(pdf_href, data ->> 'pdfHref')
-where data is not null;
+-- are excluded by application validation until an editor completes them. The
+-- guard also makes this migration safe when the later cleanup migration has
+-- already removed the legacy column in a partially migrated database.
+do $migration$
+begin
+  if exists (
+    select 1
+    from information_schema.columns
+    where table_schema = 'public'
+      and table_name = 'journal_entries'
+      and column_name = 'data'
+  ) then
+    execute $backfill$
+      update public.journal_entries
+      set
+        title = coalesce(title, data ->> 'title'),
+        cover_image_href = coalesce(
+          cover_image_href,
+          data ->> 'coverImageHref',
+          data ->> 'coverImage'
+        ),
+        short_summary = coalesce(
+          short_summary,
+          data ->> 'shortSummary',
+          data ->> 'excerpt'
+        ),
+        long_summary = coalesce(long_summary, data ->> 'longSummary'),
+        pdf_href = coalesce(pdf_href, data ->> 'pdfHref')
+      where data is not null
+    $backfill$;
 
--- New records no longer need the legacy JSON payload. The column is retained
--- so this migration does not destroy older editorial data.
-alter table public.journal_entries
-  alter column data drop not null;
+    -- New records no longer need the legacy JSON payload. The column is
+    -- retained here so this migration does not destroy older editorial data.
+    execute 'alter table public.journal_entries alter column data drop not null';
+  end if;
+end;
+$migration$;
 
 alter table public.journal_entries
   drop constraint if exists journal_entries_published_content_check;
