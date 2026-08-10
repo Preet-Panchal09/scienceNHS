@@ -106,7 +106,7 @@ function RelatedEventCard({ event }: { event: Event }) {
           src={event.primaryImage}
           alt={`${event.title} at ${event.location.name}`}
           fill
-          quality={60}
+          quality={85}
           sizes="(max-width: 640px) 9.5rem, (max-width: 1024px) 50vw, 33vw"
           className="object-cover group-hover:scale-[1.025]"
         />

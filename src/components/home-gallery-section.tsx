@@ -47,7 +47,7 @@ export function HomeGallerySection({ gallery }: { gallery: GalleryItem[] }) {
                     src={slide.image}
                     alt={slide.label}
                     fill
-                    quality={60}
+                    quality={85}
                     className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                     sizes={slide.gridColumnSpan === 5
                       ? "(max-width: 1280px) 55vw, 44rem"

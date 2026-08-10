@@ -130,7 +130,7 @@ export default async function AboutPage() {
                 src="/photos/officers/founder/andra.PNG"
                 alt="Andra Veleta, founder of the Center Grove Science National Honor Society chapter"
                 fill
-                quality={75}
+                quality={85}
                 className="object-cover object-[50%_42%]"
                 sizes="(max-width: 768px) min(100vw - 3rem, 24rem), (max-width: 1280px) 32vw, 23rem"
               />
@@ -176,7 +176,7 @@ export default async function AboutPage() {
                     src={l.image}
                     alt={`${l.name}, ${l.role} for Center Grove Science NHS`}
                     fill
-                    quality={60}
+                    quality={85}
                     className="object-cover object-top"
                     sizes="(max-width: 640px) calc(100vw - 5rem), (max-width: 1024px) calc(50vw - 4rem), (max-width: 1280px) calc(33vw - 3.5rem), 23rem"
                   />

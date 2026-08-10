@@ -27,7 +27,7 @@ function BlogCard({ post, eager = false }: { post: BlogSummary; eager?: boolean 
           src={post.coverImage}
           alt={post.coverAlt}
           fill
-          quality={60}
+          quality={85}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : "low"}
           sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) 9rem, (max-width: 1280px) calc(33vw - 2.5rem), 24rem"

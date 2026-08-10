@@ -29,7 +29,7 @@ function ShowcaseCard({
           src={showcase.photo}
           alt={`Portrait of ${showcase.name}`}
           fill
-          quality={75}
+          quality={85}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : "low"}
           sizes="(max-width: 767px) calc(100vw - 3rem), (max-width: 1280px) calc(50vw - 2.5rem), 38rem"

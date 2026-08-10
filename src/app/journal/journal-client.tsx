@@ -65,7 +65,7 @@ function JournalCard({
           src={entry.coverImageHref}
           alt={`Cover of ${entry.title}`}
           fill
-          quality={60}
+          quality={85}
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : "low"}
           sizes="(max-width: 639px) calc(100vw - 3rem), (max-width: 1023px) 9rem, (max-width: 1280px) calc(33vw - 2.5rem), 24rem"
@@ -143,7 +143,7 @@ function JournalLightbox({
             src={entry.coverImageHref}
             alt={`Cover of ${entry.title}`}
             fill
-            quality={75}
+            quality={85}
             sizes="(max-width: 1024px) 100vw, 46vw"
             className="object-cover"
           />

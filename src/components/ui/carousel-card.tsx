@@ -109,7 +109,7 @@ export default function Carousel({ data = [], showCarousel = true }: CarouselPro
               src={card.imgUrl}
               alt={card.alt ?? card.content}
               fill
-              quality={60}
+              quality={85}
               className="object-cover group-hover:scale-[1.025]"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />

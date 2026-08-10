@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
-    qualities: [60, 75],
+    qualities: [85],
   },
   async headers() {
     return [

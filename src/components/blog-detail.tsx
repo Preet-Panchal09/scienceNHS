@@ -167,7 +167,7 @@ export function BlogDetail({ post, posts }: BlogDetailProps) {
                         src={block.src}
                         alt={block.alt}
                         fill
-                        quality={75}
+                        quality={85}
                         sizes="(max-width: 1024px) calc(100vw - 3rem), 48rem"
                         className="object-cover"
                       />
