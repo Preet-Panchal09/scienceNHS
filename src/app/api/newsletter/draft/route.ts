@@ -3,6 +3,7 @@ import {
   loadClubInfo,
   loadPublishedBlogs,
   loadPublishedEvents,
+  loadPublishedJournalEntries,
   loadShowcases,
 } from "@/lib/content";
 import {
@@ -29,10 +30,12 @@ function json(body: unknown, status = 200) {
   return Response.json(body, { status, headers: NO_STORE_HEADERS });
 }
 
-export async function GET(request: Request) {
-  const cronSecret = process.env.CRON_SECRET;
+export async function POST(request: Request) {
+  const draftSecret =
+    process.env.NEWSLETTER_DRAFT_SECRET?.trim() ||
+    process.env.CRON_SECRET?.trim();
   const authorization = request.headers.get("authorization") ?? "";
-  if (!cronSecret || !secureEqual(authorization, `Bearer ${cronSecret}`)) {
+  if (!draftSecret || !secureEqual(authorization, `Bearer ${draftSecret}`)) {
     return new Response("Unauthorized", {
       status: 401,
       headers: NO_STORE_HEADERS,
@@ -60,13 +63,20 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [blogs, events, showcases, clubInfo] = await Promise.all([
-      loadPublishedBlogs(),
-      loadPublishedEvents(),
-      loadShowcases(),
-      loadClubInfo(),
-    ]);
-    const issue = buildNewsletterIssue(blogs, events, showcases);
+    const [blogs, events, showcases, journalEntries, clubInfo] =
+      await Promise.all([
+        loadPublishedBlogs(),
+        loadPublishedEvents(),
+        loadShowcases(),
+        loadPublishedJournalEntries(),
+        loadClubInfo(),
+      ]);
+    const issue = buildNewsletterIssue(
+      blogs,
+      events,
+      showcases,
+      journalEntries
+    );
     const draft = await ensureNewsletterBroadcastDraft(
       {
         name: `Center Grove Science NHS newsletter · ${issue.monthKey}`,
@@ -86,7 +96,7 @@ export async function GET(request: Request) {
       status: draft.status,
     });
   } catch (error) {
-    console.error("Monthly newsletter draft failed", error);
-    return json({ error: "Monthly newsletter draft creation failed." }, 500);
+    console.error("Newsletter draft creation failed", error);
+    return json({ error: "Newsletter draft creation failed." }, 500);
   }
 }

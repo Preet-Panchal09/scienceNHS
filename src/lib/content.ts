@@ -59,6 +59,8 @@ interface JournalRow {
 
 interface ShowcaseRow extends JsonRow {
   id: string;
+  published_at?: string;
+  updated_at: string;
 }
 
 interface GalleryRow extends JsonRow {
@@ -176,13 +178,14 @@ async function readJournalEntries(): Promise<JournalEntry[]> {
 async function readShowcases(): Promise<Showcase[]> {
   const { data, error } = await getSupabaseClient()
     .from("showcases")
-    .select("id, data")
+    .select("*")
     .order("sort_order");
 
   if (error) throw queryError("showcases", error.message);
   return (data as ShowcaseRow[]).map((row) => ({
     ...(row.data as Showcase),
     id: row.id,
+    publishedAt: row.published_at ?? row.updated_at.slice(0, 10),
   }));
 }
 

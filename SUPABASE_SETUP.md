@@ -42,6 +42,10 @@ Then remove the superseded journal JSON and featured columns:
 
 `supabase/migrations/202608090007_remove_legacy_journal_columns.sql`
 
+Finally, add publication dates for spotlight newsletter ordering:
+
+`supabase/migrations/202608100001_add_showcase_published_at.sql`
+
 The migrations enable Row Level Security. Anonymous visitors can select
 published events, blogs, Journal entries, and public site content, but cannot
 write anything. Gallery rows are public only when they belong to the home or
@@ -108,3 +112,10 @@ hrefs in Supabase, for example:
 /journals/Soil%20Drainage%20Comparison/main.jpg
 /journals/Soil%20Drainage%20Comparison/info.pdf
 ```
+
+## Spotlight publishing workflow
+
+Every row in `public.showcases` has a required `published_at` date. Set it to the
+date the student or alumni spotlight becomes public. The monthly newsletter uses
+this field to feature the two newest spotlights; `sort_order` can still be used
+independently to control their order on the website.

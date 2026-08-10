@@ -218,6 +218,8 @@ export type ShowcaseGroup = "Student" | "Alumni";
 
 export interface Showcase {
   id: string;
+  /** Public date the spotlight was published. Use YYYY-MM-DD. */
+  publishedAt: string;
   name: string;
   group: ShowcaseGroup;
   classYear: string;
@@ -227,8 +229,6 @@ export interface Showcase {
   contribution: string;
   photo: string;
   photoPosition?: string;
-  /** Optional YYYY-MM values identifying newsletter editions that feature this profile. */
-  newsletterMonths?: string[];
 }
 
 export interface ClubSponsor {

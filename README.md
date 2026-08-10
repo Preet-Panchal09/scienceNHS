@@ -46,24 +46,36 @@ npm run build
 See `PROJECT_BRIEF.md` for the project's audience, content direction, privacy
 constraints, and long-term goals.
 
-## Monthly Newsletter
+## Manual Newsletter Drafts
 
 Resend is the newsletter source of truth. Website signups become Resend Contacts
 inside the configured newsletter Segment, and Resend handles Broadcast
 unsubscribes. Each signup immediately receives a welcome email confirming that
 they are on the list; this is single opt-in and requires no link or further action.
 
-At 14:00 UTC (morning Eastern time) on the first day of each month, Vercel creates
-an editable Resend Broadcast draft summarizing the previous calendar month. The
-job never sends the Broadcast. Open the draft in Resend to adjust the wording or
-design, send a test, and schedule or send the finished edition.
+Generate an editable Resend Broadcast draft whenever it is needed:
 
-Blog posts and events are selected by their dates. Add a `newsletterMonths`
-array such as `["2026-08"]` to a showcase's Supabase JSON to select it for an
-edition; if none are selected, the first two showcases are used.
+```bash
+npm run newsletter:draft
+```
+
+The command creates a draft for the current calendar month and never sends the
+Broadcast. Open the draft in Resend, replace the clearly marked monthly topic
+heading and paragraph, adjust any other wording or design, send a test, and
+schedule or send the finished edition. Running the command again in the same
+month does not create a duplicate draft.
+
+Each draft includes the nearest upcoming event, the most recently completed
+event, the newest blog post published during the newsletter month, the two most
+recently published spotlights, and the newest Journal entry. A section is omitted
+when its source content does not exist. Spotlight recency comes from the
+`showcases.published_at` date in Supabase.
 
 Configure a Full access `RESEND_API_KEY`, `RESEND_NEWSLETTER_SEGMENT_ID`,
-`NEWSLETTER_FROM`, `NEXT_PUBLIC_SITE_URL`, and `CRON_SECRET`. Use
+`NEWSLETTER_FROM`, `NEXT_PUBLIC_SITE_URL`, and `NEWSLETTER_DRAFT_SECRET` in the
+deployed environment. Put the same `NEXT_PUBLIC_SITE_URL` and
+`NEWSLETTER_DRAFT_SECRET` values in `.env.local` so the manual command can call
+the protected draft endpoint. Use
 `Center Grove Science NHS <newsletter@news.centergrovesciencenhs.org>` as the
 sender and `https://www.centergrovesciencenhs.org` as the canonical site URL.
 The `news.centergrovesciencenhs.org` sending domain must remain verified in
