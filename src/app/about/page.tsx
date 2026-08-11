@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
 import { Suspense } from "react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -37,6 +38,7 @@ async function AboutGalleryCarousel() {
   try {
     aboutGallery = await loadAboutGallery();
   } catch (error) {
+    unstable_rethrow(error);
     console.error("[about/gallery] Failed to load gallery", error);
     return (
       <p className="border-t border-ink py-8 text-sm text-muted-foreground" role="status">
