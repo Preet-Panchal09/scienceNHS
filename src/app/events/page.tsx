@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     "Science NHS events at Center Grove — outreach nights, community service, and monthly meetings throughout the year.",
 };
 
+export const instant = false;
+
 export default async function EventsPage() {
   await connection();
 

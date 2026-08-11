@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+export const instant = false;
+
 export default function HomePage() {
   return (
     <Suspense fallback={<HomePageLoading />}>

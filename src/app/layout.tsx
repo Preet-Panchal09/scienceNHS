@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLdScript } from "@/components/json-ld";
@@ -51,8 +52,6 @@ export const metadata: Metadata = {
   },
 };
 
-export const instant = false;
-
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -67,7 +66,9 @@ export default async function RootLayout({
         </a>
         <JsonLdScript data={buildOrganizationJsonLd()} />
         {children}
-        <ScrollReveal />
+        <Suspense fallback={null}>
+          <ScrollReveal />
+        </Suspense>
         <NewsletterPopup />
         {process.env.VERCEL ? <Analytics /> : null}
         {process.env.VERCEL ? <SpeedInsights /> : null}
