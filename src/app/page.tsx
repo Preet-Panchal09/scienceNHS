@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import { Footer } from "@/components/footer";
+import { HomePageLoading } from "@/components/home-page-loading";
 import { HomeGallerySection } from "@/components/home-gallery-section";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { Nav } from "@/components/nav";
@@ -17,7 +19,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default async function HomePage() {
+export default function HomePage() {
+  return (
+    <Suspense fallback={<HomePageLoading />}>
+      <HomePageContent />
+    </Suspense>
+  );
+}
+
+async function HomePageContent() {
   const [clubInfo, events, missionPillars, homeGallery] = await Promise.all([
     loadClubInfo(),
     loadEvents(),

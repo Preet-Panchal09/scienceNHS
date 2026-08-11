@@ -83,26 +83,26 @@ for (const profile of [
 
   const eventCarousel = page.getByRole("region", { name: "Event photos" });
   await eventCarousel.scrollIntoViewIfNeeded();
-  const eventLightboxButton = eventCarousel.getByRole("button", { name: /Open .* in the photo viewer/ }).first();
+  const eventLightboxButton = eventCarousel.getByRole("button", { name: /^Open .*photo \d+ of \d+$/ }).first();
   await eventLightboxButton.click();
-  await page.locator(".pswp--open").waitFor();
-  await page.waitForTimeout(300);
-  const eventLightboxSrc = await page.locator(".pswp__img[src]").first().getAttribute("src");
+  await page.locator('.gallery-viewer[data-open="true"]').waitFor();
+  await page.waitForTimeout(550);
+  const eventLightboxSrc = await page.locator(".gallery-viewer__media img[src]").getAttribute("src");
   await page.keyboard.press("Escape");
-  await page.locator(".pswp--open").waitFor({ state: "detached" });
+  await page.locator(".gallery-viewer").waitFor({ state: "detached" });
 
   await page.goto(`${baseURL}/about`, { waitUntil: "domcontentloaded" });
   const aboutGalleryButton = page
-    .getByRole("region", { name: "Club photo carousel" })
-    .getByRole("button", { name: /^Open / })
+    .getByRole("region", { name: "Club photo gallery" })
+    .getByRole("button", { name: /^Open .*photo \d+ of \d+$/ })
     .first();
   await aboutGalleryButton.scrollIntoViewIfNeeded();
   await aboutGalleryButton.click();
-  await page.locator(".pswp--open").waitFor();
-  await page.waitForTimeout(300);
-  const aboutLightboxSrc = await page.locator(".pswp__img[src]").first().getAttribute("src");
+  await page.locator('.gallery-viewer[data-open="true"]').waitFor();
+  await page.waitForTimeout(550);
+  const aboutLightboxSrc = await page.locator(".gallery-viewer__media img[src]").getAttribute("src");
   await page.keyboard.press("Escape");
-  await page.locator(".pswp--open").waitFor({ state: "detached" });
+  await page.locator(".gallery-viewer").waitFor({ state: "detached" });
 
   await page.screenshot({
     path: path.join(outputDir, `verified-${profile.name}-about.png`),

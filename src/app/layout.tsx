@@ -72,8 +72,8 @@ export default async function RootLayout({
           Skip to main content
         </a>
         <JsonLdScript data={buildOrganizationJsonLd()} />
-        <ScrollReveal />
         {children}
+        <ScrollReveal />
         <NewsletterPopup />
         {process.env.VERCEL ? <Analytics /> : null}
         {process.env.VERCEL ? <SpeedInsights /> : null}

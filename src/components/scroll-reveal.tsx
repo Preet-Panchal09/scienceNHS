@@ -1,50 +1,88 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useLayoutEffect } from "react";
+import { useEffect } from "react";
 
 export function ScrollReveal() {
   const pathname = usePathname();
 
-  useLayoutEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) return;
-
+  useEffect(() => {
     const root = document.documentElement;
-    const sections = document.querySelectorAll<HTMLElement>("main .section-reveal");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
+    let sections: HTMLElement[] = [];
+    let observer: IntersectionObserver | null = null;
+    let firstFrame = 0;
+    let secondFrame = 0;
+    let cancelled = false;
+    const animations = new Set<Animation>();
 
-          const element = entry.target as HTMLElement;
-          element.dataset.scrollRevealVisible = "";
-          observer.unobserve(element);
+    const revealElement = (element: HTMLElement) => {
+      const delay = Number.parseFloat(
+        window.getComputedStyle(element).getPropertyValue("--scroll-reveal-delay")
+      );
+      const animation = element.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        {
+          duration: 480,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          delay: Number.isFinite(delay) ? delay : 0,
+          fill: "forwards",
         }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
+      );
+      animations.add(animation);
+    };
 
-    for (const element of sections) {
-      element.dataset.scrollReveal = "";
-
-      if (element.getBoundingClientRect().top <= window.innerHeight) {
-        element.dataset.scrollRevealVisible = "";
-      } else {
-        observer.observe(element);
+    const initialize = () => {
+      if (cancelled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
       }
-    }
 
-    root.classList.add("scroll-reveal-ready");
+      sections = Array.from(
+        document.querySelectorAll<HTMLElement>("main .section-reveal")
+      );
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
 
-    return () => {
-      observer.disconnect();
-      root.classList.remove("scroll-reveal-ready");
+            const element = entry.target as HTMLElement;
+            revealElement(element);
+            observer?.unobserve(element);
+          }
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+
+      root.classList.add("scroll-reveal-ready");
 
       for (const element of sections) {
-        delete element.dataset.scrollReveal;
-        delete element.dataset.scrollRevealVisible;
+        if (element.getBoundingClientRect().top <= window.innerHeight) {
+          revealElement(element);
+        } else {
+          observer.observe(element);
+        }
       }
+    };
+
+    const scheduleInitialization = () => {
+      firstFrame = window.requestAnimationFrame(() => {
+        secondFrame = window.requestAnimationFrame(initialize);
+      });
+    };
+
+    if (document.readyState === "complete") {
+      scheduleInitialization();
+    } else {
+      window.addEventListener("load", scheduleInitialization, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", scheduleInitialization);
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+      observer?.disconnect();
+      root.classList.remove("scroll-reveal-ready");
+      animations.forEach((animation) => animation.cancel());
     };
   }, [pathname]);
 
