@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, MapPin } from "lucide-react";
 import { eventColors } from "@/config/site";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import type { EventSummary } from "@/data/types";
 import {
   formatSchoolYear,
-  getEventDate,
+  getEventDateKey,
   getEventHref,
   getSchoolYear,
 } from "@/lib/events";
@@ -27,9 +27,6 @@ function buildEventArchive(
   events: EventSummary[],
   todayKey: string
 ): EventArchive {
-  const [year, month, day] = todayKey.split("-").map(Number);
-  const today = new Date(year, month - 1, day);
-
   const grouped: Record<number, EventSummary[]> = {};
   for (const event of events) {
     const schoolYear = getSchoolYear(event);
@@ -45,14 +42,14 @@ function buildEventArchive(
 
   for (const schoolYear of schoolYears) {
     const sorted = grouped[schoolYear].toSorted((a, b) => {
-      return (getEventDate(a)?.getTime() ?? 0) - (getEventDate(b)?.getTime() ?? 0);
+      return (getEventDateKey(a) ?? "").localeCompare(getEventDateKey(b) ?? "");
     });
 
     upcoming[schoolYear] = sorted.filter(
-      (event) => (getEventDate(event)?.getTime() ?? 0) >= today.getTime()
+      (event) => (getEventDateKey(event) ?? "") >= todayKey
     );
     past[schoolYear] = sorted.filter(
-      (event) => (getEventDate(event)?.getTime() ?? 0) < today.getTime()
+      (event) => (getEventDateKey(event) ?? "") < todayKey
     );
   }
 
@@ -162,7 +159,7 @@ export default function EventsClient({
   const past = archive.past[selectedYear] ?? [];
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="editorial-reveal border-b border-border bg-paper py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[1fr_0.55fr] lg:items-end">
           <div>
@@ -175,9 +172,20 @@ export default function EventsClient({
             a record of how Science NHS serves the school and wider community.
           </p>
           </div>
-          <p className="hidden border-l border-primary pl-6 text-sm leading-relaxed text-muted-foreground lg:block">
-            A school-year archive of hands-on learning, student leadership, and community service.
-          </p>
+          <div className="border-l border-primary pl-6">
+            <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
+              A school-year archive of hands-on learning, student leadership, and community service.
+            </p>
+            <a
+              href="/events/calendar.ics"
+              download="center-grove-science-nhs-events.ics"
+              className="action-secondary mt-5"
+              aria-label="Download all upcoming Science NHS events as an iCalendar file"
+            >
+              <CalendarDays className="h-4 w-4" aria-hidden="true" />
+              Download upcoming events
+            </a>
+          </div>
         </div>
       </section>
 

@@ -13,9 +13,10 @@ import {
   getBlogMonthKey,
   getBlogSchoolYear,
 } from "@/lib/blogs";
+import { formatDateOnly, getDateOnlyParts } from "@/lib/dates";
 
 function BlogCard({ post, eager = false }: { post: BlogSummary; eager?: boolean }) {
-  const date = new Date(`${post.publishedAt}T12:00:00Z`);
+  const date = getDateOnlyParts(post.publishedAt);
 
   return (
     <Link
@@ -39,14 +40,13 @@ function BlogCard({ post, eager = false }: { post: BlogSummary; eager?: boolean 
         <div className="mb-5 flex items-start justify-between gap-3">
           <div>
             <p className="font-serif text-[2.2rem] leading-none text-ink">
-              {String(date.getDate()).padStart(2, "0")}
+              {String(date?.day ?? "").padStart(2, "0")}
             </p>
             <p className="eyebrow mt-0.5 text-[0.6rem] text-muted-foreground">
-              {date.toLocaleDateString("en-US", {
+              {formatDateOnly(post.publishedAt, {
                 month: "short",
-                timeZone: "UTC",
               })}{" "}
-              {date.getUTCFullYear()}
+              {date?.year}
             </p>
           </div>
           <span className="shrink-0 border border-primary/20 bg-primary/5 px-2.5 py-1 font-mono text-[0.6rem] font-medium text-primary">
@@ -113,7 +113,7 @@ export default function BlogsClient({ posts }: { posts: BlogSummary[] }) {
   }
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="editorial-reveal relative overflow-hidden border-b border-border bg-paper py-16 lg:py-24">
         <div
           aria-hidden="true"

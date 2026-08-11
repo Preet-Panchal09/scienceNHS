@@ -4,6 +4,7 @@ import type { Event } from "../data/types.ts";
 import {
   formatSchoolYear,
   getEventDate,
+  getEventDateKey,
   getEventHref,
   getNextEvent,
   getPublishedEvents,
@@ -32,8 +33,9 @@ function event(overrides: Partial<Event> = {}): Event {
 }
 
 test("parses supported month names and rejects impossible dates", () => {
-  assert.equal(getEventDate(event())?.getMonth(), 1);
-  assert.equal(getEventDate(event({ date: { month: "FEB", day: "14", year: 2027 } }))?.getMonth(), 1);
+  assert.equal(getEventDate(event())?.toISOString(), "2027-02-14T12:00:00.000Z");
+  assert.equal(getEventDateKey(event()), "2027-02-14");
+  assert.equal(getEventDate(event({ date: { month: "FEB", day: "14", year: 2027 } }))?.getUTCMonth(), 1);
   assert.equal(getEventDate(event({ date: { month: "Feb", day: "30", year: 2027 } })), null);
   assert.equal(
     getEventDate(event({ date: { month: "not-a-month", day: "14", year: 2027 } })),
@@ -42,6 +44,7 @@ test("parses supported month names and rejects impossible dates", () => {
 });
 
 test("groups dates into September-based school years", () => {
+  assert.equal(getSchoolYear(event({ date: { month: "Aug", day: "31", year: 2026 } })), 2025);
   assert.equal(getSchoolYear(event({ date: { month: "Sep", day: "14", year: 2026 } })), 2026);
   assert.equal(getSchoolYear(event({ date: { month: "Jan", day: "14", year: 2027 } })), 2026);
   assert.equal(formatSchoolYear(2026), "2026-27");
@@ -67,6 +70,22 @@ test("selects the earliest future event regardless of data order", () => {
 
   assert.equal(getNextEvent([later, sooner], now)?.id, "sooner");
   assert.equal(getEventHref(sooner), "/events/sooner");
+});
+
+test("next-event selection changes at Indianapolis midnight, not UTC midnight", () => {
+  const augustFirst = event({
+    id: "august-first",
+    date: { month: "Aug", day: "1", year: 2026 },
+  });
+
+  assert.equal(
+    getNextEvent([augustFirst], new Date("2026-08-02T03:59:59Z")).id,
+    "august-first"
+  );
+  assert.equal(
+    getNextEvent([augustFirst], new Date("2026-08-02T04:00:00Z")).id,
+    "coming-soon"
+  );
 });
 
 test("links the coming-soon placeholder to the events page", () => {

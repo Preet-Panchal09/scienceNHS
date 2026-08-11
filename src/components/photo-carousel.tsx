@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import BentoLightbox from "@/components/bento-gallery-client";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import type { GalleryItem } from "@/data/types";
+import { getGalleryImageAlt } from "@/lib/gallery";
 
 interface PhotoCarouselProps {
   slides: GalleryItem[];
@@ -52,7 +53,7 @@ export function PhotoCarousel({ slides }: PhotoCarouselProps) {
               >
                 <ImageWithSkeleton
                   src={slide.image}
-                  alt={slide.label}
+                  alt={getGalleryImageAlt(slide)}
                   fill
                   className="object-contain"
                   sizes="(max-width: 1280px) 100vw, 80rem"

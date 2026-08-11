@@ -2,6 +2,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays, Download } from "lucide-react";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { JournalSubmissionCta } from "@/components/journal-submission-cta";
+import {
+  hasAccessibleJournalArticle,
+  JournalAccessibleArticle,
+} from "@/components/journal-accessible-article";
 import type { JournalEntry } from "@/data/types";
 import { formatJournalDate, getJournalHref } from "@/lib/journal";
 
@@ -9,13 +13,16 @@ export function JournalEntryDetail({
   entry,
   relatedEntries,
   submissionUrl,
+  contactHref,
 }: {
   entry: JournalEntry;
   relatedEntries: JournalEntry[];
   submissionUrl: string;
+  contactHref: string;
 }) {
+  const hasHtmlEdition = hasAccessibleJournalArticle(entry.title);
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <article>
         <header className="grain bg-ink text-paper">
           <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl border-b border-paper/10 px-6 py-3">
@@ -44,10 +51,13 @@ export function JournalEntryDetail({
                 {entry.title}
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-8 text-paper/70">{entry.shortSummary}</p>
-              <a href={entry.pdfHref} download className="action-on-dark mt-9 w-fit">
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download PDF
-              </a>
+              <div className="mt-9 flex flex-wrap gap-3">
+                {hasHtmlEdition ? <a href="#accessible-journal" className="action-on-dark">Read accessible HTML</a> : null}
+                <a href={entry.pdfHref} download className="action-on-dark">
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download PDF
+                </a>
+              </div>
             </div>
 
             <figure className="relative min-h-[25rem] overflow-hidden border-t border-paper/10 lg:min-h-full lg:border-l lg:border-t-0">
@@ -79,8 +89,9 @@ export function JournalEntryDetail({
               <div className="mt-10 border-t border-border pt-7">
                 <a href={entry.pdfHref} download className="action-primary">
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  Download the complete journal
+                  {hasHtmlEdition ? "Download original PDF (3.2 MB)" : "Download the complete journal"}
                 </a>
+                {hasHtmlEdition ? <p className="mt-3 text-xs leading-5 text-muted-foreground">The original PDF is text-searchable but untagged. Use the HTML edition above for structured headings, lists, and table navigation.</p> : null}
               </div>
             </div>
 
@@ -97,7 +108,7 @@ export function JournalEntryDetail({
                 </div>
                 <div className="py-4">
                   <dt className="text-xs text-muted-foreground">Format</dt>
-                  <dd className="mt-1 font-medium text-ink">Downloadable PDF</dd>
+                  <dd className="mt-1 font-medium text-ink">{hasHtmlEdition ? "Accessible HTML and PDF" : "Downloadable PDF"}</dd>
                 </div>
               </dl>
               <Link href="/journal" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-ink">
@@ -107,6 +118,7 @@ export function JournalEntryDetail({
             </aside>
           </div>
         </section>
+        <JournalAccessibleArticle title={entry.title} />
       </article>
 
       {relatedEntries.length ? (
@@ -129,7 +141,7 @@ export function JournalEntryDetail({
         </section>
       ) : null}
 
-      <JournalSubmissionCta submissionUrl={submissionUrl} />
+      <JournalSubmissionCta submissionUrl={submissionUrl} contactHref={contactHref} />
     </main>
   );
 }

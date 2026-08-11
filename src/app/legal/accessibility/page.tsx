@@ -3,15 +3,13 @@ import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { SponsorContactLinks } from "@/components/sponsor-contact-links";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "August 9, 2026";
+const lastUpdated = "August 10, 2026";
 
 export const metadata: Metadata = {
   title: "Accessibility Statement",
   description:
-    "Accessibility goals, known limitations, and contact information for the Center Grove Science NHS website.",
-  alternates: {
-    canonical: "/legal/accessibility",
-  },
+    "The Center Grove Science NHS website accessibility goal, known limitations, testing approach, and contact process.",
+  alternates: { canonical: "/legal/accessibility" },
 };
 
 const listClass = "ml-5 list-disc space-y-2";
@@ -21,19 +19,21 @@ export default async function AccessibilityPage() {
   const sections = [
     {
       id: "commitment",
-      title: "Our commitment",
+      title: "Our accessibility goal",
       content: (
         <>
           <p>
             Center Grove Science NHS wants students, families, educators, and
-            community members to be able to use this website regardless of
-            ability, device, or assistive technology.
+            community members to use this website regardless of ability, device,
+            or assistive technology.
           </p>
           <p>
-            Accessibility is treated as an ongoing practice, not a one-time
-            certification. The chapter aims to follow the Web Content
-            Accessibility Guidelines (WCAG) 2.2 Level AA where reasonably
-            possible.
+            The chapter&apos;s design and engineering goal is WCAG 2.2 Level AA.
+            This is an ongoing product goal, not a certification that every page
+            or third-party resource conforms. Center Grove Community School
+            Corporation determines the legal standards and compliance timelines
+            that apply to district services, including obligations under the
+            Americans with Disabilities Act.
           </p>
         </>
       ),
@@ -45,16 +45,17 @@ export default async function AccessibilityPage() {
         <>
           <p>The site is designed to support:</p>
           <ul className={listClass}>
-            <li>keyboard navigation and visible keyboard focus;</li>
-            <li>semantic headings, landmarks, and link labels;</li>
+            <li>a skip link, keyboard navigation, and visible keyboard focus;</li>
+            <li>semantic headings, landmarks, labels, and descriptive links;</li>
             <li>text alternatives for meaningful images;</li>
-            <li>responsive layouts and browser text enlargement;</li>
-            <li>sufficient text and interface contrast; and</li>
-            <li>reduced motion when a visitor requests it through device settings.</li>
+            <li>responsive layouts, browser zoom, and text enlargement;</li>
+            <li>text and interface contrast; and</li>
+            <li>reduced motion when requested through device settings.</li>
           </ul>
           <p>
-            Automated checks and manual review are used during site updates, but
-            they cannot identify every barrier.
+            Current reviews combine automated code checks with manual keyboard,
+            focus-order, responsive-layout, zoom, heading, label, and image-text
+            review. Those methods do not identify every barrier.
           </p>
         </>
       ),
@@ -65,16 +66,21 @@ export default async function AccessibilityPage() {
       content: (
         <>
           <p>
-            Historical event photographs may have descriptions that provide
-            context without identifying every person or visual detail. Some
-            third-party pages, documents, email tools, or services reached by a
-            link are outside the chapter’s control and may not meet the same
-            accessibility goals.
+            The downloadable PDF for &quot;The Hidden Geometry of Soap
+            Bubbles&quot; is text-searchable but is not tagged for assistive
+            technology. Its Journal page now includes the complete article and
+            activity as structured HTML, including the observation table.
           </p>
           <p>
-            If a page, image, or linked resource prevents access to information,
-            the chapter will try to provide the information in another reasonable
-            format.
+            Journal submission and Spotlight nomination links open Google Forms.
+            The Journal form may require Google sign-in, and third-party forms may
+            not meet the same accessibility goals. Anyone unable to use a form may
+            email an advisor for another way to provide the information.
+          </p>
+          <p>
+            Historical photographs may have descriptions that give context without
+            identifying every person or visual detail. Report an image description
+            that does not communicate the important content.
           </p>
         </>
       ),
@@ -85,9 +91,8 @@ export default async function AccessibilityPage() {
       content: (
         <>
           <p>
-            Email <SponsorContactLinks sponsors={clubInfo.sponsors} />. To help
-            reproduce the issue, include as much of the following as you
-            are comfortable sharing:
+            Email <SponsorContactLinks sponsors={clubInfo.sponsors} />. Include as
+            much of the following as you are comfortable sharing:
           </p>
           <ul className={listClass}>
             <li>the page address or name of the content;</li>
@@ -96,8 +101,9 @@ export default async function AccessibilityPage() {
             <li>the format or accommodation that would help.</li>
           </ul>
           <p>
-            You do not need to disclose a disability to report a barrier or ask
-            for public information in another format.
+            You do not need to disclose a disability. The chapter aims to
+            acknowledge a report within five school days and will work with the
+            school to provide a reasonable alternative or escalate the issue when needed.
           </p>
         </>
       ),
@@ -108,21 +114,19 @@ export default async function AccessibilityPage() {
       content: (
         <>
           <p>
-            The statement reflects the chapter website as of the date shown
-            above. It is not a claim that every page or third-party resource has
-            been formally certified. The statement and site will be updated as
-            barriers are found, standards change, or new features are added.
+            This statement reflects the chapter site and the review methods above
+            as of the effective date. It will be updated as barriers are found,
+            standards change, or features are added.
           </p>
           <p>
-            For district-wide accessibility information, visit the{" "}
+            For district-wide information or escalation, visit the{" "}
             <a
-              href="https://www.centergrove.k12.in.us/accessibility"
+              href="https://www.centergrove.k12.in.us/accessibility-statement"
               target="_blank"
               rel="noreferrer"
             >
-              Center Grove Community School Corporation accessibility page
-            </a>
-            .
+              Center Grove Community School Corporation accessibility statement
+            </a>.
           </p>
         </>
       ),
@@ -132,12 +136,12 @@ export default async function AccessibilityPage() {
   return (
     <LegalDocument
       title="Accessibility Statement"
-      intro="How the site is built for access, where limitations may remain, and how to get help without friction."
+      intro="The site's accessibility goal, current review methods, known limitations, and a direct way to ask for help."
       summary={
         <p>
-          We aim for WCAG 2.2 AA, test the site during updates, and want to hear
-          about barriers. An alternative format can be requested without
-          disclosing a disability.
+          The chapter aims for WCAG 2.2 AA, tests the site during updates, lists
+          known barriers, and provides alternatives without requiring anyone to
+          disclose a disability.
         </p>
       }
       lastUpdated={lastUpdated}

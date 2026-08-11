@@ -1,7 +1,5 @@
-interface RateLimitBucket {
-  count: number;
-  resetAt: number;
-}
+import { createHmac } from "node:crypto";
+import { isIP } from "node:net";
 
 export interface RateLimitResult {
   allowed: boolean;
@@ -9,58 +7,142 @@ export interface RateLimitResult {
   retryAfterSeconds: number;
 }
 
-interface RateLimitOptions {
-  limit: number;
-  windowMs: number;
-  maxKeys?: number;
+export interface NewsletterRateLimitOptions {
+  identityLimit: number;
+  emailLimit: number;
+  windowSeconds: number;
+  secret: string;
 }
 
-const buckets = new Map<string, RateLimitBucket>();
+interface RateLimitRpcRow {
+  allowed: unknown;
+  remaining: unknown;
+  retry_after_seconds: unknown;
+}
 
-function makeRoom(now: number, maxKeys: number): void {
-  for (const [key, bucket] of buckets) {
-    if (bucket.resetAt <= now) buckets.delete(key);
-  }
+interface RateLimitRpcClient {
+  rpc(
+    functionName: "consume_newsletter_signup_rate_limit",
+    params: {
+      p_identity_hash: string;
+      p_email_hash: string;
+      p_identity_limit: number;
+      p_email_limit: number;
+      p_window_seconds: number;
+    }
+  ): PromiseLike<{ data: unknown; error: { message?: string } | null }>;
+}
 
-  while (buckets.size >= maxKeys) {
-    const oldestKey = buckets.keys().next().value as string | undefined;
-    if (!oldestKey) break;
-    buckets.delete(oldestKey);
+export class RateLimitStoreError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "RateLimitStoreError";
   }
 }
 
-export function consumeRateLimit(
-  key: string,
-  { limit, windowMs, maxKeys = 5_000 }: RateLimitOptions,
-  now = Date.now()
-): RateLimitResult {
-  if (limit < 1 || windowMs < 1 || maxKeys < 1) {
-    throw new Error("Rate-limit values must be positive.");
+function assertOptions(options: NewsletterRateLimitOptions): void {
+  if (
+    !Number.isInteger(options.identityLimit) ||
+    !Number.isInteger(options.emailLimit) ||
+    !Number.isInteger(options.windowSeconds) ||
+    options.identityLimit < 1 ||
+    options.emailLimit < 1 ||
+    options.windowSeconds < 1 ||
+    Buffer.byteLength(options.secret, "utf8") < 32
+  ) {
+    throw new Error("Rate-limit values must be positive integers.");
+  }
+}
+
+function firstValidIp(value: string | null): string | null {
+  const candidate = value?.split(",", 1)[0]?.trim();
+  return candidate && isIP(candidate) ? candidate : null;
+}
+
+/**
+ * Returns only an address supplied by infrastructure configured to overwrite
+ * caller-provided values. Ordinary forwarding headers are deliberately ignored.
+ */
+export function getTrustedRequestIdentity(
+  request: Request,
+  environment: NodeJS.ProcessEnv = process.env
+): string | null {
+  if (environment.VERCEL === "1") {
+    return firstValidIp(request.headers.get("x-vercel-forwarded-for"));
   }
 
-  const current = buckets.get(key);
-  if (!current || current.resetAt <= now) {
-    makeRoom(now, maxKeys);
-    buckets.set(key, { count: 1, resetAt: now + windowMs });
-    return {
-      allowed: true,
-      remaining: limit - 1,
-      retryAfterSeconds: 0,
-    };
+  const trustedProxyHeader = environment.TRUSTED_PROXY_CLIENT_IP_HEADER
+    ?.trim()
+    .toLowerCase();
+  if (trustedProxyHeader && /^[a-z0-9-]+$/.test(trustedProxyHeader)) {
+    return firstValidIp(request.headers.get(trustedProxyHeader));
   }
 
-  if (current.count >= limit) {
-    return {
-      allowed: false,
-      remaining: 0,
-      retryAfterSeconds: Math.max(1, Math.ceil((current.resetAt - now) / 1_000)),
-    };
+  if (environment.NODE_ENV !== "production") {
+    return "local-development";
   }
 
-  current.count += 1;
-  return {
-    allowed: true,
-    remaining: limit - current.count,
-    retryAfterSeconds: 0,
-  };
+  return null;
+}
+
+export function hashRateLimitValue(
+  scope: "identity" | "email",
+  value: string,
+  secret: string
+): string {
+  if (Buffer.byteLength(secret, "utf8") < 32) {
+    throw new Error("NEWSLETTER_RATE_LIMIT_SECRET must be at least 32 bytes.");
+  }
+  return createHmac("sha256", secret)
+    .update(`${scope}\0${value}`)
+    .digest("hex");
+}
+
+function parseRpcResult(data: unknown): RateLimitResult {
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row || typeof row !== "object") {
+    throw new RateLimitStoreError("Supabase returned no rate-limit result.");
+  }
+
+  const value = row as RateLimitRpcRow;
+  const remaining = Number(value.remaining);
+  const retryAfterSeconds = Number(value.retry_after_seconds);
+  if (
+    typeof value.allowed !== "boolean" ||
+    !Number.isInteger(remaining) ||
+    remaining < 0 ||
+    !Number.isInteger(retryAfterSeconds) ||
+    retryAfterSeconds < 0
+  ) {
+    throw new RateLimitStoreError("Supabase returned an invalid rate-limit result.");
+  }
+
+  return { allowed: value.allowed, remaining, retryAfterSeconds };
+}
+
+export async function consumeNewsletterSignupRateLimit(
+  client: RateLimitRpcClient,
+  identity: string,
+  normalizedEmail: string,
+  options: NewsletterRateLimitOptions
+): Promise<RateLimitResult> {
+  assertOptions(options);
+  const { data, error } = await client.rpc(
+    "consume_newsletter_signup_rate_limit",
+    {
+      p_identity_hash: hashRateLimitValue("identity", identity, options.secret),
+      p_email_hash: hashRateLimitValue("email", normalizedEmail, options.secret),
+      p_identity_limit: options.identityLimit,
+      p_email_limit: options.emailLimit,
+      p_window_seconds: options.windowSeconds,
+    }
+  );
+
+  if (error) {
+    throw new RateLimitStoreError(
+      `Supabase rate-limit RPC failed: ${error.message ?? "unknown error"}`
+    );
+  }
+
+  return parseRpcResult(data);
 }

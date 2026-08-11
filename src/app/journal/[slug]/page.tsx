@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
+import { JsonLdScript } from "@/components/json-ld";
 import { JournalEntryDetail } from "@/components/journal-entry-detail";
 import { Nav } from "@/components/nav";
 import {
@@ -9,15 +10,10 @@ import {
   loadPublishedJournalEntries,
 } from "@/lib/content";
 import { journalSubmissionUrl } from "@/lib/site";
+import { buildJournalArticleJsonLd } from "@/lib/structured-data";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return (await loadPublishedJournalEntries()).map((entry) => ({
-    slug: entry.slug,
-  }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -42,6 +38,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: entry.publishedAt,
       images: [{ url: entry.coverImageHref, alt: `Cover of ${entry.title}` }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: entry.title,
+      description: entry.shortSummary,
+      images: [
+        { url: entry.coverImageHref, alt: `Cover of ${entry.title}` },
+      ],
+    },
   };
 }
 
@@ -63,11 +67,13 @@ export default async function JournalEntryPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLdScript data={buildJournalArticleJsonLd(entry)} />
       <Nav clubInfo={clubInfo} />
       <JournalEntryDetail
         entry={entry}
         relatedEntries={relatedEntries}
         submissionUrl={journalSubmissionUrl}
+        contactHref={`mailto:${clubInfo.sponsors[0]?.email ?? clubInfo.email}`}
       />
       <Footer />
     </>

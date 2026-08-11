@@ -12,6 +12,8 @@ export default function GlobalError({ reset }: { reset: () => void }) {
         }}
       >
         <main
+          id="main-content"
+          tabIndex={-1}
           style={{
             boxSizing: "border-box",
             display: "grid",

@@ -3,7 +3,12 @@ import {
   isLocalImagePath,
   isSafeRouteSegment,
 } from "./content-validation.ts";
-import { parseDateOnly } from "./dates.ts";
+import {
+  formatDateOnly,
+  formatSchoolYear,
+  getSchoolYearStartForDateOnly,
+  parseDateOnly,
+} from "./dates.ts";
 
 export function getBlogDate(post: Pick<BlogPost, "publishedAt">): Date | null {
   return parseDateOnly(post.publishedAt);
@@ -65,12 +70,11 @@ export function formatBlogDate(post: Pick<BlogPost, "publishedAt">): string {
   const date = getBlogDate(post);
   if (!date) return "";
 
-  return new Intl.DateTimeFormat("en-US", {
+  return formatDateOnly(post.publishedAt, {
     month: "long",
     day: "numeric",
     year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
+  });
 }
 
 export function getBlogMonthKey(post: Pick<BlogPost, "publishedAt">): string {
@@ -80,27 +84,21 @@ export function getBlogMonthKey(post: Pick<BlogPost, "publishedAt">): string {
 export function getBlogSchoolYear(
   post: Pick<BlogPost, "publishedAt">
 ): number | null {
-  const date = getBlogDate(post);
-  if (!date) return null;
-
-  return date.getUTCMonth() >= 7
-    ? date.getUTCFullYear()
-    : date.getUTCFullYear() - 1;
+  return getSchoolYearStartForDateOnly(post.publishedAt);
 }
 
 export function formatBlogSchoolYear(startYear: number): string {
-  return `${startYear}-${String(startYear + 1).slice(-2)}`;
+  return formatSchoolYear(startYear);
 }
 
 export function formatBlogMonth(post: Pick<BlogPost, "publishedAt">): string {
   const date = getBlogDate(post);
   if (!date) return "";
 
-  return new Intl.DateTimeFormat("en-US", {
+  return formatDateOnly(post.publishedAt, {
     month: "long",
     year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
+  });
 }
 
 export function getReadingTime(post: Pick<BlogPost, "body">): number {

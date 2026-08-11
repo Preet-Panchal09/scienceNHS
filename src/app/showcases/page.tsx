@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExternalLink, Quote, UserRoundPlus } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
@@ -135,10 +136,11 @@ export default async function ShowcasesPage() {
   ]);
   const showcases = getVisibleShowcases(allShowcases);
   const hasShowcases = showcases.length > 0;
+  const contactHref = `mailto:${clubInfo.sponsors[0]?.email ?? clubInfo.email}`;
   return (
     <>
       <Nav clubInfo={clubInfo} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="editorial-reveal relative overflow-hidden border-b border-border bg-paper py-16 lg:py-24">
           <div
             aria-hidden="true"
@@ -207,6 +209,14 @@ export default async function ShowcasesPage() {
                   <p className="mt-4 max-w-2xl text-sm leading-6 text-paper/70 sm:text-base">
                     Nominate a Science NHS student or alum whose curiosity,
                     service, and next steps deserve to be shared with our community.
+                  </p>
+                  <p className="mt-4 max-w-2xl text-xs leading-5 text-paper/60">
+                    This opens Google Forms, where Google processes the information
+                    you submit. Read our{" "}
+                    <Link href="/legal/privacy" className="underline underline-offset-2">Privacy Notice</Link>{" "}
+                    and{" "}
+                    <Link href="/legal/terms#submissions" className="underline underline-offset-2">submission terms</Link>.
+                    If you cannot use the form, <a href={contactHref} className="underline underline-offset-2">email a faculty sponsor</a>.
                   </p>
                 </div>
 

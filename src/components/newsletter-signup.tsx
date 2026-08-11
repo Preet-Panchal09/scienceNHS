@@ -1,7 +1,9 @@
 "use client";
 
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Check, Mail, X } from "lucide-react";
+import { DIALOG_FOCUSABLE_SELECTOR, focusTrapTargetIndex } from "@/lib/newsletter-popup";
 
 type SignupState = "idle" | "submitting" | "success" | "error";
 
@@ -98,7 +100,16 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
         </button>
       </div>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        One edition at the start of each month. By joining, you confirm you’re 13 or older or have a parent or guardian’s permission. Unsubscribe anytime.
+        One edition at the start of each month. You must be 13 or older to
+        subscribe directly. Unsubscribe anytime. Read the{" "}
+        <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-ink">
+          Privacy Notice
+        </Link>{" "}
+        and{" "}
+        <Link href="/legal/terms" className="underline underline-offset-2 hover:text-ink">
+          Terms of Use
+        </Link>
+        .
       </p>
       {state === "error" ? (
         <p className="text-sm font-medium text-primary" role="alert">
@@ -128,81 +139,107 @@ function rememberInvitation(value: "dismissed" | "subscribed") {
 }
 
 export function NewsletterPopup() {
+  const dialogId = useId();
+  const titleId = useId();
+  const descriptionId = useId();
+  const [invitationVisible, setInvitationVisible] = useState(false);
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (invitationWasSeen()) return;
 
-    const timer = window.setTimeout(() => setOpen(true), 12_000);
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState === "visible") setInvitationVisible(true);
+    }, 12_000);
     return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
     if (!open) return;
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const trigger = triggerRef.current;
+    if (!dialog.open) dialog.showModal();
 
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") dismiss();
-      if (event.key !== "Tab") return;
-
-      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
-      );
-      if (!focusable?.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+    const siblings = Array.from(document.body.children)
+      .filter((element): element is HTMLElement => element instanceof HTMLElement && element !== dialog)
+      .map((element) => ({ element, inert: element.inert, ariaHidden: element.getAttribute("aria-hidden") }));
+    for (const { element } of siblings) {
+      element.inert = true;
+      element.setAttribute("aria-hidden", "true");
     }
+    closeButtonRef.current?.focus({ preventScroll: true });
 
-    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
+      if (dialog.open) dialog.close();
+      for (const { element, inert, ariaHidden } of siblings) {
+        element.inert = inert;
+        if (ariaHidden === null) element.removeAttribute("aria-hidden");
+        else element.setAttribute("aria-hidden", ariaHidden);
+      }
+      trigger?.focus({ preventScroll: true });
     };
   }, [open]);
 
-  function dismiss() {
+  function dismissInvitation() {
     rememberInvitation("dismissed");
-    setOpen(false);
+    setInvitationVisible(false);
   }
 
   function complete() {
     rememberInvitation("subscribed");
-    window.setTimeout(() => setOpen(false), 1200);
+    window.setTimeout(() => {
+      setOpen(false);
+      window.requestAnimationFrame(() => setInvitationVisible(false));
+    }, 1200);
   }
 
-  if (!open) return null;
+  if (!invitationVisible) return null;
 
   return (
-    <div
-      className="newsletter-backdrop fixed inset-0 z-[120] grid overflow-y-auto place-items-end bg-ink/65 p-3 sm:place-items-center sm:p-6"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) dismiss();
-      }}
-    >
-      <section
+    <>
+      <aside className="fixed bottom-3 right-3 z-[110] w-[min(22rem,calc(100vw-1.5rem))] border border-border bg-paper p-4 shadow-[var(--shadow-md)] sm:bottom-6 sm:right-6" aria-label="Newsletter invitation">
+        <div className="flex items-start gap-4">
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow text-primary">Monthly field notes</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink">One thoughtful read from Science NHS each month.</p>
+            <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-controls={dialogId} aria-expanded={open} className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-ink">
+              Read the invitation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+          <button type="button" onClick={dismissInvitation} className="grid h-10 w-10 shrink-0 place-items-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary" aria-label="Dismiss newsletter invitation">
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </aside>
+
+      {open ? <dialog
+        id={dialogId}
         ref={dialogRef}
-        role="dialog"
         aria-modal="true"
-        aria-labelledby="newsletter-title"
-        aria-describedby="newsletter-description"
-        className="newsletter-dialog relative max-h-[calc(100svh-1.5rem)] w-full max-w-[42rem] overflow-y-auto border border-paper/30 bg-paper shadow-[var(--shadow-lg)] sm:max-h-[calc(100svh-3rem)]"
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        className="newsletter-modal m-0 h-[100svh] max-h-none w-screen max-w-none place-items-end overflow-y-auto border-0 bg-transparent p-3 text-ink sm:place-items-center sm:p-6"
+        onCancel={(event) => { event.preventDefault(); setOpen(false); }}
+        onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}
+        onKeyDown={(event) => {
+          if (event.key !== "Tab") return;
+          const focusable = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(DIALOG_FOCUSABLE_SELECTOR));
+          const target = focusTrapTargetIndex(focusable.length, focusable.indexOf(document.activeElement as HTMLElement), event.shiftKey);
+          if (target === null) return;
+          event.preventDefault();
+          focusable[target]?.focus();
+        }}
       >
+      <section className="newsletter-dialog relative max-h-[calc(100svh-1.5rem)] w-full max-w-[42rem] overflow-y-auto border border-paper/30 bg-paper shadow-[var(--shadow-lg)] sm:max-h-[calc(100svh-3rem)]">
         <button
           ref={closeButtonRef}
           type="button"
-          onClick={dismiss}
+          onClick={() => setOpen(false)}
           className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center border border-border bg-paper text-ink transition-colors hover:border-primary hover:text-primary sm:right-5 sm:top-5"
           aria-label="Close newsletter invitation"
         >
@@ -222,10 +259,10 @@ export function NewsletterPopup() {
 
           <div className="relative p-6 pb-7 pt-16 sm:p-10 sm:pr-12">
             <p className="eyebrow mb-4 text-primary">From the chapter notebook</p>
-            <h2 id="newsletter-title" className="display max-w-md text-[2.25rem] leading-[1.03] text-ink sm:text-[2.8rem]">
+            <h2 id={titleId} className="display max-w-md text-[2.25rem] leading-[1.03] text-ink sm:text-[2.8rem]">
               One month of science, in one thoughtful read.
             </h2>
-            <p id="newsletter-description" className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p id={descriptionId} className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
               Get the month’s new story, student and alumni spotlights, and the event to know about—sent at the start of each month.
             </p>
             <div className="mt-7 border-t border-border pt-6">
@@ -233,14 +270,15 @@ export function NewsletterPopup() {
             </div>
             <button
               type="button"
-              onClick={dismiss}
+              onClick={() => setOpen(false)}
               className="mt-5 text-xs font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-ink"
             >
-              Not right now
+              Back to the page
             </button>
           </div>
         </div>
       </section>
-    </div>
+      </dialog> : null}
+    </>
   );
 }

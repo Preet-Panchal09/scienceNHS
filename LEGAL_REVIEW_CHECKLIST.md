@@ -1,6 +1,6 @@
 # Legal and privacy launch checklist
 
-The public policies in `src/app/legal` describe the site as it exists on July 29,
+The public policies in `src/app/legal` describe the site as it exists on August 10,
 2026. They reduce ambiguity, but they are not a substitute for approval by Center
 Grove Community School Corporation or advice from an Indiana attorney.
 
@@ -18,6 +18,16 @@ Grove Community School Corporation or advice from an Indiana attorney.
 - Confirm that Vercel Web Analytics and Speed Insights remain the only analytics
   tools. Update the privacy notice before adding advertising, pixels, embedded
   social feeds, nonessential cookies, forms, or another analytics provider.
+- Confirm with the district which office or legal entity operates this chapter
+  site. Do not publish a stronger district-ownership claim until that answer is
+  documented.
+- Confirm Resend account settings for open and click tracking. Keep engagement
+  tracking disabled unless the school approves it and the public notice describes
+  the exact setting in use.
+- Confirm whether school-approved newsletter mail must include a postal address
+  or additional sender identity, then add it to every edition if required.
+- Confirm the faculty sponsor can reasonably acknowledge accessibility reports
+  within five school days and knows the district escalation route.
 - Have a qualified reviewer check the Terms of Use, Privacy Notice, and
   Accessibility Statement for the chapter's exact status and Indiana requirements.
 
@@ -45,6 +55,20 @@ Grove Community School Corporation or advice from an Indiana attorney.
   health information, media permissions, or parent/guardian consent.
 - Add a notice at the point of collection and use a district-approved system
   rather than building a custom database unless the district approves it.
+- Add the Journal license and editorial terms to the Google Form itself, require
+  an affirmative acknowledgement, and identify any parent/guardian or media
+  permission needed before publishing a minor's work, name, image, or story.
+
+## Before publishing photos, Journal work, or Spotlights
+
+- Record the district media-release or contributor permission supporting each
+  identifiable student's photo, name, quote, and submitted work.
+- Confirm the contributor has permission for every third-party image, chart,
+  quotation, or copyrighted element included in a submission.
+- Offer a non-Google route through a faculty sponsor and do not ask a child under
+  13 to subscribe or submit personal information directly.
+- Keep an accessible HTML equivalent with every new untagged PDF, or publish a
+  properly tagged and manually checked PDF.
 
 ## Ongoing
 
@@ -52,4 +76,6 @@ Grove Community School Corporation or advice from an Indiana attorney.
   alternatives when pages change.
 - Review policy text, analytics configuration, photos, external links, and contact
   information at least once each school year.
+- Verify the production cron job and Supabase cleanup function are running and
+  confirm expired rate-limit rows are removed.
 - Update the effective date only when the published policy actually changes.

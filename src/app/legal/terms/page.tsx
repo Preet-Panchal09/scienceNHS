@@ -3,15 +3,12 @@ import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { SponsorContactLinks } from "@/components/sponsor-contact-links";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "August 9, 2026";
+const lastUpdated = "August 10, 2026";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description:
-    "Terms governing use of the Center Grove Science NHS chapter website.",
-  alternates: {
-    canonical: "/legal/terms",
-  },
+  description: "Terms governing use of the Center Grove Science NHS chapter website.",
+  alternates: { canonical: "/legal/terms" },
 };
 
 const listClass = "ml-5 list-disc space-y-2";
@@ -25,15 +22,13 @@ export default async function TermsPage() {
       content: (
         <>
           <p>
-            These Terms of Use govern access to and use of this Center Grove High
-            School Science National Honor Society chapter website. By using the
-            site, you agree to these terms. If you do not agree, do not use the
-            site.
+            These Terms of Use govern access to this Center Grove High School
+            Science National Honor Society chapter website. By using the site,
+            you agree to these terms. If you do not agree, do not use the site.
           </p>
           <p>
-            These terms apply only to the website. Participation in school or
-            chapter activities remains subject to official school, district,
-            event, safety, permission, and conduct requirements.
+            Participation in school or chapter activities remains subject to
+            official school, district, event, safety, permission, and conduct rules.
           </p>
         </>
       ),
@@ -44,17 +39,16 @@ export default async function TermsPage() {
       content: (
         <>
           <p>
-            The site shares the work of the Science NHS chapter at{" "}
-            {clubInfo.school}. It is maintained as a chapter information site. If
-            site content conflicts with an official school or district
-            announcement, calendar, policy, or safety direction, the official
-            source controls.
+            The site shares the work of the Science NHS chapter at {clubInfo.school}.
+            Chapter contributors maintain it with faculty-sponsor oversight. It is
+            not the school corporation&apos;s general website and does not replace
+            official school or district sources.
           </p>
           <p>
-            References to Center Grove, Science National Honor Society, community
-            partners, or third-party organizations identify the chapter and its
-            activities. They do not imply endorsement of unrelated products,
-            services, statements, or linked websites.
+            If content conflicts with an official announcement, calendar, policy,
+            permission, or safety direction, the official source controls.
+            References to Center Grove, SNHS National, partners, or third parties
+            do not imply endorsement of unrelated products or statements.
           </p>
         </>
       ),
@@ -64,17 +58,14 @@ export default async function TermsPage() {
       title: "Acceptable use",
       content: (
         <>
-          <p>
-            You may use the site for lawful, personal, educational, and
-            informational purposes. You may not:
-          </p>
+          <p>You may use the site for lawful educational and informational purposes. You may not:</p>
           <ul className={listClass}>
-            <li>attempt to disrupt, overload, bypass, probe, or gain unauthorized access to the site;</li>
-            <li>introduce malicious code or use automated tools in a way that harms availability;</li>
+            <li>disrupt, overload, bypass, probe, or gain unauthorized access to the site;</li>
+            <li>introduce malicious code or automate requests in a way that harms availability;</li>
             <li>misrepresent affiliation with the chapter, school, district, or another person;</li>
-            <li>use site content to harass, identify, profile, or endanger a student or community participant;</li>
-            <li>remove ownership notices or use names, logos, or photographs in a misleading way; or</li>
-            <li>use the site or its content in violation of law or applicable school policy.</li>
+            <li>harass, identify, profile, or endanger a student or participant;</li>
+            <li>use a name, logo, photograph, or ownership notice misleadingly; or</li>
+            <li>use the site or its content contrary to law or school policy.</li>
           </ul>
         </>
       ),
@@ -87,20 +78,47 @@ export default async function TermsPage() {
           <p>
             Text, layout, graphics, photographs, logos, and other materials may be
             owned by the chapter, school, district, student or community
-            contributors, photographers, or other licensors. All rights remain
-            with their respective owners.
+            contributors, photographers, or licensors. Rights remain with their
+            respective owners.
           </p>
           <p>
-            You may link to public pages and use brief excerpts for
-            noncommercial, educational purposes with clear attribution when the
-            law permits. No other license is granted. Do not reuse a student or
-            event photograph, school mark, or chapter logo without permission
-            from the appropriate rights holder.
+            You may link to public pages and use brief excerpts for noncommercial
+            educational purposes with attribution when the law permits. No other
+            license is granted. Do not reuse a student or event photograph, school
+            mark, or chapter logo without the appropriate rights holder&apos;s permission.
           </p>
           <p>
-            If you believe content infringes a right you own, email the advisor
-            with the page URL, a description of the work, your contact details,
-            and the basis for your request.
+            To report possible infringement, email an advisor with the page URL,
+            a description of the work, contact details, and the basis for the request.
+          </p>
+        </>
+      ),
+    },
+    {
+      id: "submissions",
+      title: "Journal submissions and Spotlight nominations",
+      content: (
+        <>
+          <p>
+            Submit only work and information you are permitted to share. Do not
+            include private student records, sensitive personal information,
+            copyrighted material you cannot authorize, or an identifiable person&apos;s
+            image or story without the permissions required by school policy and law.
+          </p>
+          <p>
+            You keep ownership of original work. By voluntarily submitting material
+            for publication, you give the chapter a nonexclusive, royalty-free
+            permission to review, fact-check, edit for length, clarity, accessibility,
+            safety, and formatting, and to publish and promote the approved material
+            on this chapter website and chapter communications. The chapter will not
+            materially change a contributor&apos;s scientific conclusion or personal
+            account without further approval.
+          </p>
+          <p>
+            Submission does not guarantee publication. Editors may decline, postpone,
+            correct, or remove material for quality, safety, privacy, permissions, or
+            school-policy reasons. Contact an advisor before publication to withdraw
+            a submission, or afterward to request a correction or removal.
           </p>
         </>
       ),
@@ -111,21 +129,36 @@ export default async function TermsPage() {
       content: (
         <>
           <p>
-            Event dates, locations, availability, activities, and descriptions
-            may change or contain an error. Confirm time-sensitive information
-            through official school or chapter communications before relying on
-            it or traveling to an event.
+            Event details may change or contain an error. Confirm time-sensitive
+            information through official school or chapter communications before
+            relying on it or traveling.
           </p>
           <p>
-            Event stories and photographs describe supervised chapter activities;
-            they are not experiment instructions, safety training, medical
-            guidance, or an invitation to recreate an activity without qualified
-            adult supervision. Follow current instructions from teachers, event
-            staff, guardians, manufacturers, and safety data sheets.
+            Event stories and Journal articles are educational information, not
+            safety training, medical guidance, or a substitute for qualified adult
+            supervision. An activity description may omit hazards or controls needed
+            for a particular setting. Follow current instructions from teachers,
+            guardians, manufacturers, and safety data sheets. Stop if an activity
+            cannot be completed safely.
+          </p>
+          <p>Site content is not legal, tax, medical, or professional advice.</p>
+        </>
+      ),
+    },
+    {
+      id: "newsletter",
+      title: "Newsletter",
+      content: (
+        <>
+          <p>
+            You must be at least 13 to subscribe directly. Signup uses email
+            confirmation; no subscription begins until the confirmation button is
+            selected. Every edition includes an unsubscribe method.
           </p>
           <p>
-            Site content is general information and is not legal, tax, medical, or
-            professional advice.
+            Delivery is not guaranteed. You may unsubscribe at any time, and the
+            chapter may stop the newsletter or remove addresses when needed for
+            security, compliance, or delivery quality.
           </p>
         </>
       ),
@@ -137,16 +170,14 @@ export default async function TermsPage() {
         <>
           <p>
             Do not use the site to solicit information from students or identify
-            younger community participants. Children under 13 should not send
-            personal information through an email link without a parent or
-            guardian.
+            younger participants. A child under 13 should ask an adult to contact
+            an advisor instead of entering personal information in a linked form.
           </p>
           <p>
-            A person shown in a photograph, or that person’s parent or guardian,
-            may request review or removal by identifying the page and image in an
-            email to <SponsorContactLinks sponsors={clubInfo.sponsors} />. A request
-            will be evaluated in light of applicable permissions,
-            school policy, and legal obligations.
+            A pictured person, parent, or guardian may request review or removal by
+            identifying the page and image in an email to{" "}
+            <SponsorContactLinks sponsors={clubInfo.sponsors} />. Requests are
+            evaluated under applicable permissions, school policy, and law.
           </p>
         </>
       ),
@@ -156,11 +187,10 @@ export default async function TermsPage() {
       title: "Third-party links and services",
       content: (
         <p>
-          Links to school, district, email, hosting, partner, or other third-party
-          services are provided for convenience. The chapter does not control
-          their content, availability, security, accessibility, or privacy
-          practices. Your use of a third-party service is governed by that
-          service’s own terms and policies.
+          Linked school, Google, email, hosting, partner, or other services are
+          provided for convenience. The chapter does not control their content,
+          availability, security, accessibility, or privacy. Their own terms and
+          policies apply.
         </p>
       ),
     },
@@ -170,63 +200,47 @@ export default async function TermsPage() {
       content: (
         <>
           <p>
-            The site does not currently accept or process donations. Do not email
-            cash details, payment-card information, bank information, or other
-            sensitive financial data.
+            The site does not accept donations. Do not email payment-card, bank,
+            or other sensitive financial information.
           </p>
           <p>
-            If giving is activated later, the support page will identify the
-            school-approved recipient and payment provider and will present any
-            additional payment, refund, donor-privacy, and receipt terms before a
-            transaction. The site makes no current representation that a future
-            payment will be tax deductible. Donors should rely on the official
-            receipt and consult their own tax advisor.
+            Before giving is enabled, the site must identify the school-approved
+            recipient and processor and provide payment, refund, donor-privacy,
+            and receipt terms. No current representation is made that a future
+            payment will be tax deductible.
           </p>
         </>
       ),
     },
     {
       id: "disclaimers",
-      title: "Disclaimers and limits of liability",
+      title: "Availability and legal protections",
       content: (
         <>
           <p>
-            To the fullest extent permitted by law, the site and its content are
-            provided “as is” and “as available,” without warranties of accuracy,
-            completeness, availability, fitness for a particular purpose,
-            noninfringement, or uninterrupted operation.
+            The site is provided for general information and may be incomplete,
+            unavailable, or changed without notice. Verify important information
+            through official sources.
           </p>
           <p>
-            To the fullest extent permitted by law, the chapter and the site’s
-            maintainers will not be liable for indirect, incidental, special,
-            consequential, or punitive damages arising from use of, inability to
-            use, or reliance on the site or a linked service. Nothing in these
-            terms excludes or limits a responsibility that applicable law does
-            not permit to be excluded or limited.
+            Nothing in these terms expands or limits any right, responsibility,
+            immunity, defense, or remedy established by applicable law or official
+            school or district policy.
           </p>
         </>
       ),
     },
     {
       id: "changes-law-contact",
-      title: "Changes, governing law, and contact",
+      title: "Changes, applicable law, and contact",
       content: (
         <>
           <p>
-            Site access or content may be changed, suspended, or removed at any
-            time. These terms may also be revised. Continued use after revised
-            terms are posted means the revised terms apply from their stated
-            effective date.
+            Site access or content may be changed, suspended, or removed. Revised
+            terms apply from their posted effective date. Indiana and other
+            applicable law governs; these terms do not modify school or district policy.
           </p>
-          <p>
-            These terms are governed by the laws applicable in Indiana, without
-            regard to conflict-of-law rules. If a provision is unenforceable, the
-            remaining provisions continue to the extent allowed by law. These
-            terms do not modify any official school or district policy.
-          </p>
-          <p>
-            Questions may be sent to <SponsorContactLinks sponsors={clubInfo.sponsors} />.
-          </p>
+          <p>Questions may be sent to <SponsorContactLinks sponsors={clubInfo.sponsors} />.</p>
         </>
       ),
     },
@@ -235,12 +249,12 @@ export default async function TermsPage() {
   return (
     <LegalDocument
       title="Terms of Use"
-      intro="The ground rules for using this chapter website and relying on its event, science, and future-support information."
+      intro="Ground rules for using this chapter site, contributing work, and relying on its science and event information."
       summary={
         <p>
-          Use the site lawfully, verify event details through official channels,
-          do not reuse student photos without permission, and do not treat event
-          stories as unsupervised experiment instructions.
+          Use the site lawfully, verify important details through official
+          channels, respect student privacy and ownership, and follow supervision
+          and safety guidance for any science activity.
         </p>
       }
       lastUpdated={lastUpdated}

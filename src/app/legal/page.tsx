@@ -37,7 +37,7 @@ const policies = [
 
 export default function LegalPage() {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="editorial-reveal border-b border-border bg-paper py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
           <div>

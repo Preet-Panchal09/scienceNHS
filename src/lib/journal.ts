@@ -3,7 +3,7 @@ import {
   isLocalImagePath,
   isSafeRouteSegment,
 } from "./content-validation.ts";
-import { parseDateOnly } from "./dates.ts";
+import { formatDateOnly, parseDateOnly } from "./dates.ts";
 
 const JOURNAL_ROOT = "/journals";
 const WINDOWS_UNSAFE_PATH_CHARACTER = /[<>:"/\\|?*\u0000-\u001f]/;
@@ -99,10 +99,7 @@ export function formatJournalDate(
   const date = getJournalDate(entry);
   if (!date) return "";
 
-  return new Intl.DateTimeFormat("en-US", {
-    ...options,
-    timeZone: "UTC",
-  }).format(date);
+  return formatDateOnly(entry.publishedAt, options);
 }
 
 export function toJournalSummary(entry: JournalEntry): JournalSummary {

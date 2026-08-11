@@ -5,23 +5,20 @@ import BentoLightbox from "@/components/bento-gallery-client";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import type { GalleryItem } from "@/data/types";
+import { getGalleryImageAlt } from "@/lib/gallery";
+
+const HOME_GALLERY_LAYOUT = [
+  { gridColumnStart: 1, gridColumnSpan: 5, gridRowStart: 1, gridRowSpan: 4 },
+  { gridColumnStart: 6, gridColumnSpan: 4, gridRowStart: 1, gridRowSpan: 5 },
+  { gridColumnStart: 1, gridColumnSpan: 5, gridRowStart: 5, gridRowSpan: 5 },
+  { gridColumnStart: 6, gridColumnSpan: 4, gridRowStart: 6, gridRowSpan: 4 },
+] as const;
 
 export function HomeGallerySection({ gallery }: { gallery: GalleryItem[] }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const bentoImages = gallery.slice(0, 4).map((slide, index) => ({
+  const bentoImages = gallery.slice(0, HOME_GALLERY_LAYOUT.length).map((slide, index) => ({
     ...slide,
-    label: ["Science In The Real World",
-            "Sharing STEM With The Future Generation",
-            "Exploring The Science Of Forensics",
-            "Planting Seeds For A Greener Tomorrow"][index],
-    sublabel: ["Speaker Panel",
-               "Science Elementary School Night",
-               "Fall Festival",
-               "Earth Day"][index],
-    gridColumnStart: index === 0 || index === 2 ? 1 : 6,
-    gridColumnSpan: index === 0 || index === 2 ? 5 : 4,
-    gridRowStart: index === 0 || index === 1 ? 1 : index === 2 ? 5 : 6,
-    gridRowSpan: index === 0 || index === 3 ? 4 : 5,
+    ...HOME_GALLERY_LAYOUT[index],
   }));
 
   return (
@@ -45,7 +42,7 @@ export function HomeGallerySection({ gallery }: { gallery: GalleryItem[] }) {
                 background={
                   <ImageWithSkeleton
                     src={slide.image}
-                    alt={slide.label}
+                    alt={getGalleryImageAlt(slide)}
                     fill
                     quality={85}
                     className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
@@ -56,7 +53,6 @@ export function HomeGallerySection({ gallery }: { gallery: GalleryItem[] }) {
                   />
                 }
                 description={slide.sublabel}
-                overlayPosition="bottom"
                 gridColumnStart={slide.gridColumnStart}
                 gridColumnSpan={slide.gridColumnSpan}
                 gridRowStart={slide.gridRowStart}

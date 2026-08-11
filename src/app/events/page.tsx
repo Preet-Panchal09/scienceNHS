@@ -24,10 +24,7 @@ export default async function EventsPage() {
       <Nav clubInfo={clubInfo} />
       <EventsClient
         events={publishedEvents.map(toEventSummary)}
-        today={getDateKeyInTimeZone(
-          new Date(),
-          "America/Indiana/Indianapolis"
-        )}
+        today={getDateKeyInTimeZone(new Date())}
       />
       <Footer />
     </>

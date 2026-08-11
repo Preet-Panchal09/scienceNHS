@@ -18,13 +18,25 @@ export interface NewsletterBroadcastDraft {
 export interface NewsletterBroadcastResult {
   id: string;
   created: boolean;
+  updated: boolean;
   status: string;
+  skippedReason?: "existing-draft" | "non-draft-status";
+}
+
+export interface EnsureNewsletterBroadcastDraftOptions {
+  force?: boolean;
 }
 
 export interface NewsletterWelcomeEmail {
   to: string;
   from: string;
   siteOrigin: string;
+}
+
+export interface NewsletterConfirmationEmail {
+  to: string;
+  from: string;
+  confirmationUrl: string;
 }
 
 type Fetcher = (input: string, init?: RequestInit) => Promise<Response>;
@@ -60,12 +72,12 @@ function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (character) => entities[character]);
 }
 
-function welcomeIdempotencyKey(email: string): string {
-  const emailHash = createHash("sha256")
-    .update(email.trim().toLowerCase())
+function emailIdempotencyKey(prefix: string, value: string): string {
+  const valueHash = createHash("sha256")
+    .update(value)
     .digest("hex")
     .slice(0, 40);
-  return `newsletter-welcome-${emailHash}`;
+  return `${prefix}-${valueHash}`;
 }
 
 async function errorMessage(response: Response): Promise<string> {
@@ -78,7 +90,7 @@ async function requireSuccess(response: Response, action: string): Promise<void>
   throw new Error(`${action}: ${await errorMessage(response)}`);
 }
 
-export async function upsertNewsletterContact(
+export async function activateNewsletterContactAfterConfirmation(
   email: string,
   config: ResendMarketingConfig,
   fetcher: Fetcher = fetch
@@ -122,6 +134,46 @@ export async function upsertNewsletterContact(
   await requireSuccess(addedToSegment, "Resend could not add the contact to the newsletter segment");
 }
 
+export async function sendNewsletterConfirmationEmail(
+  message: NewsletterConfirmationEmail,
+  config: ResendMarketingConfig,
+  fetcher: Fetcher = fetch
+): Promise<string> {
+  const confirmationUrl = new URL(message.confirmationUrl).toString();
+  const safeConfirmationUrl = escapeHtml(confirmationUrl);
+  const sent = await fetcher(`${RESEND_API_ORIGIN}/emails`, {
+    method: "POST",
+    headers: {
+      ...headers(config),
+      "idempotency-key": emailIdempotencyKey(
+        "newsletter-confirm",
+        confirmationUrl
+      ),
+    },
+    body: JSON.stringify({
+      from: message.from,
+      to: message.to,
+      subject: "Confirm your Science NHS newsletter signup",
+      html: `<!doctype html><html><body style="margin:0;background:#f2ece7"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f2ece7"><tr><td align="center" style="padding:28px 12px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;background:#fffaf5;border:1px solid #ddd2cc"><tr><td style="padding:38px 36px 34px;border-top:5px solid #b12232"><p style="margin:0 0 12px;font:600 11px/1.3 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#b12232">Center Grove Science NHS</p><h1 style="margin:0;font:700 38px/1.08 Georgia,serif;color:#2b2321">Confirm your email.</h1><p style="margin:18px 0 0;font:16px/1.65 Arial,sans-serif;color:#655b57">Use the button below within 24 hours to confirm that you want the monthly Science NHS newsletter.</p><p style="margin:24px 0 0"><a href="${safeConfirmationUrl}" style="display:inline-block;padding:12px 18px;background:#b12232;color:#fffaf5;font:700 14px/1 Arial,sans-serif;text-decoration:none">Confirm newsletter signup</a></p><p style="margin:22px 0 0;font:13px/1.6 Arial,sans-serif;color:#655b57">If you did not request this, ignore this email. You will not be added to the list.</p></td></tr></table></td></tr></table></body></html>`,
+      text: [
+        "CONFIRM YOUR EMAIL",
+        "",
+        "Confirm that you want the monthly Center Grove Science NHS newsletter:",
+        confirmationUrl,
+        "",
+        "This link expires in 24 hours. If you did not request this, ignore this email; you will not be added to the list.",
+      ].join("\n"),
+    }),
+  });
+  await requireSuccess(sent, "Resend could not send the newsletter confirmation email");
+
+  const sentBody = (await sent.json()) as { id?: string };
+  if (!sentBody.id) {
+    throw new Error("Resend sent the confirmation email without returning its ID");
+  }
+  return sentBody.id;
+}
+
 export async function sendNewsletterWelcomeEmail(
   message: NewsletterWelcomeEmail,
   config: ResendMarketingConfig,
@@ -133,7 +185,10 @@ export async function sendNewsletterWelcomeEmail(
     method: "POST",
     headers: {
       ...headers(config),
-      "idempotency-key": welcomeIdempotencyKey(message.to),
+      "idempotency-key": emailIdempotencyKey(
+        "newsletter-welcome",
+        message.to.trim().toLowerCase()
+      ),
     },
     body: JSON.stringify({
       from: message.from,
@@ -162,6 +217,7 @@ export async function sendNewsletterWelcomeEmail(
 export async function ensureNewsletterBroadcastDraft(
   draft: NewsletterBroadcastDraft,
   config: ResendMarketingConfig,
+  options: EnsureNewsletterBroadcastDraftOptions = {},
   fetcher: Fetcher = fetch
 ): Promise<NewsletterBroadcastResult> {
   const listed = await fetcher(`${RESEND_API_ORIGIN}/broadcasts`, {
@@ -176,10 +232,48 @@ export async function ensureNewsletterBroadcastDraft(
   );
 
   if (existing) {
+    if (existing.status === "draft") {
+      if (!options.force) {
+        return {
+          id: existing.id,
+          created: false,
+          updated: false,
+          status: "draft",
+          skippedReason: "existing-draft",
+        };
+      }
+
+      const updated = await fetcher(
+        `${RESEND_API_ORIGIN}/broadcasts/${encodeURIComponent(existing.id)}`,
+        {
+          method: "PATCH",
+          headers: headers(config),
+          body: JSON.stringify({
+            segment_id: config.segmentId,
+            name: draft.name,
+            from: draft.from,
+            subject: draft.subject,
+            html: draft.html,
+            text: draft.text,
+          }),
+        }
+      );
+      await requireSuccess(updated, "Resend could not update the newsletter draft");
+
+      return {
+        id: existing.id,
+        created: false,
+        updated: true,
+        status: "draft",
+      };
+    }
+
     return {
       id: existing.id,
       created: false,
+      updated: false,
       status: existing.status ?? "unknown",
+      skippedReason: "non-draft-status",
     };
   }
 
@@ -200,5 +294,10 @@ export async function ensureNewsletterBroadcastDraft(
   const createdBody = (await created.json()) as { id?: string };
   if (!createdBody.id) throw new Error("Resend created a draft without returning its ID");
 
-  return { id: createdBody.id, created: true, status: "draft" };
+  return {
+    id: createdBody.id,
+    created: true,
+    updated: false,
+    status: "draft",
+  };
 }

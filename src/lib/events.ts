@@ -3,6 +3,14 @@ import {
   isLocalImagePath,
   isSafeRouteSegment,
 } from "./content-validation.ts";
+import {
+  formatDateOnly,
+  getDateKeyInTimeZone,
+  getSchoolYearStartForDateOnly,
+  parseDateOnly,
+} from "./dates.ts";
+
+export { formatSchoolYear } from "./dates.ts";
 
 const MONTH_INDEX: Record<string, number> = {
   jan: 0,
@@ -33,7 +41,7 @@ const MONTH_INDEX: Record<string, number> = {
 
 type DatedEvent = Pick<Event, "date">;
 
-export function getEventDate(event: DatedEvent): Date | null {
+export function getEventDateKey(event: DatedEvent): string | null {
   if (!event.date) return null;
 
   const monthIndex = MONTH_INDEX[event.date.month.trim().toLowerCase()];
@@ -43,34 +51,40 @@ export function getEventDate(event: DatedEvent): Date | null {
     monthIndex === undefined ||
     !Number.isInteger(day) ||
     day < 1 ||
+    !Number.isInteger(event.date.year) ||
     event.date.year < 1
   ) {
     return null;
   }
 
-  const date = new Date(event.date.year, monthIndex, day);
+  const key = `${String(event.date.year).padStart(4, "0")}-${String(
+    monthIndex + 1
+  ).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
-  if (
-    date.getFullYear() !== event.date.year ||
-    date.getMonth() !== monthIndex ||
-    date.getDate() !== day
-  ) {
-    return null;
-  }
+  return parseDateOnly(key) ? key : null;
+}
 
-  return date;
+export function getEventDate(event: DatedEvent): Date | null {
+  const key = getEventDateKey(event);
+  return key ? parseDateOnly(key) : null;
 }
 
 export function getSchoolYear(event: DatedEvent): number | null {
-  const date = getEventDate(event);
-
-  if (!date) return null;
-
-  return date.getMonth() >= 8 ? date.getFullYear() : date.getFullYear() - 1;
+  const key = getEventDateKey(event);
+  return key ? getSchoolYearStartForDateOnly(key) : null;
 }
 
-export function formatSchoolYear(startYear: number): string {
-  return `${startYear}-${String(startYear + 1).slice(-2)}`;
+export function formatEventDate(
+  event: DatedEvent,
+  options: Intl.DateTimeFormatOptions = {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }
+): string {
+  const key = getEventDateKey(event);
+  return key ? formatDateOnly(key, options) : "";
 }
 
 export function getEventHref(
@@ -134,6 +148,8 @@ export function toEventSummary(event: Event): EventSummary {
 }
 
 function getComingSoonEvent(now = new Date()): Event {
+  const siteYear = Number(getDateKeyInTimeZone(now).slice(0, 4));
+
   return {
     id: "coming-soon",
     title: "Coming soon",
@@ -143,7 +159,7 @@ function getComingSoonEvent(now = new Date()): Event {
     date: {
       month: "Coming",
       day: "Soon",
-      year: now.getFullYear(),
+      year: siteYear,
     },
     time: {
       display: "Date and time TBD",
@@ -180,20 +196,16 @@ function getComingSoonEvent(now = new Date()): Event {
 }
 
 export function getNextEvent(events: readonly Event[], now = new Date()): Event {
-  const today = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate()
-  ).getTime();
+  const todayKey = getDateKeyInTimeZone(now);
 
   const nextPublishedEvent =
     getPublishedEvents(events)
-      .map((event) => ({ event, date: getEventDate(event) }))
+      .map((event) => ({ event, dateKey: getEventDateKey(event) }))
       .filter(
-        (item): item is { event: Event; date: Date } =>
-          item.date !== null && item.date.getTime() >= today
+        (item): item is { event: Event; dateKey: string } =>
+          item.dateKey !== null && item.dateKey >= todayKey
       )
-      .sort((a, b) => a.date.getTime() - b.date.getTime())[0]?.event ?? null;
+      .sort((a, b) => a.dateKey.localeCompare(b.dateKey))[0]?.event ?? null;
 
   return nextPublishedEvent ?? getComingSoonEvent(now);
 }

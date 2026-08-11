@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Footer } from "@/components/footer";
-import { Nav } from "@/components/nav";
-import { loadClubInfo } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -11,12 +8,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function NotFound() {
-  const clubInfo = await loadClubInfo();
+export default function NotFound() {
   return (
     <>
-      <Nav clubInfo={clubInfo} />
-      <main className="flex flex-1 items-center bg-paper py-24">
+      <main id="main-content" tabIndex={-1} className="flex flex-1 items-center bg-paper py-24">
         <div className="editorial-reveal mx-auto w-full max-w-7xl border-l border-primary px-6 sm:pl-10">
           <p className="eyebrow mb-4 text-primary">404</p>
           <h1 className="display mb-4 max-w-xl text-[2.4rem] text-ink sm:text-[3rem]">
@@ -34,7 +29,9 @@ export default async function NotFound() {
           </Link>
         </div>
       </main>
-      <Footer />
+      <footer className="border-t border-border bg-ink px-6 py-8 text-sm text-white/70">
+        <p className="mx-auto max-w-7xl">Center Grove Science NHS</p>
+      </footer>
     </>
   );
 }

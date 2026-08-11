@@ -7,6 +7,19 @@ const baseURL = process.argv[3] ?? "http://localhost:3000";
 const browser = await chromium.launch({ headless: true });
 const report = [];
 
+function isEventDetailHref(href) {
+  if (!href) return false;
+
+  const url = new URL(href, baseURL);
+  const segments = url.pathname.split("/").filter(Boolean);
+  return (
+    url.origin === new URL(baseURL).origin &&
+    segments.length === 2 &&
+    segments[0] === "events" &&
+    !segments[1].includes(".")
+  );
+}
+
 for (const profile of [
   { name: "mobile", options: { ...devices["Pixel 7"] } },
   { name: "desktop", options: { viewport: { width: 1440, height: 900 } } },
@@ -52,9 +65,20 @@ for (const profile of [
       throw new Error(`${profile.name}: event year filter did not update`);
     }
   }
-  const firstEvent = page.locator('a[href^="/events/"]').first();
-  await firstEvent.click();
-  await page.waitForURL(/\/events\/.+/);
+  const eventLinks = page.locator('a[href^="/events/"]');
+  let eventDetailHref = null;
+  for (let index = 0; index < (await eventLinks.count()); index += 1) {
+    const href = await eventLinks.nth(index).getAttribute("href");
+    if (isEventDetailHref(href)) {
+      eventDetailHref = href;
+      await eventLinks.nth(index).click();
+      break;
+    }
+  }
+  if (!eventDetailHref) {
+    throw new Error(`${profile.name}: no event detail link was available`);
+  }
+  await page.waitForURL((url) => isEventDetailHref(url.toString()));
   await page.getByRole("heading", { level: 1 }).waitFor();
 
   const eventCarousel = page.getByRole("region", { name: "Event photos" });

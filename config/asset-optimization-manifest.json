@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "entries": {
+    "public/journals/The Hidden Geometry of Soap Bubbles/main.png": {
+      "configVersion": 1,
+      "originalBytes": 1889800,
+      "optimizedBytes": 1770737,
+      "optimizedSha256": "e7fbbc7e1a06d22f5d2efb33ccdbcedce8a143be26f9be179709ca1a1c5b3ace"
+    },
+    "public/photos/about-gallery/4.jpg": {
+      "configVersion": 1,
+      "originalBytes": 313241,
+      "optimizedBytes": 313241,
+      "optimizedSha256": "9381668587199d04d2a014778b2f06fbfd9fc6c6b16587aae96dce895377c434"
+    },
+    "public/photos/about-gallery/IMG_2208.JPG": {
+      "configVersion": 1,
+      "originalBytes": 1043150,
+      "optimizedBytes": 456971,
+      "optimizedSha256": "c26b74267edd135d6f107f9813fd9514ebab41c05199a1b4d10e5817d7463768"
+    },
+    "public/photos/about-gallery/IMG_3830.JPG": {
+      "configVersion": 1,
+      "originalBytes": 938037,
+      "optimizedBytes": 397345,
+      "optimizedSha256": "c9539cf33d9d2e0c99508d17aa36d6737f117a12424709170218dbfee0b8a2ba"
+    },
+    "public/photos/about-gallery/IMG_5566.JPG": {
+      "configVersion": 1,
+      "originalBytes": 742833,
+      "optimizedBytes": 300379,
+      "optimizedSha256": "2ee4900ff82b39797f0c753830157736e6b4224d93c39454447f2a548cdc566b"
+    },
+    "public/photos/about-gallery/IMG_6890.JPG": {
+      "configVersion": 1,
+      "originalBytes": 734302,
+      "optimizedBytes": 314805,
+      "optimizedSha256": "3d6fb3f18f1b46a4412b97f53c819a8ee55f2cbab49fb51e476c2d781f1fe34c"
+    },
+    "public/photos/about-gallery/IMG_7017.JPG": {
+      "configVersion": 1,
+      "originalBytes": 629181,
+      "optimizedBytes": 271664,
+      "optimizedSha256": "c80c61f19b4c17292c5513f8f0a95ed5eb32c0e9c950794c120756987b093524"
+    },
+    "public/photos/events/Earth_Day_Cleaning-25-26/2.jpg": {
+      "configVersion": 1,
+      "originalBytes": 630120,
+      "optimizedBytes": 564380,
+      "optimizedSha256": "0fafd2b300a68534a02291d61330c69e07246f7d88d70bb6fae2c2794218803c"
+    },
+    "public/photos/events/Earth_Day_Cleaning-25-26/4.jpg": {
+      "configVersion": 1,
+      "originalBytes": 608248,
+      "optimizedBytes": 399568,
+      "optimizedSha256": "07f3e0fac26321cf55575949e3b51e3436122c656ae85bb46108ed20258a76a1"
+    },
+    "public/photos/events/Earth_Day_Cleaning-25-26/IMG_7038.JPG": {
+      "configVersion": 1,
+      "originalBytes": 454778,
+      "optimizedBytes": 290728,
+      "optimizedSha256": "a477d840e653475de1e96fafafdb2bed82e77b2f0b2d8b6b8528e87c271baf3d"
+    },
+    "public/photos/events/Earth_Day_Cleaning-25-26/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 405344,
+      "optimizedBytes": 257926,
+      "optimizedSha256": "ec7c1f47cc7cc63156a08ba2895ce795649872e90fee0ed915b0e1939672882a"
+    },
+    "public/photos/events/Earth_Day_Planting-24-25/1.jpg": {
+      "configVersion": 1,
+      "originalBytes": 380856,
+      "optimizedBytes": 368399,
+      "optimizedSha256": "734d968389ab9aa21734f544d2c6cfdf3bc04e0ce0427a4aa4f702f13b9035e6"
+    },
+    "public/photos/events/Earth_Day_Planting-24-25/2.jpg": {
+      "configVersion": 1,
+      "originalBytes": 375154,
+      "optimizedBytes": 375154,
+      "optimizedSha256": "7ec8d94ef753c0604648e3d20b25dd6b918f5048e62d4510c4a4160c26267ffc"
+    },
+    "public/photos/events/Earth_Day_Planting-24-25/3.jpg": {
+      "configVersion": 1,
+      "originalBytes": 364326,
+      "optimizedBytes": 364326,
+      "optimizedSha256": "078dcf5f425254a1f0d227f6e1afeb2446383aeedef396fa1e7c0da7c9ec9ab8"
+    },
+    "public/photos/events/Earth_Day_Planting-24-25/4.jpg": {
+      "configVersion": 1,
+      "originalBytes": 313241,
+      "optimizedBytes": 313241,
+      "optimizedSha256": "9381668587199d04d2a014778b2f06fbfd9fc6c6b16587aae96dce895377c434"
+    },
+    "public/photos/events/Earth_Day_Planting-24-25/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 761233,
+      "optimizedBytes": 497380,
+      "optimizedSha256": "e2031c0d572f7330ff7efeb2c6234837714c065f7e4335959e972a154eaad23b"
+    },
+    "public/photos/events/Egg_Drop-24-25/Egg_Drop-24-25123.jpg": {
+      "configVersion": 1,
+      "originalBytes": 338128,
+      "optimizedBytes": 223252,
+      "optimizedSha256": "42f4d27eeee3041e89e0bdf0245f373e780460ba83e3308853a8be9db41a602e"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_6883.JPG": {
+      "configVersion": 1,
+      "originalBytes": 734858,
+      "optimizedBytes": 335793,
+      "optimizedSha256": "f430767d35db1f849d9bc5f1d30c651e81db8a453173542748ca52eb87857977"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_6902.JPG": {
+      "configVersion": 1,
+      "originalBytes": 628346,
+      "optimizedBytes": 270582,
+      "optimizedSha256": "6571571cee2e91fa4a58d427628b1f7aae1a9fc1e0775b9fc97c623eea601353"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_6963.JPG": {
+      "configVersion": 1,
+      "originalBytes": 862021,
+      "optimizedBytes": 392599,
+      "optimizedSha256": "323c3ca22e6163a40c9045329a66b8e75359c6ee1d935ab67a297bc2d79d4614"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_6965.JPG": {
+      "configVersion": 1,
+      "originalBytes": 934762,
+      "optimizedBytes": 430698,
+      "optimizedSha256": "9dc2204e12ba8b46f0ee737c557168e70e4fd95c91272d1c481bc9be3015ee83"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_6967.JPG": {
+      "configVersion": 1,
+      "originalBytes": 725379,
+      "optimizedBytes": 317321,
+      "optimizedSha256": "92fc3711effd411994b737ff30f225bb90c8b5e358c2ee2c7ed62ae85dda8a0e"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_6969.JPG": {
+      "configVersion": 1,
+      "originalBytes": 677642,
+      "optimizedBytes": 300906,
+      "optimizedSha256": "29903ba353214a5c13c4b412cc12c6671c70963e2e917b32c2dea69553f4e66b"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_6973.JPG": {
+      "configVersion": 1,
+      "originalBytes": 868867,
+      "optimizedBytes": 393080,
+      "optimizedSha256": "41fa2a093962c80a26bdec6a0cbb08d2469a2697aa32ef39d1997f604026b3e6"
+    },
+    "public/photos/events/Egg_Drop-24-25/IMG_7027.JPG": {
+      "configVersion": 1,
+      "originalBytes": 746046,
+      "optimizedBytes": 338690,
+      "optimizedSha256": "80bb9c59c8d142ccab8427a69494b6f4dfc80c7b99824f2aa8ae0b5d4ba0aa89"
+    },
+    "public/photos/events/Egg_Drop-25-26/IMG_6878.JPG": {
+      "configVersion": 1,
+      "originalBytes": 685024,
+      "optimizedBytes": 300701,
+      "optimizedSha256": "efa64d3ad59036eed2b2ed765ee09087f0d7c08d47c8c590139bae715ec76c75"
+    },
+    "public/photos/events/Egg_Drop-25-26/IMG_6890.JPG": {
+      "configVersion": 1,
+      "originalBytes": 734302,
+      "optimizedBytes": 314805,
+      "optimizedSha256": "3d6fb3f18f1b46a4412b97f53c819a8ee55f2cbab49fb51e476c2d781f1fe34c"
+    },
+    "public/photos/events/Egg_Drop-25-26/IMG_6971.JPG": {
+      "configVersion": 1,
+      "originalBytes": 911452,
+      "optimizedBytes": 417880,
+      "optimizedSha256": "68a998226b405235d86285fd54eb91abf4807d93efb35d2079b5948812b032f8"
+    },
+    "public/photos/events/Egg_Drop-25-26/IMG_6994.JPG": {
+      "configVersion": 1,
+      "originalBytes": 577946,
+      "optimizedBytes": 244762,
+      "optimizedSha256": "c5af11fcaf7fc4bb33651af17d5f9e5dcffd5311ea2cdc76296c605e334f902f"
+    },
+    "public/photos/events/Egg_Drop-25-26/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 787647,
+      "optimizedBytes": 355241,
+      "optimizedSha256": "93723ff23b42c5e9957c5f755b7ca8e88e10b47037d59118a23f21c243e091f6"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5508.JPG": {
+      "configVersion": 1,
+      "originalBytes": 655893,
+      "optimizedBytes": 249747,
+      "optimizedSha256": "3ed5f3c422112739fdfa3873738e4bd4d864a33f48c3b01ca9c2a09511fe2526"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5509.JPG": {
+      "configVersion": 1,
+      "originalBytes": 803346,
+      "optimizedBytes": 337331,
+      "optimizedSha256": "b11f1c08ae5a07a98c4606370c4d13e8712f07d425b8e9c7c0de82464ddf0e5b"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5510.JPG": {
+      "configVersion": 1,
+      "originalBytes": 813743,
+      "optimizedBytes": 342317,
+      "optimizedSha256": "5bca956d7a88e6244a01442e9796360e3d92cba48bea7054cf462c584a44e7cb"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5511.JPG": {
+      "configVersion": 1,
+      "originalBytes": 836457,
+      "optimizedBytes": 358740,
+      "optimizedSha256": "3e9867ed44cf27e8b862ed5bc44152b4ff7caca48a0dbc1cbcfb28d6e4b65b43"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5530.JPG": {
+      "configVersion": 1,
+      "originalBytes": 660354,
+      "optimizedBytes": 226885,
+      "optimizedSha256": "718441813177df4ad8450891b81bfb751fea8fd74c012ef7ade07fb95712277c"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5536.JPG": {
+      "configVersion": 1,
+      "originalBytes": 815215,
+      "optimizedBytes": 335855,
+      "optimizedSha256": "6a4cb1a29abf163ef0ce9f281902a111e395a55c41694344312f52c7fcf60383"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5559.JPG": {
+      "configVersion": 1,
+      "originalBytes": 829714,
+      "optimizedBytes": 322953,
+      "optimizedSha256": "e0c70ef4896bd320583992f3a3fb07304553cb50fdabc1097b0ad7ab96f8fc33"
+    },
+    "public/photos/events/Elementary_Night-24-25/IMG_5560.JPG": {
+      "configVersion": 1,
+      "originalBytes": 836700,
+      "optimizedBytes": 352510,
+      "optimizedSha256": "fe92214f84d11ca3145eead60f780727eb8098e3069dfab32c07f89da0ff7aa6"
+    },
+    "public/photos/events/Elementary_Night-25-26/IMG_5512.JPG": {
+      "configVersion": 1,
+      "originalBytes": 729337,
+      "optimizedBytes": 314240,
+      "optimizedSha256": "3b46fe12533deca16112734af04dedf840e918573afcbe2621a92046bf0904a2"
+    },
+    "public/photos/events/Elementary_Night-25-26/IMG_5516.JPG": {
+      "configVersion": 1,
+      "originalBytes": 981272,
+      "optimizedBytes": 443177,
+      "optimizedSha256": "9f555eaa7eb8ba989d613a0a0d13a452ae571239276a9286cc1c2e40b52cbdd1"
+    },
+    "public/photos/events/Elementary_Night-25-26/IMG_5534.JPG": {
+      "configVersion": 1,
+      "originalBytes": 770280,
+      "optimizedBytes": 311113,
+      "optimizedSha256": "8887b3c7ddf8c609892df55de817d5600c276077bde32f55b26ced19bc73b5e4"
+    },
+    "public/photos/events/Elementary_Night-25-26/IMG_5536.JPG": {
+      "configVersion": 1,
+      "originalBytes": 815215,
+      "optimizedBytes": 335855,
+      "optimizedSha256": "6a4cb1a29abf163ef0ce9f281902a111e395a55c41694344312f52c7fcf60383"
+    },
+    "public/photos/events/Elementary_Night-25-26/IMG_5539.JPG": {
+      "configVersion": 1,
+      "originalBytes": 790108,
+      "optimizedBytes": 344482,
+      "optimizedSha256": "dc8de8ddc1cbacbc10ef20ce9a71c225973e8597d109bf67842be80a81e31d89"
+    },
+    "public/photos/events/Elementary_Night-25-26/IMG_5565.JPG": {
+      "configVersion": 1,
+      "originalBytes": 733686,
+      "optimizedBytes": 295168,
+      "optimizedSha256": "a4a17f5f1b7a5eeda639103e18b18ae4ca3d17aea3f3a1c4c0d01e6ab5abdc09"
+    },
+    "public/photos/events/Elementary_Night-25-26/IMG_5566.JPG": {
+      "configVersion": 1,
+      "originalBytes": 742833,
+      "optimizedBytes": 300379,
+      "optimizedSha256": "2ee4900ff82b39797f0c753830157736e6b4224d93c39454447f2a548cdc566b"
+    },
+    "public/photos/events/Elementary_Night-25-26/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 844835,
+      "optimizedBytes": 375074,
+      "optimizedSha256": "5d85cbf55ae459a1601757f7e15f6d8cb782663e0f80d95dac8e7d6e8910592e"
+    },
+    "public/photos/events/event-coming-soon.png": {
+      "configVersion": 1,
+      "originalBytes": 1309287,
+      "optimizedBytes": 998645,
+      "optimizedSha256": "c69b4795edc987d4204780a6edd328712e93143f5637c4b86074c09e558afbd4"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/67.JPG": {
+      "configVersion": 1,
+      "originalBytes": 562387,
+      "optimizedBytes": 341371,
+      "optimizedSha256": "185c4c17de4b2458a6832e105a84ecbd711fd64a7944cea85ec1b3cf711e0dba"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2134.JPG": {
+      "configVersion": 1,
+      "originalBytes": 863152,
+      "optimizedBytes": 367771,
+      "optimizedSha256": "5e6362f3e6c39ec858efdee85655f21a14a11aabb64f55285fe1e226e897a27a"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2141.JPG": {
+      "configVersion": 1,
+      "originalBytes": 928488,
+      "optimizedBytes": 400842,
+      "optimizedSha256": "3c564388e49536d2866786878e5bfa7266b34442d1a5f9ae8f6bf01dde0512a8"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2166.JPG": {
+      "configVersion": 1,
+      "originalBytes": 730801,
+      "optimizedBytes": 320285,
+      "optimizedSha256": "4e307c0d096b031e99a80e949ea09c85564a1d372fc6e4d3eddcf8ee94716df9"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2172.JPG": {
+      "configVersion": 1,
+      "originalBytes": 1043073,
+      "optimizedBytes": 469549,
+      "optimizedSha256": "4a95e3b9137fe2e3d914060a35399bcb474ef2eb17ab2ae720e9ff16f0261389"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2208.JPG": {
+      "configVersion": 1,
+      "originalBytes": 1043150,
+      "optimizedBytes": 456971,
+      "optimizedSha256": "c26b74267edd135d6f107f9813fd9514ebab41c05199a1b4d10e5817d7463768"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2210(1).JPG": {
+      "configVersion": 1,
+      "originalBytes": 1029490,
+      "optimizedBytes": 450724,
+      "optimizedSha256": "c83318df45785d1d5d1ab664eb95770af78c53a324cf6c18ce68148afd597124"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2213.JPG": {
+      "configVersion": 1,
+      "originalBytes": 842867,
+      "optimizedBytes": 377989,
+      "optimizedSha256": "8eb02299ba7497022c265197ae022703de5cb46052926578a16541dbf9912be5"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2215.JPG": {
+      "configVersion": 1,
+      "originalBytes": 805519,
+      "optimizedBytes": 366345,
+      "optimizedSha256": "44bf9c047e472fc42413baeb0caaf512454b07e8e9d01eaea82cb9f9f88ae32c"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2218.JPG": {
+      "configVersion": 1,
+      "originalBytes": 770557,
+      "optimizedBytes": 329383,
+      "optimizedSha256": "4fbe75a94c7b953b086b02e7b4212e4367fccaebb2e124addb40b4a61ad52560"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2226.JPG": {
+      "configVersion": 1,
+      "originalBytes": 812768,
+      "optimizedBytes": 335572,
+      "optimizedSha256": "25f24a77a2c9704938b57bae2a2260c7fe6b89c8f625eb3e33d6b87af3b673c0"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2245.JPG": {
+      "configVersion": 1,
+      "originalBytes": 786545,
+      "optimizedBytes": 347371,
+      "optimizedSha256": "b3168016a7f0436feca0167956f1ca8d9dc9fc4cfc7ae6d86db7c05f644ce0e1"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/IMG_2256.JPG": {
+      "configVersion": 1,
+      "originalBytes": 810423,
+      "optimizedBytes": 340315,
+      "optimizedSha256": "60858d24ebe8a3b6c6b63e0ea1b75377368adc6bb5ef049167c6eac13c7d47f8"
+    },
+    "public/photos/events/Fall_Fest_Table-25-26/main.JPG": {
+      "configVersion": 1,
+      "originalBytes": 606595,
+      "optimizedBytes": 383472,
+      "optimizedSha256": "a6160d893a596bec4522ea51a8536b6671714056f936a7aa18a4879eabfc59ed"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/1.jpg": {
+      "configVersion": 1,
+      "originalBytes": 565590,
+      "optimizedBytes": 341539,
+      "optimizedSha256": "1bc6d756ffe9ac83b9d73ac99c5c3c53bd21ab655da7456bb01f639dd446ee7e"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3792.JPG": {
+      "configVersion": 1,
+      "originalBytes": 761039,
+      "optimizedBytes": 314073,
+      "optimizedSha256": "568bcf835760855b5d3cb97afe6679450c1d14c0b6fe17be241998289c1027c2"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3799.JPG": {
+      "configVersion": 1,
+      "originalBytes": 817810,
+      "optimizedBytes": 342677,
+      "optimizedSha256": "8667dbead4de5ff6b6cb24718e561933244ffaf92e564a9b112dc3ab8b481195"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3802.JPG": {
+      "configVersion": 1,
+      "originalBytes": 1035378,
+      "optimizedBytes": 459816,
+      "optimizedSha256": "2b0c2fdc5ebb622b09c0ab0b4e792db654e2e15ca3207a63b08e16b000c560bc"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3809.JPG": {
+      "configVersion": 1,
+      "originalBytes": 815394,
+      "optimizedBytes": 339152,
+      "optimizedSha256": "9c1c9908b6a523d3c96becc864be8d9a1d731765ff01e7eca264f2fd1c825a34"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3812.JPG": {
+      "configVersion": 1,
+      "originalBytes": 1079733,
+      "optimizedBytes": 494753,
+      "optimizedSha256": "10be361fe450c3ebce9499c8cae6b99a481e1147880ce54b5ba7e1a77c06b68d"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3813.JPG": {
+      "configVersion": 1,
+      "originalBytes": 916421,
+      "optimizedBytes": 401299,
+      "optimizedSha256": "fcbcda64b8682459248223640b294cba77c21b42fd6d142f57c2d594afb95e97"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3823.JPG": {
+      "configVersion": 1,
+      "originalBytes": 800807,
+      "optimizedBytes": 345999,
+      "optimizedSha256": "c4f4c8f806f29b3c2d79717031cfef207b8ce16fea5d1c737059dbe07bc02f84"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3825.JPG": {
+      "configVersion": 1,
+      "originalBytes": 843438,
+      "optimizedBytes": 330051,
+      "optimizedSha256": "e59b22bed02ade6de0beab8ac598381a5ba49b9f33c494e4b2ea631b7acf8748"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3828.JPG": {
+      "configVersion": 1,
+      "originalBytes": 995007,
+      "optimizedBytes": 416875,
+      "optimizedSha256": "87e1661038aa7febc81395bdd89fe0ec5076b5292ea69c78191cb66c1434162f"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3830.JPG": {
+      "configVersion": 1,
+      "originalBytes": 938037,
+      "optimizedBytes": 397345,
+      "optimizedSha256": "c9539cf33d9d2e0c99508d17aa36d6737f117a12424709170218dbfee0b8a2ba"
+    },
+    "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 894251,
+      "optimizedBytes": 353770,
+      "optimizedSha256": "70b516a65ae9f827d80cc2499b1f0b85c0e62291630b225000a4a531facf3168"
+    },
+    "public/photos/home-gallery/3.JPG": {
+      "configVersion": 1,
+      "originalBytes": 606595,
+      "optimizedBytes": 383472,
+      "optimizedSha256": "a6160d893a596bec4522ea51a8536b6671714056f936a7aa18a4879eabfc59ed"
+    },
+    "public/photos/home-gallery/4.jpg": {
+      "configVersion": 1,
+      "originalBytes": 364326,
+      "optimizedBytes": 364326,
+      "optimizedSha256": "078dcf5f425254a1f0d227f6e1afeb2446383aeedef396fa1e7c0da7c9ec9ab8"
+    },
+    "public/photos/officers/community-outreach/alaina.png": {
+      "configVersion": 1,
+      "originalBytes": 12650920,
+      "optimizedBytes": 9182042,
+      "optimizedSha256": "5c5dbe60e7aea28eea6d1bc7816b4471f9f2b697f1976432cb2eaf830c156f01"
+    },
+    "public/photos/officers/founder/andra.PNG": {
+      "configVersion": 1,
+      "originalBytes": 2504947,
+      "optimizedBytes": 2320965,
+      "optimizedSha256": "12feec02d45edf6b4ec2380c699e67a3d8ce4acdf794b13cce9e8150cc6c362e"
+    },
+    "public/photos/officers/president-elect/brody.jpeg": {
+      "configVersion": 1,
+      "originalBytes": 3222935,
+      "optimizedBytes": 864344,
+      "optimizedSha256": "e15923a575b897c81fb5b97351c0656f1570fc46d5db6e0c5705ae7fc823b2d0"
+    },
+    "public/photos/officers/treasurer/kanish.jpeg": {
+      "configVersion": 1,
+      "originalBytes": 2581247,
+      "optimizedBytes": 726130,
+      "optimizedSha256": "faa7209367ee2841e5f84798f6b093f6e6923ac3347fcf52268220f97b333217"
+    }
+  }
+}

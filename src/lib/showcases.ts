@@ -12,7 +12,9 @@ export function getVisibleShowcases(
   showcases: readonly Showcase[]
 ): Showcase[] {
   return showcases.filter(
-    (showcase) => !PLACEHOLDER_PHOTOS.has(showcase.photo)
+    (showcase) =>
+      showcase.status === "published" &&
+      !PLACEHOLDER_PHOTOS.has(showcase.photo)
   );
 }
 

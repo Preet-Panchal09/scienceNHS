@@ -9,9 +9,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "assets:report": "node scripts/optimize-assets.mjs --estimate-modern",
+    "assets:optimize": "node scripts/optimize-assets.mjs --write",
+    "assets:check": "node scripts/optimize-assets.mjs --check",
+    "assets:test": "node --test scripts/asset-optimization.test.mjs",
     "newsletter:draft": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/create-newsletter-draft.ts",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/lib/blogs.test.ts src/lib/events.test.ts src/lib/journal.test.ts src/lib/newsletter-command.test.ts src/lib/newsletter.test.ts src/lib/rate-limit.test.ts src/lib/resend-marketing.test.ts src/lib/showcases.test.ts",
+    "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/asset-optimization.test.mjs src/lib/blogs.test.ts src/lib/calendar-endpoint.test.ts src/lib/calendar.test.ts src/lib/content-revalidation.test.ts src/lib/content-schema.test.ts src/lib/dates.test.ts src/lib/events.test.ts src/lib/gallery.test.ts src/lib/journal.test.ts src/lib/newsletter-command.test.ts src/lib/newsletter-confirmation-store.test.ts src/lib/newsletter-consent.test.ts src/lib/newsletter-endpoints.test.ts src/lib/newsletter-popup.test.ts src/lib/newsletter.test.ts src/lib/rate-limit.test.ts src/lib/resend-marketing.test.ts src/lib/security-headers.test.ts src/lib/showcases.test.ts src/lib/structured-data.test.ts",
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
@@ -35,6 +39,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.0",
     "playwright": "^1.61.1",
+    "sharp": "^0.35.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   },

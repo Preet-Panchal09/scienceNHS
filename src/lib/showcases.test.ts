@@ -10,6 +10,7 @@ import {
 function showcase(overrides: Partial<Showcase> = {}): Showcase {
   return {
     id: "real-member",
+    status: "published",
     publishedAt: "2026-08-01",
     name: "Riley Chen",
     group: "Student",
@@ -36,6 +37,13 @@ test("an added spotlight replaces the empty state", () => {
   const realSpotlight = showcase();
 
   assert.deepEqual(getVisibleShowcases([realSpotlight]), [realSpotlight]);
+});
+
+test("draft spotlights remain hidden even if they contain complete content", () => {
+  const draft = showcase({ status: "draft" });
+
+  assert.deepEqual(getVisibleShowcases([draft]), []);
+  assert.deepEqual(getRecentShowcases([draft]), []);
 });
 
 test("spotlight publication dates must be real calendar dates", () => {

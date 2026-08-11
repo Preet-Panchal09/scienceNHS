@@ -37,7 +37,6 @@ export function Nav({ clubInfo }: { clubInfo: ClubInfo }) {
               width={32}
               height={32}
               className="object-contain"
-              suppressHydrationWarning
             />
           </div>
           <div>

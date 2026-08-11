@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogDetail } from "@/components/blog-detail";
 import { Footer } from "@/components/footer";
+import { JsonLdScript } from "@/components/json-ld";
 import { Nav } from "@/components/nav";
 import {
   loadBlog,
   loadClubInfo,
   loadPublishedBlogs,
 } from "@/lib/content";
+import { buildBlogPostingJsonLd } from "@/lib/structured-data";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
-}
-
-export async function generateStaticParams() {
-  return (await loadPublishedBlogs()).map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -40,6 +38,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       authors: [post.author],
       images: [{ url: post.coverImage, alt: post.coverAlt }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [{ url: post.coverImage, alt: post.coverAlt }],
+    },
   };
 }
 
@@ -54,6 +58,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLdScript data={buildBlogPostingJsonLd(post)} />
       <Nav clubInfo={clubInfo} />
       <BlogDetail post={post} posts={publishedBlogs} />
       <Footer />

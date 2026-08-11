@@ -29,7 +29,7 @@ export default async function HomePage() {
   return (
     <>
       <Nav clubInfo={clubInfo} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="overflow-hidden border-b border-border bg-paper">
           <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 lg:grid-cols-[0.88fr_1.12fr]">
             <div className="editorial-reveal flex flex-col justify-between px-6 py-12 sm:py-16 lg:pr-16 lg:py-20">

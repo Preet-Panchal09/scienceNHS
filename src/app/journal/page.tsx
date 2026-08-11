@@ -25,6 +25,7 @@ export default async function JournalPage() {
       <JournalClient
         entries={entries.map(toJournalSummary)}
         submissionUrl={journalSubmissionUrl}
+        contactHref={`mailto:${clubInfo.sponsors[0]?.email ?? clubInfo.email}`}
       />
       <Footer />
     </>

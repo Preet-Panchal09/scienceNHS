@@ -5,7 +5,7 @@ import { RefreshCw } from "lucide-react";
 
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <main className="flex min-h-[70svh] items-center bg-paper py-24">
+    <main id="main-content" tabIndex={-1} className="flex min-h-[70svh] items-center bg-paper py-24">
       <div
         className="mx-auto w-full max-w-7xl border-l-4 border-primary px-6 sm:pl-10"
         role="alert"

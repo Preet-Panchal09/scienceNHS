@@ -3,6 +3,7 @@ import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
 import Carousel from "@/components/ui/carousel-card";
+import { getGalleryImageAlt } from "@/lib/gallery";
 import {
   loadAboutGallery,
   loadClubInfo,
@@ -25,10 +26,10 @@ export default async function AboutPage() {
     loadAboutGallery(),
   ]);
   // Map aboutGallery to CardData format expected by the carousel
-  const cardData = aboutGallery.map((item, index) => ({
+  const cardData = aboutGallery.map((item) => ({
     imgUrl: item.image,
     content: item.label,
-    alt: `Center Grove Science NHS chapter activity, gallery photo ${index + 1}`,
+    alt: getGalleryImageAlt(item),
     subtitle: item.sublabel,
     caption: item.caption,
     aspect: item.aspect,
@@ -37,7 +38,7 @@ export default async function AboutPage() {
   return (
     <>
       <Nav clubInfo={clubInfo} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
 
       {/* ── HEADER ── */}
       <section className="editorial-reveal relative overflow-hidden border-b border-border py-32 lg:py-48">

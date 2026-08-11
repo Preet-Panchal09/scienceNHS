@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -180,16 +181,18 @@ function JournalLightbox({
 
           <div className="mt-10 border-t border-border pt-6 lg:mt-auto">
             <p className="max-w-md text-xs leading-5 text-muted-foreground">
-              Download the complete journal PDF to read the full work or keep a copy.
+              Open the journal page for its accessible web edition when available,
+              or keep a copy of the original PDF.
             </p>
-            <a
-              href={entry.pdfHref}
-              download
-              className="action-primary mt-4 w-full sm:w-fit"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download PDF
-            </a>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link href={`/journal/${entry.slug}`} className="action-primary" onClick={() => dialogRef.current?.close()}>
+                Read journal page
+              </Link>
+              <a href={entry.pdfHref} download className="action-secondary">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download PDF
+              </a>
+            </div>
           </div>
         </div>
       </article>
@@ -200,9 +203,11 @@ function JournalLightbox({
 export default function JournalClient({
   entries,
   submissionUrl,
+  contactHref,
 }: {
   entries: JournalSummary[];
   submissionUrl: string;
+  contactHref: string;
 }) {
   const [category, setCategory] = useState<"All" | JournalCategory>("All");
   const [query, setQuery] = useState("");
@@ -218,7 +223,7 @@ export default function JournalClient({
   }, [category, entries, query]);
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="grain relative overflow-hidden border-b border-border bg-paper">
         <div className="mx-auto grid min-h-[36rem] max-w-7xl lg:grid-cols-[1.15fr_0.85fr]">
           <div className="editorial-reveal flex flex-col justify-center px-6 py-16 sm:px-10 lg:py-24">
@@ -383,7 +388,7 @@ export default function JournalClient({
         </div>
       </section>
 
-      <JournalSubmissionCta submissionUrl={submissionUrl} />
+      <JournalSubmissionCta submissionUrl={submissionUrl} contactHref={contactHref} />
 
       {activeEntry ? (
         <JournalLightbox entry={activeEntry} onDismiss={() => setActiveEntry(null)} />

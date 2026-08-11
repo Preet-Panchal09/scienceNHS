@@ -22,9 +22,11 @@ import {
   Zap,
 } from "lucide-react";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
+import { EventCalendarActions } from "@/components/event-calendar-actions";
 import { PhotoCarousel } from "@/components/photo-carousel";
 import type { Event, EventImpact } from "@/data/types";
 import {
+  formatEventDate,
   formatSchoolYear,
   getEventDate,
   getEventHref,
@@ -45,6 +47,7 @@ const activityIcons: Record<string, LucideIcon> = {
 interface EventDetailProps {
   event: Event;
   events: Event[];
+  today: string;
 }
 
 interface DetailRow {
@@ -52,18 +55,6 @@ interface DetailRow {
   value: string;
   note?: string;
   icon: LucideIcon;
-}
-
-function formatEventDate(event: Event): string {
-  const date = getEventDate(event);
-  if (!date) return "";
-
-  return new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  }).format(date);
 }
 
 function getEventTime(event: Event): string {
@@ -128,7 +119,7 @@ function RelatedEventCard({ event }: { event: Event }) {
   );
 }
 
-export function EventDetail({ event, events }: EventDetailProps) {
+export function EventDetail({ event, events, today }: EventDetailProps) {
   const schoolYearStart = getSchoolYear(event);
   const schoolYear =
     schoolYearStart === null ? String(event.date?.year ?? "") : formatSchoolYear(schoolYearStart);
@@ -185,7 +176,7 @@ export function EventDetail({ event, events }: EventDetailProps) {
   ];
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <section className="grain bg-ink text-paper">
         <div className="mx-auto max-w-[90rem]">
           <nav aria-label="Breadcrumb" className="border-b border-white/10 px-6 py-3 lg:px-10">
@@ -228,6 +219,7 @@ export function EventDetail({ event, events }: EventDetailProps) {
                   <p>{event.location.name}</p>
                 </div>
               </div>
+              <EventCalendarActions event={event} today={today} />
             </div>
 
             <figure className="relative min-h-[23rem] overflow-hidden border-t border-white/10 lg:min-h-full lg:border-l lg:border-t-0">

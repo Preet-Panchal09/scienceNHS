@@ -22,7 +22,7 @@ export default async function DonatePage() {
   return (
     <>
       <Nav clubInfo={clubInfo} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <div className="border-b border-green-pale bg-green-ghost px-6 py-2.5">
           <p className="mx-auto max-w-7xl text-center text-xs text-primary">
             Donations are not open yet. This page explains what future support will make possible.

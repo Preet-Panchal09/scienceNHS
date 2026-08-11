@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { BlogPost } from "../data/types.ts";
 import {
+  formatBlogDate,
   getBlogDate,
+  getBlogSchoolYear,
   getPublishedBlogs,
   toBlogSummary,
 } from "./blogs.ts";
@@ -37,4 +39,13 @@ test("blog summaries omit article bodies from client payloads", () => {
   assert.equal(summary.slug, "chapter-notes");
   assert.equal(summary.readingTime, 1);
   assert.equal("body" in summary, false);
+});
+
+test("blog dates use the shared September school-year boundary", () => {
+  assert.equal(getBlogSchoolYear(post({ publishedAt: "2026-08-31" })), 2025);
+  assert.equal(getBlogSchoolYear(post({ publishedAt: "2026-09-01" })), 2026);
+  assert.equal(
+    formatBlogDate(post({ publishedAt: "2026-09-01" })),
+    "September 1, 2026"
+  );
 });

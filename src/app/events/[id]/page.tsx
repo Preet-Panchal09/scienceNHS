@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventDetail } from "@/components/event-detail";
 import { Footer } from "@/components/footer";
+import { JsonLdScript } from "@/components/json-ld";
 import { Nav } from "@/components/nav";
 import {
   loadClubInfo,
   loadEvent,
   loadPublishedEvents,
 } from "@/lib/content";
+import { buildEventJsonLd } from "@/lib/structured-data";
+import { getDateKeyInTimeZone } from "@/lib/dates";
 
 interface PageProps {
   params: Promise<{ id: string }>;
-}
-
-export async function generateStaticParams() {
-  return (await loadPublishedEvents()).map((event) => ({ id: event.id }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -43,6 +42,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: event.title,
+      description: event.descriptions.summary ?? event.descriptions.short,
+      images: [
+        {
+          url: event.primaryImage,
+          alt: `${event.title} at ${event.location.name}`,
+        },
+      ],
+    },
   };
 }
 
@@ -57,8 +67,13 @@ export default async function EventDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLdScript data={buildEventJsonLd(event)} />
       <Nav clubInfo={clubInfo} />
-      <EventDetail event={event} events={publishedEvents} />
+      <EventDetail
+        event={event}
+        events={publishedEvents}
+        today={getDateKeyInTimeZone(new Date())}
+      />
       <Footer />
     </>
   );

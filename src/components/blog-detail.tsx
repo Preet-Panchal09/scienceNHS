@@ -19,7 +19,7 @@ export function BlogDetail({ post, posts }: BlogDetailProps) {
   const olderPost = postIndex >= 0 ? posts[postIndex + 1] : undefined;
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <article>
         <header className="grain bg-ink text-paper">
           <nav

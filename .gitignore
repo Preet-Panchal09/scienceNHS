@@ -13,12 +13,20 @@
 # testing
 /coverage
 
+# local verification output
+/tmp/
+/playwright-report/
+/test-results/
+
 # next.js
 /.next/
 /out/
 
 # production
 /build
+
+# generated architecture analysis (regenerate locally with graphify)
+/graphify-out/
 
 # misc
 .DS_Store

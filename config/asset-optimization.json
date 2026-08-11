@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "roots": ["public"],
+  "extensions": [".jpg", ".jpeg", ".png"],
+  "minimumBytes": 307200,
+  "maximumLongEdge": 2560,
+  "minimumSavingsPercent": 3,
+  "jpeg": {
+    "quality": 84,
+    "progressive": true,
+    "mozjpeg": true
+  },
+  "png": {
+    "compressionLevel": 9,
+    "adaptiveFiltering": true,
+    "effort": 10
+  },
+  "webpReport": {
+    "quality": 82,
+    "effort": 6
+  }
+}

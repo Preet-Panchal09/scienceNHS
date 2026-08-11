@@ -23,7 +23,7 @@ export function LegalDocument({
   sections,
 }: LegalDocumentProps) {
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <header className="editorial-reveal border-b border-border bg-paper">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-16 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20 lg:py-24">
           <div>

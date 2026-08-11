@@ -52,6 +52,7 @@ function event(overrides: Partial<Event> = {}): Event {
 function showcase(overrides: Partial<Showcase> = {}): Showcase {
   return {
     id: "member",
+    status: "published",
     publishedAt: "2026-08-01",
     name: "Jordan Reed",
     group: "Student",
@@ -98,6 +99,34 @@ test("current-month issue selects only the newest monthly blog", () => {
   assert.equal(issue.blog, newest);
   assert.equal(issue.topicTitle, NEWSLETTER_TOPIC_TITLE_PLACEHOLDER);
   assert.equal(issue.topicParagraph, NEWSLETTER_TOPIC_PARAGRAPH_PLACEHOLDER);
+});
+
+test("newsletter month and event cutoff change at Indianapolis midnight", () => {
+  const augustEvent = event({
+    id: "august-last-day",
+    date: { month: "August", day: "31", year: 2026 },
+  });
+  const augustIssue = buildNewsletterIssue(
+    [blog({ publishedAt: "2026-08-31" })],
+    [augustEvent],
+    [],
+    [],
+    new Date("2026-09-01T03:59:59Z")
+  );
+  const septemberIssue = buildNewsletterIssue(
+    [blog({ publishedAt: "2026-08-31" })],
+    [augustEvent],
+    [],
+    [],
+    new Date("2026-09-01T04:00:00Z")
+  );
+
+  assert.equal(augustIssue.monthKey, "2026-08");
+  assert.equal(augustIssue.blog?.slug, "august-notes");
+  assert.equal(augustIssue.upcomingEvent?.id, "august-last-day");
+  assert.equal(septemberIssue.monthKey, "2026-09");
+  assert.equal(septemberIssue.blog, undefined);
+  assert.equal(septemberIssue.completedEvent?.id, "august-last-day");
 });
 
 test("issue selects the nearest upcoming event and most recent completed event", () => {
@@ -167,6 +196,58 @@ test("email HTML escapes content and marks the monthly topic for editing", () =>
   assert.match(html, /EDITABLE MONTHLY TOPIC START/);
   assert.match(html, /Edit before sending/);
   assert.match(html, /\{\{\{RESEND_UNSUBSCRIBE_URL\}\}\}/);
+});
+
+test("Resend HTML includes visual cards for events, spotlights, blog, and journal", () => {
+  const upcoming = event({
+    id: "upcoming",
+    primaryImage: "/photos/upcoming.jpg",
+    date: { month: "August", day: "22", year: 2026 },
+  });
+  const completed = event({
+    id: "completed",
+    primaryImage: "/photos/completed.jpg",
+    date: { month: "July", day: "29", year: 2026 },
+  });
+  const firstSpotlight = showcase({
+    id: "first",
+    photo: "/photos/first-member.jpg",
+    publishedAt: "2026-08-03",
+  });
+  const secondSpotlight = showcase({
+    id: "second",
+    photo: "/photos/second-member.jpg",
+    publishedAt: "2026-08-02",
+  });
+  const issue = buildNewsletterIssue(
+    [blog({ coverImage: "/photos/blog-cover.jpg" })],
+    [completed, upcoming],
+    [secondSpotlight, firstSpotlight],
+    [journal()],
+    new Date("2026-08-01T14:00:00Z")
+  );
+  const html = renderNewsletterHtml(
+    issue,
+    "https://example.org",
+    RESEND_UNSUBSCRIBE_URL
+  );
+
+  assert.equal(html.match(/<img\b/g)?.length, 6);
+  assert.match(html, /src="https:\/\/example\.org\/photos\/upcoming\.jpg"/);
+  assert.match(html, /src="https:\/\/example\.org\/photos\/completed\.jpg"/);
+  assert.match(html, /src="https:\/\/example\.org\/photos\/first-member\.jpg"/);
+  assert.match(html, /src="https:\/\/example\.org\/photos\/second-member\.jpg"/);
+  assert.match(html, /src="https:\/\/example\.org\/photos\/blog-cover\.jpg"/);
+  assert.match(
+    html,
+    /src="https:\/\/example\.org\/journals\/Soil%20Study\/main\.jpg"/
+  );
+  assert.match(html, /href="https:\/\/example\.org\/events\/upcoming"/);
+  assert.match(html, /href="https:\/\/example\.org\/events\/completed"/);
+  assert.match(html, /href="https:\/\/example\.org\/blogs\/august-notes"/);
+  assert.match(html, /href="https:\/\/example\.org\/journal\/soil-study"/);
+  assert.match(html, /class="stack-column"/);
+  assert.match(html, /@media only screen and \(max-width:680px\)/);
 });
 
 test("missing source content is omitted from HTML and plain text", () => {

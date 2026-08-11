@@ -1,5 +1,7 @@
 export interface GalleryItem {
   image: string;
+  /** A concise description of what is visibly pictured. */
+  alt?: string;
   label: string;
   aspect: `aspect-[${string}]` | "aspect-square" | "aspect-video";
   width?: number;
@@ -215,9 +217,11 @@ export interface JournalEntry {
 export type JournalSummary = Omit<JournalEntry, "status">;
 
 export type ShowcaseGroup = "Student" | "Alumni";
+export type ShowcaseStatus = "published" | "draft";
 
 export interface Showcase {
   id: string;
+  status: ShowcaseStatus;
   /** Public date the spotlight was published. Use YYYY-MM-DD. */
   publishedAt: string;
   name: string;

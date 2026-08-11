@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { getImageProps } from "next/image";
 import type PhotoSwipeLightbox from "photoswipe/lightbox";
 import type { GalleryItem } from "@/data/types";
+import { getGalleryImageAlt } from "@/lib/gallery";
 
 interface BentoLightboxProps {
   images: GalleryItem[];
@@ -37,9 +38,10 @@ function dimensionsFor(image: GalleryItem) {
 
 function slideFor(image: GalleryItem) {
   const dimensions = dimensionsFor(image);
+  const alt = getGalleryImageAlt(image);
   const { props } = getImageProps({
     src: image.image,
-    alt: image.label,
+    alt,
     width: dimensions.width,
     height: dimensions.height,
     sizes: "100vw",
@@ -48,7 +50,7 @@ function slideFor(image: GalleryItem) {
   return {
     src: props.src,
     srcset: props.srcSet,
-    alt: image.label,
+    alt,
     ...dimensions,
   };
 }

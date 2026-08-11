@@ -62,6 +62,17 @@ export async function POST(request: Request) {
     return json({ error: "Newsletter site URL configuration is invalid." }, 503);
   }
 
+  const requestBody = (await request.json().catch(() => null)) as {
+    force?: unknown;
+  } | null;
+  if (
+    requestBody === null ||
+    (requestBody.force !== undefined && typeof requestBody.force !== "boolean")
+  ) {
+    return json({ error: "Request body must contain a boolean force value." }, 400);
+  }
+  const force = requestBody.force === true;
+
   try {
     const [blogs, events, showcases, journalEntries, clubInfo] =
       await Promise.all([
@@ -85,7 +96,8 @@ export async function POST(request: Request) {
         html: renderNewsletterHtml(issue, siteUrl, RESEND_UNSUBSCRIBE_URL),
         text: renderNewsletterText(issue, siteUrl, RESEND_UNSUBSCRIBE_URL),
       },
-      { apiKey: resendApiKey, segmentId }
+      { apiKey: resendApiKey, segmentId },
+      { force }
     );
 
     return json({
@@ -93,7 +105,9 @@ export async function POST(request: Request) {
       issue: issue.monthKey,
       broadcastId: draft.id,
       created: draft.created,
+      updated: draft.updated,
       status: draft.status,
+      skippedReason: draft.skippedReason,
     });
   } catch (error) {
     console.error("Newsletter draft creation failed", error);

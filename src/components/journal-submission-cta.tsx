@@ -1,12 +1,15 @@
+import Link from "next/link";
 import { ExternalLink, Send } from "lucide-react";
 
 interface JournalSubmissionCtaProps {
   submissionUrl: string;
+  contactHref: string;
   compact?: boolean;
 }
 
 export function JournalSubmissionCta({
   submissionUrl,
+  contactHref,
   compact = false,
 }: JournalSubmissionCtaProps) {
   return (
@@ -45,6 +48,7 @@ export function JournalSubmissionCta({
         </p>
 
         {submissionUrl ? (
+          <>
           <a
             href={submissionUrl}
             target="_blank"
@@ -60,6 +64,15 @@ export function JournalSubmissionCta({
             Submit to the Journal
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
+          <p className={compact ? "mt-4 text-xs leading-5 text-muted-foreground" : "mt-4 max-w-2xl text-xs leading-5 text-paper/65"}>
+            This opens Google Forms in a new tab and may require Google sign-in.
+            Google processes the information you submit. Read our{" "}
+            <Link href="/legal/privacy" className="underline underline-offset-2">Privacy Notice</Link>{" "}
+            and{" "}
+            <Link href="/legal/terms#submissions" className="underline underline-offset-2">submission terms</Link>.
+            If you cannot use the form, <a href={contactHref} className="underline underline-offset-2">email a faculty sponsor</a>.
+          </p>
+          </>
         ) : (
           <div
             className={
