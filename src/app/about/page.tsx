@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
@@ -18,14 +19,32 @@ export const metadata: Metadata = {
     "Learn about Science National Honor Society at Center Grove High School — recognizing excellence in science and providing students with opportunities to lead, serve, and inspire.",
 };
 
-export default async function AboutPage() {
-  const [clubInfo, stats, leadership, aboutGallery] = await Promise.all([
-    loadClubInfo(),
-    loadStats(),
-    loadLeadership(),
-    loadAboutGallery(),
-  ]);
-  // Map aboutGallery to CardData format expected by the carousel
+function AboutGalleryLoading() {
+  return (
+    <div
+      className="min-h-[33rem] border-t border-ink bg-surface-soft sm:min-h-[38rem]"
+      role="status"
+      aria-label="Loading club photo gallery"
+    >
+      <span className="sr-only">Loading club photo gallery</span>
+    </div>
+  );
+}
+
+async function AboutGalleryCarousel() {
+  let aboutGallery;
+
+  try {
+    aboutGallery = await loadAboutGallery();
+  } catch (error) {
+    console.error("[about/gallery] Failed to load gallery", error);
+    return (
+      <p className="border-t border-ink py-8 text-sm text-muted-foreground" role="status">
+        Club photos are temporarily unavailable. The rest of the chapter page is still available.
+      </p>
+    );
+  }
+
   const cardData = aboutGallery.map((item) => ({
     imgUrl: item.image,
     content: item.label,
@@ -34,6 +53,16 @@ export default async function AboutPage() {
     caption: item.caption,
     aspect: item.aspect,
   }));
+
+  return <Carousel data={cardData} showCarousel />;
+}
+
+export default async function AboutPage() {
+  const [clubInfo, stats, leadership] = await Promise.all([
+    loadClubInfo(),
+    loadStats(),
+    loadLeadership(),
+  ]);
 
   return (
     <>
@@ -198,7 +227,9 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-6">
           <p className="eyebrow text-muted-foreground mb-3">Gallery</p>
           <h2 className="display text-[1.9rem] text-ink mb-10">Club in Action</h2>
-          <Carousel data={cardData} showCarousel />
+          <Suspense fallback={<AboutGalleryLoading />}>
+            <AboutGalleryCarousel />
+          </Suspense>
         </div>
       </section>
 

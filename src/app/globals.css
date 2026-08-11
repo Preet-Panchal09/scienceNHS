@@ -693,10 +693,13 @@ main:focus {
   .gallery-viewer__arrow {
     top: auto;
     bottom: 1rem;
+    z-index: 3;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .gallery-viewer__arrow--left {
-    right: 4.25rem;
+    right: 4.75rem;
     left: auto;
   }
 

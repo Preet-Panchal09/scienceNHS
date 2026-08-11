@@ -34,12 +34,11 @@ export function EventCalendarActions({
       </a>
       <a
         href={links.download}
-        download={`${event.id}.ics`}
         className="action-on-dark"
-        aria-label={`Download ${event.title} as an iCalendar file`}
+        aria-label={`Open ${event.title} as an iCalendar file`}
       >
         <Download className="h-4 w-4" aria-hidden="true" />
-        Download .ics
+        Apple / Outlook
       </a>
     </div>
   );

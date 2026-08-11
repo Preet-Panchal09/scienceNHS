@@ -15,6 +15,7 @@ import {
 
 interface EventsClientProps {
   events: EventSummary[];
+  today: string;
 }
 
 interface EventArchive {
@@ -149,8 +150,11 @@ function EventSection({
 export default function EventsClient({
   events,
   today,
-}: EventsClientProps & { today: string }) {
+}: EventsClientProps) {
   const archive = useMemo(() => buildEventArchive(events, today), [events, today]);
+  const hasUpcomingEvents = events.some(
+    (event) => (getEventDateKey(event) ?? "") >= today
+  );
   const [activeYear, setActiveYear] = useState(() => archive.schoolYears[0] ?? 0);
   const selectedYear = archive.schoolYears.includes(activeYear)
     ? activeYear
@@ -176,15 +180,24 @@ export default function EventsClient({
             <p className="hidden text-sm leading-relaxed text-muted-foreground lg:block">
               A school-year archive of hands-on learning, student leadership, and community service.
             </p>
-            <a
-              href="/events/calendar.ics"
-              download="center-grove-science-nhs-events.ics"
-              className="action-secondary mt-5"
-              aria-label="Download all upcoming Science NHS events as an iCalendar file"
-            >
-              <CalendarDays className="h-4 w-4" aria-hidden="true" />
-              Download upcoming events
-            </a>
+            {hasUpcomingEvents ? (
+              <a
+                href="/events/calendar.ics"
+                className="action-secondary mt-5"
+                aria-label="Add all upcoming Science NHS events to your calendar"
+              >
+                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                Add upcoming events
+              </a>
+            ) : (
+              <p
+                className="mt-5 inline-flex items-center gap-2 border border-border px-4 py-2 text-sm text-muted-foreground"
+                role="status"
+              >
+                <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                No upcoming events to add
+              </p>
+            )}
           </div>
         </div>
       </section>
