@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
-import { connection } from "next/server";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLdScript } from "@/components/json-ld";
@@ -52,16 +51,11 @@ export const metadata: Metadata = {
   },
 };
 
-// Editorial content is validated at request time instead of making a code build
-// depend on the current state of an external Supabase project. The individual
-// content loaders remain cached and tagged for fast, targeted refreshes.
 export const instant = false;
 
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  await connection();
-
   return (
     <html
       lang="en"

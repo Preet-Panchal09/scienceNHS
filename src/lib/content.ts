@@ -1,7 +1,6 @@
 import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
-import { connection } from "next/server";
 import { eventColors, navigation } from "@/config/site";
 import type {
   BlogPost,
@@ -176,7 +175,6 @@ async function loadEventsCached(): Promise<Event[]> {
 }
 
 export async function loadEvents(): Promise<Event[]> {
-  await connection();
   return loadEventsCached();
 }
 
@@ -196,7 +194,6 @@ async function loadBlogsCached(): Promise<BlogPost[]> {
 }
 
 export async function loadBlogs(): Promise<BlogPost[]> {
-  await connection();
   return loadBlogsCached();
 }
 
@@ -216,7 +213,6 @@ async function loadJournalEntriesCached(): Promise<JournalEntry[]> {
 }
 
 export async function loadJournalEntries(): Promise<JournalEntry[]> {
-  await connection();
   return loadJournalEntriesCached();
 }
 
@@ -240,7 +236,6 @@ async function loadShowcasesCached(): Promise<Showcase[]> {
 }
 
 export async function loadShowcases(): Promise<Showcase[]> {
-  await connection();
   return loadShowcasesCached();
 }
 
@@ -252,7 +247,6 @@ async function loadHomeGalleryCached(): Promise<GalleryItem[]> {
 }
 
 export async function loadHomeGallery(): Promise<GalleryItem[]> {
-  await connection();
   return loadHomeGalleryCached();
 }
 
@@ -264,7 +258,6 @@ async function loadAboutGalleryCached(): Promise<GalleryItem[]> {
 }
 
 export async function loadAboutGallery(): Promise<GalleryItem[]> {
-  await connection();
   return loadAboutGalleryCached();
 }
 
@@ -296,7 +289,6 @@ async function loadClubInfoCached(): Promise<ClubInfo> {
 }
 
 export async function loadClubInfo(): Promise<ClubInfo> {
-  await connection();
   return loadClubInfoCached();
 }
 
@@ -308,7 +300,6 @@ async function loadStatsCached() {
 }
 
 export async function loadStats() {
-  await connection();
   return loadStatsCached();
 }
 
@@ -320,7 +311,6 @@ async function loadLeadershipCached() {
 }
 
 export async function loadLeadership() {
-  await connection();
   return loadLeadershipCached();
 }
 
@@ -332,7 +322,6 @@ async function loadMissionPillarsCached() {
 }
 
 export async function loadMissionPillars() {
-  await connection();
   return loadMissionPillarsCached();
 }
 
@@ -348,7 +337,6 @@ async function loadFutureSupportAreasCached() {
 }
 
 export async function loadFutureSupportAreas() {
-  await connection();
   return loadFutureSupportAreasCached();
 }
 

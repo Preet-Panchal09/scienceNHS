@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import { Footer } from "@/components/footer";
@@ -28,6 +29,8 @@ export default function HomePage() {
 }
 
 async function HomePageContent() {
+  await connection();
+
   const [clubInfo, events, missionPillars, homeGallery] = await Promise.all([
     loadClubInfo(),
     loadEvents(),

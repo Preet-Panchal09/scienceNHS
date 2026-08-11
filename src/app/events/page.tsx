@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import EventsClient from "./events-client";
@@ -14,6 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default async function EventsPage() {
+  await connection();
+
   const [clubInfo, publishedEvents] = await Promise.all([
     loadClubInfo(),
     loadPublishedEvents(),
