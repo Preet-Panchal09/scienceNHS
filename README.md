@@ -34,6 +34,11 @@ add its `/photos/...` path and display metadata to the appropriate
 `gallery_items` record in Supabase. Event page URLs come from the event `id`;
 blog page URLs come from the post `slug`.
 
+To publish a scheduled event, follow the maintainer guide's
+[upcoming-event recipe](docs/codebase-guide/07-maintenance-recipes.md#publish-an-upcoming-event).
+The site automatically selects its upcoming presentation from the event date;
+no separate template flag is needed.
+
 Before committing new or replaced images, run `npm run assets:optimize`. The
 pipeline keeps every public URL and source extension stable, caps unusually
 large dimensions, recompresses JPEG/PNG files, strips embedded metadata, and

@@ -9,6 +9,7 @@ import {
   getNextEvent,
   getPublishedEvents,
   getSchoolYear,
+  isUpcomingEvent,
 } from "./events.ts";
 
 function event(overrides: Partial<Event> = {}): Event {
@@ -48,6 +49,13 @@ test("groups dates into September-based school years", () => {
   assert.equal(getSchoolYear(event({ date: { month: "Sep", day: "14", year: 2026 } })), 2026);
   assert.equal(getSchoolYear(event({ date: { month: "Jan", day: "14", year: 2027 } })), 2026);
   assert.equal(formatSchoolYear(2026), "2026-27");
+});
+
+test("treats events today and later as upcoming", () => {
+  assert.equal(isUpcomingEvent(event(), "2027-02-13"), true);
+  assert.equal(isUpcomingEvent(event(), "2027-02-14"), true);
+  assert.equal(isUpcomingEvent(event(), "2027-02-15"), false);
+  assert.equal(isUpcomingEvent(event({ date: null }), "2027-02-14"), false);
 });
 
 test("publishes only complete, dated, non-draft events", () => {

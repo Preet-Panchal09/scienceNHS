@@ -11,6 +11,7 @@ import {
   getEventDateKey,
   getEventHref,
   getSchoolYear,
+  isUpcomingEvent,
 } from "@/lib/events";
 
 interface EventsClientProps {
@@ -57,7 +58,15 @@ function buildEventArchive(
   return { schoolYears, upcoming, past };
 }
 
-function EventCard({ event, eager = false }: { event: EventSummary; eager?: boolean }) {
+function EventCard({
+  event,
+  eager = false,
+  upcoming = false,
+}: {
+  event: EventSummary;
+  eager?: boolean;
+  upcoming?: boolean;
+}) {
   const colors = eventColors[event.category];
 
   return (
@@ -85,12 +94,19 @@ function EventCard({ event, eager = false }: { event: EventSummary; eager?: bool
               {event.date?.month} {event.date?.year}
             </p>
           </div>
-          <span
-            className="shrink-0 border px-2.5 py-1 font-mono text-[0.6rem] font-medium"
-            style={{ background: colors.bg, color: colors.text }}
-          >
-            {event.category}
-          </span>
+          <div className="flex flex-col items-end gap-2">
+            {upcoming ? (
+              <span className="eyebrow border-l-2 border-primary pl-2 text-[0.58rem] text-primary">
+                Upcoming
+              </span>
+            ) : null}
+            <span
+              className="shrink-0 border px-2.5 py-1 font-mono text-[0.6rem] font-medium"
+              style={{ background: colors.bg, color: colors.text }}
+            >
+              {event.category}
+            </span>
+          </div>
         </div>
         <h3 className="mb-2 font-serif text-[1.05rem] leading-snug text-ink">
           {event.title}
@@ -109,7 +125,7 @@ function EventCard({ event, eager = false }: { event: EventSummary; eager?: bool
           </span>
         </div>
         <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-primary">
-          View details
+          {upcoming ? "Plan your visit" : "View recap"}
           <ArrowRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
       </div>
@@ -121,10 +137,12 @@ function EventSection({
   title,
   events,
   eagerFirstImage = false,
+  upcoming = false,
 }: {
   title: string;
   events: EventSummary[];
   eagerFirstImage?: boolean;
+  upcoming?: boolean;
 }) {
   if (events.length === 0) return null;
 
@@ -139,7 +157,12 @@ function EventSection({
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {events.map((event, index) => (
-            <EventCard key={event.id} event={event} eager={eagerFirstImage && index === 0} />
+            <EventCard
+              key={event.id}
+              event={event}
+              eager={eagerFirstImage && index === 0}
+              upcoming={upcoming}
+            />
           ))}
         </div>
       </div>
@@ -152,9 +175,7 @@ export default function EventsClient({
   today,
 }: EventsClientProps) {
   const archive = useMemo(() => buildEventArchive(events, today), [events, today]);
-  const hasUpcomingEvents = events.some(
-    (event) => (getEventDateKey(event) ?? "") >= today
-  );
+  const hasUpcomingEvents = events.some((event) => isUpcomingEvent(event, today));
   const [activeYear, setActiveYear] = useState(() => archive.schoolYears[0] ?? 0);
   const selectedYear = archive.schoolYears.includes(activeYear)
     ? activeYear
@@ -224,7 +245,7 @@ export default function EventsClient({
             </div>
           </section>
 
-          <EventSection title="Upcoming Events" events={upcoming} eagerFirstImage />
+          <EventSection title="Upcoming Events" events={upcoming} eagerFirstImage upcoming />
           <EventSection title="Past Events" events={past} eagerFirstImage={upcoming.length === 0} />
 
           {upcoming.length === 0 && past.length === 0 && (

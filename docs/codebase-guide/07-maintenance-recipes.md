@@ -28,6 +28,79 @@ Preview deployment whenever a change affects public content.
 Do not change an existing event ID casually. Add a redirect first if a URL truly
 must change.
 
+### Publish an upcoming event
+
+There is no separate upcoming-event flag. A published event whose date is today
+or later in the chapter's Indiana timezone automatically receives the upcoming
+card and detail-page treatment. The page uses future-facing labels, shows its
+calendar actions, and replaces an absent gallery with useful arrival and update
+information instead of an empty photo placeholder.
+
+1. Add and deploy a real event image at a stable path such as
+   `public/photos/events/elementary-science-night-26-27/main.jpg`. This can be a
+   flyer, venue image, or relevant chapter photo; a gallery is not required.
+2. In the Supabase `events` table, create the row as `draft` with:
+
+   - `id`: `elementary-science-night-26-27`;
+   - `category`: `Outreach`, `Internal`, `Community`, or `Fundraiser`;
+   - `event_date`: the real date in `YYYY-MM-DD` form;
+   - `featured`: `true` or `false`;
+   - `gallery_collection`: leave null unless preview images are ready.
+
+3. Use this minimal upcoming-event shape for the `data` JSON, replacing every
+   example value with confirmed information:
+
+```json
+{
+  "title": "Elementary Science Night",
+  "date": { "month": "October", "day": "8", "year": 2026 },
+  "time": {
+    "display": "6:00–8:00 PM",
+    "start": "6:00 PM",
+    "end": "8:00 PM",
+    "duration": "2 hours"
+  },
+  "location": {
+    "name": "Center Grove Elementary School",
+    "address": "Replace with the confirmed street address"
+  },
+  "descriptions": {
+    "short": "Science NHS members will lead hands-on stations for elementary students and their families.",
+    "summary": "Join Center Grove Science NHS for an evening of approachable, hands-on science built for young learners and their families.",
+    "purpose": "We are hosting this event to help younger students experience science as something they can test, build, and enjoy.",
+    "details": "Guests can expect student-led activity stations, simple demonstrations, and time to ask questions."
+  },
+  "primaryImage": "/photos/events/elementary-science-night-26-27/main.jpg",
+  "organizers": ["Center Grove Science NHS"],
+  "participants": ["Elementary students", "Families"],
+  "highlights": [
+    "Hands-on science stations",
+    "Student-led demonstrations",
+    "Activities designed for young learners"
+  ],
+  "learningObjectives": [
+    "Ask a testable question and make an observation",
+    "Connect a visible result to a scientific idea"
+  ]
+}
+```
+
+4. Make `event_date` and `data.date` describe the same calendar day. The column
+   controls database ordering; the JSON date controls validation and display.
+5. Keep the wording future-facing. For an upcoming event, `purpose` appears
+   under “Why we're hosting it,” `details` appears under “What to expect,” and
+   `highlights` appears under “What to look forward to.” Optional activities,
+   objectives, and planned numeric facts render only when supplied.
+6. Change `status` to `published`, then verify the Upcoming Events section,
+   `/events/<id>`, both calendar links, the home-page next-event card, and the
+   newsletter preview if one is being prepared.
+7. After the event, update the descriptions to past tense and add real gallery,
+   impact, lessons, and recap content when available. Once the date is in the
+   past, the same page automatically switches to the recap presentation.
+
+Do not publish guessed details. Keep the row as a draft until its date, display
+time, location, description, and primary image are real and reviewable.
+
 ## Add a blog post
 
 1. Choose a stable lowercase hyphenated `slug`.

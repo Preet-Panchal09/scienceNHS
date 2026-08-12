@@ -52,6 +52,12 @@ have gallery photos, activities, goals, learning objectives, skills, highlights,
 impact/statistics, timeline items, lessons, quotes, related event IDs, CTA copy,
 and a custom status badge. Empty optional sections are not rendered.
 
+The server-provided date also selects the presentation. Events dated today or
+later use future-facing headings and calls to action. If they have no gallery,
+the detail page renders a before-the-event planning checklist rather than a
+missing-photo state. Past events retain the recap and photo-record presentation;
+edit their descriptions from future to past tense after they occur.
+
 Related event links come from the full published event list. Keep
 `relatedEventIds` synchronized with real stable IDs.
 

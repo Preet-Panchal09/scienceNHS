@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  CalendarCheck2,
   CalendarDays,
   Check,
   Clock3,
@@ -31,6 +32,7 @@ import {
   getEventDate,
   getEventHref,
   getSchoolYear,
+  isUpcomingEvent,
 } from "@/lib/events";
 
 const activityIcons: Record<string, LucideIcon> = {
@@ -62,12 +64,20 @@ function getEventTime(event: Event): string {
   return event.time.start ?? event.time.display;
 }
 
-function MetricPanel({ metrics }: { metrics: EventImpact[] }) {
+function MetricPanel({
+  metrics,
+  upcoming,
+}: {
+  metrics: EventImpact[];
+  upcoming: boolean;
+}) {
   return (
     <aside className="grain bg-ink px-7 py-9 text-paper sm:px-10 sm:py-11" aria-labelledby="impact-heading">
-      <p className="eyebrow mb-3 text-primary">Measured impact</p>
+      <p className="eyebrow mb-3 text-primary">
+        {upcoming ? "Event at a glance" : "Measured impact"}
+      </p>
       <h2 id="impact-heading" className="display max-w-sm text-[2rem] text-paper sm:text-[2.35rem]">
-        The work, in numbers.
+        {upcoming ? "The plan, in numbers." : "The work, in numbers."}
       </h2>
       <dl className="mt-10 divide-y divide-white/15 border-y border-white/15">
         {metrics.map((metric) => (
@@ -119,7 +129,72 @@ function RelatedEventCard({ event }: { event: Event }) {
   );
 }
 
+function UpcomingPlanningSection({ event }: { event: Event }) {
+  const checkpoints = [
+    {
+      number: "01",
+      label: "Save the date",
+      description: `${formatEventDate(event)} at ${getEventTime(event)}. Use the calendar links above so it does not get lost in the week.`,
+    },
+    {
+      number: "02",
+      label: "Know where to go",
+      description: event.location.address
+        ? `${event.location.name}, ${event.location.address}.`
+        : `${event.location.name}. Any room or arrival notes will be posted here when confirmed.`,
+    },
+    {
+      number: "03",
+      label: "Check back before the event",
+      description:
+        "This page is the current source for schedule, location, and activity updates from Center Grove Science NHS.",
+    },
+  ];
+
+  return (
+    <section
+      className="border-y border-border bg-surface-soft py-20 lg:py-24"
+      aria-labelledby="before-you-go-heading"
+    >
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+        <div>
+          <p className="eyebrow mb-3 text-primary">Before the event</p>
+          <h2
+            id="before-you-go-heading"
+            className="display max-w-md text-[2.3rem] text-ink sm:text-[2.8rem]"
+          >
+            Three things to do before you arrive.
+          </h2>
+          <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">
+            No recap photos yet, because this event is still ahead. Everything useful for planning is collected here instead.
+          </p>
+        </div>
+        <ol className="border-t border-ink/15">
+          {checkpoints.map((checkpoint) => (
+            <li
+              key={checkpoint.number}
+              className="grid gap-3 border-b border-ink/15 py-6 sm:grid-cols-[3rem_10rem_1fr] sm:gap-5"
+            >
+              <span className="font-mono text-xs text-primary tabular-nums">
+                {checkpoint.number}
+              </span>
+              <h3 className="font-serif text-lg leading-snug text-ink">
+                {checkpoint.label}
+              </h3>
+              <p className="text-sm leading-6 text-muted-foreground">
+                {checkpoint.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export function EventDetail({ event, events, today }: EventDetailProps) {
+  const upcoming = isUpcomingEvent(event, today);
+  const statusLabel = event.statusBadge?.label ?? "Upcoming event";
   const schoolYearStart = getSchoolYear(event);
   const schoolYear =
     schoolYearStart === null ? String(event.date?.year ?? "") : formatSchoolYear(schoolYearStart);
@@ -167,10 +242,13 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
   ];
 
   const quickFacts: Array<{ label: string; value: string; icon: LucideIcon }> = [
+    ...(upcoming
+      ? [{ label: "Status", value: statusLabel, icon: CalendarCheck2 }]
+      : []),
     { label: "School year", value: schoolYear, icon: CalendarDays },
     { label: "Category", value: event.category, icon: Award },
     ...(event.time.duration ? [{ label: "Duration", value: event.time.duration, icon: Clock3 }] : []),
-    ...(event.gallery?.length
+    ...(!upcoming && event.gallery?.length
       ? [{ label: "Photo record", value: `${event.gallery.length} images`, icon: Images }]
       : []),
   ];
@@ -196,6 +274,12 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
           <div className="grid lg:min-h-[42rem] lg:grid-cols-[0.84fr_1.16fr]">
             <div className="editorial-reveal flex flex-col justify-center px-6 py-14 sm:px-10 sm:py-16 lg:py-20 xl:px-16">
               <div className="mb-7 flex flex-wrap items-center gap-3">
+                {upcoming ? (
+                  <span className="inline-flex items-center gap-2 border border-primary/65 bg-primary/10 px-3 py-1.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-paper">
+                    <span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />
+                    {statusLabel}
+                  </span>
+                ) : null}
                 <span className="border border-primary/65 bg-primary/10 px-3 py-1.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.14em] text-paper">
                   {schoolYear} school year
                 </span>
@@ -233,8 +317,17 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_58%,oklch(.13_.012_25/.72)_100%)]" aria-hidden="true" />
               <figcaption className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-6 text-xs text-paper/75 sm:bottom-7 sm:left-8 sm:right-8">
-                <span className="max-w-sm">{event.galleryCaption ?? "A field record from this Science NHS event."}</span>
-                {event.gallery?.length ? <span className="shrink-0 font-mono tabular-nums">01 / {String(event.gallery.length).padStart(2, "0")}</span> : null}
+                <span className="max-w-sm">
+                  {event.galleryCaption ??
+                    (upcoming
+                      ? "A preview for this upcoming Center Grove Science NHS event."
+                      : "A field record from this Science NHS event.")}
+                </span>
+                {event.gallery?.length ? (
+                  <span className="shrink-0 font-mono tabular-nums">
+                    {upcoming ? "Event preview" : `01 / ${String(event.gallery.length).padStart(2, "0")}`}
+                  </span>
+                ) : null}
               </figcaption>
             </figure>
           </div>
@@ -259,9 +352,13 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
       <section className="bg-paper py-20 lg:py-28" aria-labelledby="overview-heading">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)] lg:gap-20">
           <div>
-            <p className="eyebrow mb-4 text-primary">The story</p>
+            <p className="eyebrow mb-4 text-primary">
+              {upcoming ? "Plan your visit" : "The story"}
+            </p>
             <h2 id="overview-heading" className="display max-w-3xl text-[2.35rem] text-ink sm:text-[3.2rem]">
-              More than an event — a chance to put science into practice.
+              {upcoming
+                ? `What to know before ${event.title}.`
+                : "More than an event — a chance to put science into practice."}
             </h2>
             <p className="mt-8 max-w-3xl text-lg leading-8 text-ink/78">{event.descriptions.short}</p>
 
@@ -269,13 +366,17 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
               <div className="mt-12 grid gap-9 border-t border-ink/15 pt-9 md:grid-cols-2">
                 {event.descriptions.purpose && (
                   <article>
-                    <p className="eyebrow mb-3 text-muted-foreground">Why we did it</p>
+                    <p className="eyebrow mb-3 text-muted-foreground">
+                      {upcoming ? "Why we're hosting it" : "Why we did it"}
+                    </p>
                     <p className="leading-7 text-ink/78">{event.descriptions.purpose}</p>
                   </article>
                 )}
                 {event.descriptions.details && (
                   <article>
-                    <p className="eyebrow mb-3 text-muted-foreground">What participants did</p>
+                    <p className="eyebrow mb-3 text-muted-foreground">
+                      {upcoming ? "What to expect" : "What participants did"}
+                    </p>
                     <p className="leading-7 text-ink/78">{event.descriptions.details}</p>
                   </article>
                 )}
@@ -310,11 +411,17 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
           <div className="mx-auto max-w-7xl px-6">
             <div className="mb-10 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
               <div>
-                <p className="eyebrow mb-3 text-primary">In the room</p>
-                <h2 id="activities-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">What the work looked like.</h2>
+                <p className="eyebrow mb-3 text-primary">
+                  {upcoming ? "On the plan" : "In the room"}
+                </p>
+                <h2 id="activities-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">
+                  {upcoming ? "What you can expect." : "What the work looked like."}
+                </h2>
               </div>
               <p className="max-w-md text-sm leading-6 text-muted-foreground md:justify-self-end">
-                Each activity connected a visible, hands-on task to the scientific thinking behind it.
+                {upcoming
+                  ? "Each planned activity connects a hands-on task to the scientific thinking behind it."
+                  : "Each activity connected a visible, hands-on task to the scientific thinking behind it."}
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -348,8 +455,12 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
           <div className="mx-auto grid max-w-7xl items-start gap-14 px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             {event.highlights?.length ? (
               <div>
-                <p className="eyebrow mb-3 text-primary">Highlights</p>
-                <h2 id="highlights-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">What stood out.</h2>
+                <p className="eyebrow mb-3 text-primary">
+                  {upcoming ? "On the agenda" : "Highlights"}
+                </p>
+                <h2 id="highlights-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">
+                  {upcoming ? "What to look forward to." : "What stood out."}
+                </h2>
                 <ol className="mt-10 border-t border-ink/15">
                   {event.highlights.map((highlight, index) => (
                     <li key={highlight} className="grid grid-cols-[2.25rem_1fr] gap-4 border-b border-ink/15 py-5">
@@ -360,7 +471,7 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
                 </ol>
               </div>
             ) : <div />}
-            {metrics.length ? <MetricPanel metrics={metrics} /> : null}
+            {metrics.length ? <MetricPanel metrics={metrics} upcoming={upcoming} /> : null}
           </div>
         </section>
       ) : null}
@@ -369,8 +480,12 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
         <section className="bg-paper py-20 lg:py-28" aria-labelledby="learning-heading">
           <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
-              <p className="eyebrow mb-3 text-primary">What we learned</p>
-              <h2 id="learning-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">Every event leaves a better playbook.</h2>
+              <p className="eyebrow mb-3 text-primary">
+                {upcoming ? "What you'll explore" : "What we learned"}
+              </p>
+              <h2 id="learning-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">
+                {upcoming ? "Come ready to ask, test, and discover." : "Every event leaves a better playbook."}
+              </h2>
               {event.skills?.length ? (
                 <div className="mt-8 flex flex-wrap gap-x-4 gap-y-3" aria-label="Skills developed">
                   {event.skills.map((skill) => (
@@ -384,7 +499,9 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
                 <article>
                   <div className="mb-5 flex items-center gap-3">
                     <Lightbulb className="h-5 w-5 text-primary" aria-hidden="true" />
-                    <h3 className="font-serif text-xl text-ink">Lessons to carry forward</h3>
+                    <h3 className="font-serif text-xl text-ink">
+                      {upcoming ? "Planning notes" : "Lessons to carry forward"}
+                    </h3>
                   </div>
                   <ul className="space-y-4">
                     {event.lessonsLearned.map((lesson) => (
@@ -414,41 +531,59 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
         </section>
       ) : null}
 
-      <section className="border-y border-border bg-surface-soft py-20 lg:py-24" aria-labelledby="gallery-heading">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-10 grid gap-5 border-b border-ink/15 pb-7 md:grid-cols-[1fr_0.75fr] md:items-end">
-            <div>
-              <p className="eyebrow mb-3 text-primary">Photo record</p>
-              <h2 id="gallery-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">Scenes from the event.</h2>
+      {upcoming && !event.gallery?.length ? (
+        <UpcomingPlanningSection event={event} />
+      ) : (
+        <section className="border-y border-border bg-surface-soft py-20 lg:py-24" aria-labelledby="gallery-heading">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="mb-10 grid gap-5 border-b border-ink/15 pb-7 md:grid-cols-[1fr_0.75fr] md:items-end">
+              <div>
+                <p className="eyebrow mb-3 text-primary">
+                  {upcoming ? "Event preview" : "Photo record"}
+                </p>
+                <h2 id="gallery-heading" className="display text-[2.3rem] text-ink sm:text-[2.8rem]">
+                  {upcoming ? "A preview of what's ahead." : "Scenes from the event."}
+                </h2>
+              </div>
+              <p className="max-w-lg text-sm leading-6 text-muted-foreground md:justify-self-end">
+                {event.galleryCaption ??
+                  (upcoming
+                    ? "Preview images and context for what Center Grove Science NHS is preparing."
+                    : "A closer look at the people, process, and discoveries that shaped the day.")}
+              </p>
             </div>
-            <p className="max-w-lg text-sm leading-6 text-muted-foreground md:justify-self-end">
-              {event.galleryCaption ?? "A closer look at the people, process, and discoveries that shaped the day."}
-            </p>
+            {event.gallery?.length ? (
+              <PhotoCarousel slides={event.gallery} />
+            ) : (
+              <div className="border border-dashed border-border bg-paper px-6 py-16 text-center">
+                <Images className="mx-auto h-6 w-6 text-primary" aria-hidden="true" />
+                <p className="mt-4 text-sm font-semibold text-ink">The photo record is still being prepared.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Check back as images from this event are added.</p>
+              </div>
+            )}
           </div>
-          {event.gallery?.length ? (
-            <PhotoCarousel slides={event.gallery} />
-          ) : (
-            <div className="border border-dashed border-border bg-paper px-6 py-16 text-center">
-              <Images className="mx-auto h-6 w-6 text-primary" aria-hidden="true" />
-              <p className="mt-4 text-sm font-semibold text-ink">The photo record is still being prepared.</p>
-              <p className="mt-1 text-xs text-muted-foreground">Check back as images from this event are added.</p>
-            </div>
-          )}
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="grain bg-ink py-16 text-paper lg:py-20" aria-labelledby="cta-heading">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
-            <p className="eyebrow mb-3 text-primary">Explore more</p>
-            <h2 id="cta-heading" className="display max-w-2xl text-[2.35rem] text-paper sm:text-[3.2rem]">Interested in the next one?</h2>
+            <p className="eyebrow mb-3 text-primary">
+              {upcoming ? "Stay connected" : "Explore more"}
+            </p>
+            <h2 id="cta-heading" className="display max-w-2xl text-[2.35rem] text-paper sm:text-[3.2rem]">
+              {upcoming ? "Make this event part of your calendar." : "Interested in the next one?"}
+            </h2>
             <p className="mt-5 max-w-2xl leading-7 text-paper/68">
-              {event.ctaText ?? "Explore more outreach, service, and hands-on learning from Center Grove Science NHS."}
+              {event.ctaText ??
+                (upcoming
+                  ? "Save the date above, then check this page again before the event for the latest plan."
+                  : "Explore more outreach, service, and hands-on learning from Center Grove Science NHS.")}
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <Link href="/events" className="action-on-dark">
-              View other events
+              {upcoming ? "Browse all events" : "View other events"}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -488,8 +623,12 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
             <>
               <div className="mb-8 flex items-end justify-between gap-6">
                 <div>
-                  <p className="eyebrow mb-3 text-primary">Keep exploring</p>
-                  <h2 id="related-heading" className="display text-[2.2rem] text-ink sm:text-[2.65rem]">Related events.</h2>
+                  <p className="eyebrow mb-3 text-primary">
+                    {upcoming ? "See the work" : "Keep exploring"}
+                  </p>
+                  <h2 id="related-heading" className="display text-[2.2rem] text-ink sm:text-[2.65rem]">
+                    {upcoming ? "What Science NHS has been doing." : "Related events."}
+                  </h2>
                 </div>
                 <Link href="/events" className="hidden items-center gap-2 text-sm font-semibold text-primary sm:inline-flex">
                   Full archive

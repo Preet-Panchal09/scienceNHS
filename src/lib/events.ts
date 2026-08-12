@@ -69,6 +69,14 @@ export function getEventDate(event: DatedEvent): Date | null {
   return key ? parseDateOnly(key) : null;
 }
 
+export function isUpcomingEvent(
+  event: DatedEvent,
+  todayKey: string
+): boolean {
+  const eventKey = getEventDateKey(event);
+  return eventKey !== null && eventKey >= todayKey;
+}
+
 export function getSchoolYear(event: DatedEvent): number | null {
   const key = getEventDateKey(event);
   return key ? getSchoolYearStartForDateOnly(key) : null;
