@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
+import Image from "next/image";
 
 export function HomePageLoading() {
   return (
@@ -9,9 +11,13 @@ export function HomePageLoading() {
       <header className="sticky top-0 z-50 border-b border-border bg-surface/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center border border-primary font-mono text-[0.6rem] font-semibold tracking-[0.08em] text-primary">
-              SNHS
-            </span>
+            <Image
+              src="/trojan-logo.png"
+              alt="Center Grove High School Trojans logo"
+              width="32"
+              height="32"
+              className="object-contain"
+            />
             <span>
               <span className="block font-serif text-[1rem] leading-none text-ink">
                 SNHS
@@ -27,8 +33,8 @@ export function HomePageLoading() {
               href={"/"}
               aria-hidden="true"
               className={cn(
-                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
-              )}
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-100 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] font-medium")
+              }
             >
               Home
             </Link>
@@ -37,7 +43,7 @@ export function HomePageLoading() {
               href={"/events"}
               aria-hidden="true"
               className={cn(
-                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 text-ink text-muted-foreground hover:text-foreground"
               )}
             >
               Events
@@ -47,17 +53,17 @@ export function HomePageLoading() {
               href={"/blogs"}
               aria-hidden="true"
               className={cn(
-                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 text-ink text-muted-foreground hover:text-foreground"
               )}
             >
-              Blogs
+              Blog
             </Link>
             <Link
               key={"/journal"}
               href={"/journal"}
               aria-hidden="true"
               className={cn(
-                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 text-ink text-muted-foreground hover:text-foreground"
               )}
             >
               Journal
@@ -67,7 +73,7 @@ export function HomePageLoading() {
               href={"/showcases"}
               aria-hidden="true"
               className={cn(
-                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 text-ink text-muted-foreground hover:text-foreground"
               )}
             >
               Spotlights
@@ -77,7 +83,7 @@ export function HomePageLoading() {
               href={"/about"}
               aria-hidden="true"
               className={cn(
-                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 text-ink text-muted-foreground hover:text-foreground"
               )}
             >
               About
@@ -118,6 +124,15 @@ export function HomePageLoading() {
                 <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
                   Center Grove students turn what they learn into science nights, lab experiences, and hands-on outreach for younger learners across our community.
                 </p>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <Link href="/events" className="action-primary">
+                    Explore our events
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link href="/about" className="action-secondary">
+                    Meet the chapter
+                  </Link>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 border-t border-ink/20 pt-4 text-sm text-muted-foreground sm:grid-cols-3">
@@ -130,7 +145,7 @@ export function HomePageLoading() {
             <div className="image-frame relative min-h-[52svh] overflow-hidden border-x-0 border-b-0 lg:min-h-full lg:border-y-0 lg:border-r-0">
               <ImageWithSkeleton
                 src="/photos/events/Fall_Fest_Table-25-26/IMG_2256.JPG"
-                alt=""
+                alt="Science NHS members working together at a Center Grove event"
                 fill
                 preload
                 sizes="(max-width: 1024px) 100vw, 56vw"
