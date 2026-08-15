@@ -54,22 +54,14 @@ isDeliveryConfigured() {
   const { apiKey, from, segmentId, confirmationSecret } =
     deliveryConfiguration();
 
-  const checks = {
-    hasApiKey: Boolean(apiKey),
-    hasFrom: Boolean(from),
-    hasSegmentId: Boolean(segmentId),
-    validConfirmationSecret:
-      isNewsletterConfirmationSecretValid(confirmationSecret),
-    validSenderDomain: isNewsletterSenderForDomain(
-      from,
-      NEWSLETTER_SENDING_DOMAIN
-    ),
-    correctSiteOrigin: siteUrl === NEWSLETTER_SITE_ORIGIN,
-  };
-
-  console.log("Newsletter delivery configuration:", checks);
-
-  return Object.values(checks).every(Boolean);
+  return Boolean(
+    apiKey &&
+      from &&
+      segmentId &&
+      isNewsletterConfirmationSecretValid(confirmationSecret) &&
+      isNewsletterSenderForDomain(from, NEWSLETTER_SENDING_DOMAIN) &&
+      siteUrl === NEWSLETTER_SITE_ORIGIN
+  );
 },
   createConfirmationToken(email) {
     const secret = deliveryConfiguration().confirmationSecret;
