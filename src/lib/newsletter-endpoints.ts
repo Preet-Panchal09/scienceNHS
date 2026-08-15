@@ -241,12 +241,18 @@ export function createNewsletterConfirmationHandlers(
 
   async function POST(request: Request): Promise<Response> {
     if (!hasTrustedOrigin(request)) {
-      return confirmationPage(
-        "Confirmation not accepted",
-        "Please open the link from your email again.",
-        { status: 403 }
-      );
-    }
+  console.error("Newsletter confirmation origin check failed", {
+    origin: request.headers.get("origin"),
+    secFetchSite: request.headers.get("sec-fetch-site"),
+    urlOrigin: new URL(request.url).origin,
+  });
+
+  return confirmationPage(
+    "Confirmation not accepted",
+    "Please open the link from your email again.",
+    { status: 403 }
+  );
+}
     if (
       request.headers.get("content-type")?.split(";", 1)[0] !==
       "application/x-www-form-urlencoded"
