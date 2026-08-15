@@ -140,7 +140,7 @@ export function createNewsletterSubscribeHandler(
       console.error(
         "Newsletter signup could not determine a trusted request identity."
       );
-      return json("We couldnâ€™t add you just now. Please try again.", 503);
+      return json("We couldn't add you just now. Please try again.", 503);
     }
 
     try {
@@ -157,12 +157,12 @@ export function createNewsletterSubscribeHandler(
       }
     } catch (error) {
       console.error("Newsletter signup rate limiting failed", error);
-      return json("We couldnâ€™t add you just now. Please try again.", 503);
+      return json("We couldn't add you just now. Please try again.", 503);
     }
 
     if (!dependencies.isDeliveryConfigured()) {
       console.error("Newsletter signup is missing Resend marketing configuration.");
-      return json("We couldnâ€™t add you just now. Please try again.", 503);
+      return json("We couldn't add you just now. Please try again.", 503);
     }
 
     try {
@@ -186,7 +186,7 @@ export function createNewsletterSubscribeHandler(
       }
     } catch (error) {
       console.error("Newsletter subscription failed", error);
-      return json("We couldnâ€™t add you just now. Please try again.", 503);
+      return json("We couldn't add you just now. Please try again.", 503);
     }
 
     return json(
