@@ -41,16 +41,20 @@ export class RateLimitStoreError extends Error {
 }
 
 function assertOptions(options: NewsletterRateLimitOptions): void {
-  if (
-    !Number.isInteger(options.identityLimit) ||
-    !Number.isInteger(options.emailLimit) ||
-    !Number.isInteger(options.windowSeconds) ||
-    options.identityLimit < 1 ||
-    options.emailLimit < 1 ||
-    options.windowSeconds < 1 ||
-    Buffer.byteLength(options.secret, "utf8") < 32
-  ) {
-    throw new Error("Rate-limit values must be positive integers.");
+  if (!Number.isInteger(options.identityLimit) || options.identityLimit < 1) {
+    throw new Error(`Invalid identityLimit: ${options.identityLimit}`);
+  }
+
+  if (!Number.isInteger(options.emailLimit) || options.emailLimit < 1) {
+    throw new Error(`Invalid emailLimit: ${options.emailLimit}`);
+  }
+
+  if (!Number.isInteger(options.windowSeconds) || options.windowSeconds < 1) {
+    throw new Error(`Invalid windowSeconds: ${options.windowSeconds}`);
+  }
+
+  if (Buffer.byteLength(options.secret, "utf8") < 32) {
+    throw new Error("NEWSLETTER_RATE_LIMIT_SECRET is missing or too short.");
   }
 }
 
