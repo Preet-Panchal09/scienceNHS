@@ -46,9 +46,19 @@ function json(message: string, status = 200, headers?: HeadersInit) {
 }
 
 function hasTrustedOrigin(request: Request): boolean {
-  if (request.headers.get("sec-fetch-site") === "cross-site") return false;
+  const secFetchSite = request.headers.get("sec-fetch-site");
+
+  if (secFetchSite === "cross-site") return false;
 
   const origin = request.headers.get("origin");
+
+  // Some same-origin form submissions can legitimately send
+  // Origin: null. Only accept that case when Fetch Metadata confirms
+  // the request is same-origin.
+  if (origin === "null") {
+    return secFetchSite === "same-origin";
+  }
+
   if (!origin) return true;
 
   try {
