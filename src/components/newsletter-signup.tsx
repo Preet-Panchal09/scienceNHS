@@ -56,7 +56,8 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
     form.reset();
     setState("success");
     setMessage(
-      result.message ?? "You're on the list. Look for the next monthly edition.",
+      result.message ??
+        "Check your inbox for a confirmation link. You are not subscribed until you confirm.",
     );
     onSuccess?.();
   }
@@ -117,6 +118,23 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
         <p className="text-sm font-medium text-primary" role="alert">
           {message}
         </p>
+      ) : state === "success" ? (
+        <div
+          className="flex items-start gap-3 border-l-2 border-primary pl-4"
+          role="status"
+          aria-live="polite"
+        >
+          <Check
+            className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+            aria-hidden="true"
+          />
+          <div>
+            <p className="text-sm font-medium text-ink">Check your inbox</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              {message}
+            </p>
+          </div>
+        </div>
       ) : null}
     </form>
   );
@@ -197,7 +215,7 @@ export function NewsletterPopup() {
     window.setTimeout(() => {
       setOpen(false);
       window.requestAnimationFrame(() => setInvitationVisible(false));
-    }, 1200);
+    }, 3000);
   }
 
   if (!invitationVisible) return null;
@@ -265,7 +283,7 @@ export function NewsletterPopup() {
               One month of science, in one thoughtful read.
             </h2>
             <p id={descriptionId} className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Get the month’s new story, student and alumni spotlights, and the event to know about—sent at the start of each month.
+              Get the month's new story, student and alumni spotlights, and the event to know about—sent at the start of each month.
             </p>
             <div className="mt-7 border-t border-border pt-6">
               <NewsletterSignup onSuccess={complete} />
