@@ -294,6 +294,21 @@ test("confirmation POST activates the contact only after a valid token", async (
   ]);
 });
 
+test("confirmation POST accepts null origin for same-origin requests", async () => {
+  const handlers = createNewsletterConfirmationHandlers(
+    confirmationDependencies()
+  );
+
+  const response = await handlers.POST(
+    confirmationPostRequest("signed-token", {
+      origin: "null",
+      "sec-fetch-site": "same-origin",
+    })
+  );
+
+  assert.equal(response.status, 200);
+});
+
 test("confirmation endpoint rejects unsafe requests and fails on service outage", async (t) => {
   await t.test("cross-site request", async () => {
     const handlers = createNewsletterConfirmationHandlers(
