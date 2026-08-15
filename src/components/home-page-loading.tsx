@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ImageWithSkeleton } from "@/components/image-with-skeleton";
+import { cn } from "@/lib/utils";
+import { Loader2 } from "lucide-react";
 
 export function HomePageLoading() {
   return (
@@ -12,16 +14,85 @@ export function HomePageLoading() {
             </span>
             <span>
               <span className="block font-serif text-[1rem] leading-none text-ink">
-                Science NHS
+                SNHS
               </span>
               <span className="eyebrow mt-0.5 block text-[0.58rem] leading-none text-muted-foreground">
                 Center Grove High School
               </span>
             </span>
           </Link>
-          <span className="eyebrow text-[0.58rem] text-muted-foreground" aria-hidden="true">
-            Chapter record
-          </span>
+          <nav className="hidden items-center gap-7 lg:flex">
+            <Link
+              key={"/"}
+              href={"/"}
+              aria-hidden="true"
+              className={cn(
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Home
+            </Link>
+            <Link
+              key={"/events"}
+              href={"/events"}
+              aria-hidden="true"
+              className={cn(
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Events
+            </Link>
+            <Link
+              key={"/blogs"}
+              href={"/blogs"}
+              aria-hidden="true"
+              className={cn(
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Blogs
+            </Link>
+            <Link
+              key={"/journal"}
+              href={"/journal"}
+              aria-hidden="true"
+              className={cn(
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Journal
+            </Link>
+            <Link
+              key={"/showcases"}
+              href={"/showcases"}
+              aria-hidden="true"
+              className={cn(
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Spotlights
+            </Link>
+            <Link
+              key={"/about"}
+              href={"/about"}
+              aria-hidden="true"
+              className={cn(
+                "relative py-2 text-sm transition-colors duration-150 after:absolute after:inset-x-0 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:ease-[var(--ease-out)] hover:after:scale-x-100 focus-visible:after:scale-x-100 font-medium text-ink text-muted-foreground hover:text-foreground"
+              )}
+            >
+              About
+            </Link>
+          </nav>
+          <Link
+            href="/donate"
+            aria-hidden= "true"
+            className={cn(
+              "hidden h-9 items-center border px-5 text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:translate-y-px lg:inline-flex border-primary bg-primary text-white hover:bg-[oklch(.43_.19_24)]"
+            )}
+          >
+            Support SNHS
+          </Link>
+
         </div>
       </header>
 
@@ -34,7 +105,7 @@ export function HomePageLoading() {
           <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl grid-cols-1 lg:grid-cols-[0.88fr_1.12fr]">
             <div className="flex flex-col justify-between px-6 py-12 sm:py-16 lg:py-20 lg:pr-16">
               <p className="eyebrow max-w-lg text-muted-foreground">
-                Science NHS / Center Grove / Greenwood, Indiana
+                Center Grove High School / Chapter #1042 / Greenwood, Indiana
               </p>
 
               <div className="max-w-2xl py-16 lg:py-20">
@@ -45,15 +116,14 @@ export function HomePageLoading() {
                   Science Belongs In The <span className="text-primary">Community.</span>
                 </h1>
                 <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                  Opening the latest chapter stories, outreach events, and hands-on science from
-                  across our community.
+                  Center Grove students turn what they learn into science nights, lab experiences, and hands-on outreach for younger learners across our community.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 border-t border-ink/20 pt-4 text-sm text-muted-foreground sm:grid-cols-3">
                 <p className="py-2 sm:pr-4">Student-led at Center Grove</p>
-                <p className="border-border py-2 sm:border-l sm:px-4">Community science</p>
-                <p className="border-border py-2 sm:border-l sm:pl-4">Loading the latest record</p>
+                <p className="border-border py-2 sm:border-l sm:px-4">Founded 2024</p>
+                <p className="border-border py-2 sm:border-l sm:pl-4">Outreach beyond the classroom</p>
               </div>
             </div>
 
@@ -66,15 +136,17 @@ export function HomePageLoading() {
                 sizes="(max-width: 1024px) 100vw, 56vw"
                 className="object-cover object-center"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent px-6 pb-6 pt-24 text-white">
-                <p className="max-w-xs font-serif text-lg leading-snug">
-                  Hands-on science, shared beyond the classroom.
-                </p>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent px-6 pb-6 pt-24 text-white">
+                <p className="max-w-xs font-serif text-lg leading-snug">Hands-on science, shared beyond the classroom.</p>
+                <p className="eyebrow text-[0.58rem] text-white/75">Center Grove / In the field</p>
               </div>
               <div className="absolute left-0 top-10 h-20 w-1 bg-primary" aria-hidden="true" />
             </div>
           </div>
         </section>
+        <div className="flex items-center justify-center">
+          <Loader2 className="h-20 w-20 animate-spin text-primary"/>
+        </div>
       </main>
     </>
   );
