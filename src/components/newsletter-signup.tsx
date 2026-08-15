@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useId, useRef, useState } from "react";
+import { SubmitEvent, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Mail, X } from "lucide-react";
 import { DIALOG_FOCUSABLE_SELECTOR, focusTrapTargetIndex } from "@/lib/newsletter-popup";
@@ -17,7 +17,7 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
   const [state, setState] = useState<SignupState>("idle");
   const [message, setMessage] = useState("");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setState("submitting");
     setMessage("");
@@ -25,6 +25,7 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
     const form = event.currentTarget;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 10_000);
+
     const response = await fetch("/api/newsletter/subscribe", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -40,23 +41,18 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
 
     if (!response?.ok) {
       setState("error");
-      setMessage(result.message ?? "We couldn’t add you just now. Please try again.");
+      setMessage(
+        result.message ?? "We couldn't add you just now. Please try again.",
+      );
       return;
     }
 
     form.reset();
     setState("success");
-    setMessage(result.message ?? "You’re on the list. Look for the next monthly edition.");
-    onSuccess?.();
-  }
-
-  if (state === "success") {
-    return (
-      <div className="flex items-start gap-3 border-l-2 border-primary pl-4" role="status">
-        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-        <p className="text-sm leading-relaxed text-ink">{message}</p>
-      </div>
+    setMessage(
+      result.message ?? "You're on the list. Look for the next monthly edition.",
     );
+    onSuccess?.();
   }
 
   return (
