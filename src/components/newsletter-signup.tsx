@@ -39,6 +39,12 @@ export function NewsletterSignup({ compact = false, onSuccess }: NewsletterSignu
       ? ((await response.json().catch(() => ({}))) as { message?: string })
       : {};
 
+    console.log("Newsletter API response:", {
+      status: response?.status,
+      ok: response?.ok,
+      result,
+    });
+    
     if (!response?.ok) {
       setState("error");
       setMessage(
