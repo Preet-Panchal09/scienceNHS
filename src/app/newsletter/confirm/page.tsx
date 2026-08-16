@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 interface PageProps {
   searchParams: Promise<{
@@ -8,9 +9,31 @@ interface PageProps {
   }>;
 }
 
-export default async function NewsletterConfirmPage({
+interface NewsletterConfirmContentProps {
+  searchParams: PageProps["searchParams"];
+}
+
+function NewsletterConfirmLoading() {
+  return (
+    <main className="mx-auto flex min-h-screen max-w-3xl items-center justify-center px-6 py-16">
+      <section className="w-full border border-border bg-paper p-10 shadow-[var(--shadow-lg)]">
+        <p className="eyebrow text-primary">Center Grove Science NHS</p>
+
+        <h1 className="display mt-4 text-4xl text-ink">
+          Loading confirmation...
+        </h1>
+
+        <p className="mt-4 text-muted-foreground">
+          Please wait while we load your newsletter confirmation.
+        </p>
+      </section>
+    </main>
+  );
+}
+
+async function NewsletterConfirmContent({
   searchParams,
-}: PageProps) {
+}: NewsletterConfirmContentProps) {
   const params = await searchParams;
 
   const token = params.token ?? "";
@@ -101,5 +124,15 @@ export default async function NewsletterConfirmPage({
         )}
       </section>
     </main>
+  );
+}
+
+export default function NewsletterConfirmPage({
+  searchParams,
+}: PageProps) {
+  return (
+    <Suspense fallback={<NewsletterConfirmLoading />}>
+      <NewsletterConfirmContent searchParams={searchParams} />
+    </Suspense>
   );
 }
