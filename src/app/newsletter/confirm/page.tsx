@@ -17,6 +17,8 @@ export default async function NewsletterConfirmPage({
   const status = params.status ?? "";
   const message = params.message ?? "";
 
+  const missingToken = !token && !status;
+
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl items-center justify-center px-6 py-16">
       <section className="w-full border border-border bg-paper p-10 shadow-[var(--shadow-lg)]">
@@ -42,7 +44,7 @@ export default async function NewsletterConfirmPage({
               Return to the homepage
             </Link>
           </>
-        ) : status === "error" ? (
+        ) : status === "error" || missingToken ? (
           <>
             <h1 className="display mt-4 text-4xl text-ink">
               Confirmation failed
