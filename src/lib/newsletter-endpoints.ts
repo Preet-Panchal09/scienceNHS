@@ -205,96 +205,79 @@ export function createNewsletterSubscribeHandler(
   };
 }
 
-function confirmationPage(
-  title: string,
-  message: string,
-  options: { status?: number; token?: string } = {}
-): Response {
-  const form = options.token
-    ? `<form method="post" action="/api/newsletter/confirm"><input type="hidden" name="token" value="${options.token}"><button type="submit">Confirm newsletter signup</button></form>`
-    : `<p><a href="/">Return to the Science NHS website</a></p>`;
-  return new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${title}</title></head><body><main><h1>${title}</h1><p>${message}</p>${form}</main></body></html>`,
-    {
-      status: options.status ?? 200,
-      headers: {
-        "cache-control": "private, no-store",
-        "content-type": "text/html; charset=utf-8",
-        "content-security-policy":
-          "default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
-        "referrer-policy": "no-referrer",
-        "x-content-type-options": "nosniff",
-      },
-    }
-  );
-}
-
 export function createNewsletterConfirmationHandlers(
   dependencies: NewsletterConfirmationDependencies
 ) {
   async function GET(request: Request): Promise<Response> {
-    const token = new URL(request.url).searchParams.get("token") ?? "";
-    if (!dependencies.verifyToken(token)) {
-      return confirmationPage(
-        "This confirmation link is not valid",
-        "The link may have expired or already been changed. Submit the newsletter form again to receive a new link.",
-        { status: 400 }
-      );
-    }
+    const url = new URL(request.url);
+    const token = url.searchParams.get("token") ?? "";
 
-    return confirmationPage(
-      "Confirm your newsletter signup",
-      "Select the button below to join the monthly Center Grove Science NHS newsletter.",
-      { token }
+    return Response.redirect(
+      `${url.origin}/newsletter/confirm?token=${encodeURIComponent(token)}`,
+      302
     );
   }
 
   async function POST(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+
+    const redirectWithMessage = (
+      status: "success" | "error",
+      message: string
+    ) =>
+      Response.redirect(
+        `${url.origin}/newsletter/confirm?status=${status}&message=${encodeURIComponent(
+          message
+        )}`,
+        302
+      );
+
     if (!hasTrustedOrigin(request)) {
-      return confirmationPage(
-        "Confirmation not accepted",
-        "Please open the link from your email again.",
-        { status: 403 }
+      return redirectWithMessage(
+        "error",
+        "Please open the link from your email again."
       );
     }
+
     if (
       request.headers.get("content-type")?.split(";", 1)[0] !==
       "application/x-www-form-urlencoded"
     ) {
-      return confirmationPage(
-        "Confirmation not accepted",
-        "Please open the link from your email again.",
-        { status: 415 }
+      return redirectWithMessage(
+        "error",
+        "Please open the link from your email again."
       );
     }
+
     const declaredLength = Number(request.headers.get("content-length"));
+
     if (
       Number.isFinite(declaredLength) &&
       declaredLength > CONFIRMATION_MAX_BODY_BYTES
     ) {
-      return confirmationPage(
-        "Confirmation not accepted",
-        "Please open the link from your email again.",
-        { status: 413 }
+      return redirectWithMessage(
+        "error",
+        "Please open the link from your email again."
       );
     }
 
     const rawBody = await request.text();
+
     if (Buffer.byteLength(rawBody, "utf8") > CONFIRMATION_MAX_BODY_BYTES) {
-      return confirmationPage(
-        "Confirmation not accepted",
-        "Please open the link from your email again.",
-        { status: 413 }
+      return redirectWithMessage(
+        "error",
+        "Please open the link from your email again."
       );
     }
 
     const token = new URLSearchParams(rawBody).get("token") ?? "";
+
     const email = dependencies.verifyToken(token);
+
     if (!email) {
-      return confirmationPage(
-        "This confirmation link is not valid",
-        "The link may have expired or already been changed. Submit the newsletter form again to receive a new link.",
-        { status: 400 }
+      return redirectWithMessage(
+        "error",
+        "The link may have expired or already been used. Submit the newsletter form again to receive a new link."
       );
     }
 
@@ -302,65 +285,79 @@ export function createNewsletterConfirmationHandlers(
       console.error(
         "Newsletter confirmation is missing valid delivery configuration."
       );
-      return confirmationPage(
-        "We could not confirm your signup",
-        "Please try the confirmation link again in a few minutes.",
-        { status: 503 }
+
+      return redirectWithMessage(
+        "error",
+        "Please try the confirmation link again in a few minutes."
       );
     }
 
     let claim: "claimed" | "used" | "invalid";
+
     try {
       claim = await dependencies.claimToken(token);
     } catch (error) {
-      console.error("Newsletter confirmation claim failed", error);
-      return confirmationPage(
-        "We could not confirm your signup",
-        "Please try again in a few minutes.",
-        { status: 503 }
+      console.error(
+        "Newsletter confirmation claim failed",
+        error
+      );
+
+      return redirectWithMessage(
+        "error",
+        "Please try again in a few minutes."
       );
     }
+
     if (claim !== "claimed") {
-      return confirmationPage(
-        "This confirmation link is not valid",
-        "The link may have expired, changed, or already been used. Submit the newsletter form again to receive a new link.",
-        { status: 400 }
+      return redirectWithMessage(
+        "error",
+        "The link may have expired, changed, or already been used. Submit the newsletter form again to receive a new link."
       );
     }
 
     try {
       await dependencies.activateContact(email);
     } catch (error) {
-      console.error("Newsletter confirmation failed", error);
+      console.error(
+        "Newsletter confirmation failed",
+        error
+      );
+
       try {
         await dependencies.recordDelivery(token, "failed");
       } catch (recordError) {
-        console.error("Newsletter confirmation failure recording failed", recordError);
+        console.error(
+          "Newsletter confirmation failure recording failed",
+          recordError
+        );
       }
-      return confirmationPage(
-        "We could not confirm your signup",
-        "Submit the newsletter form again to receive a new confirmation link.",
-        { status: 503 }
+
+      return redirectWithMessage(
+        "error",
+        "Submit the newsletter form again to receive a new confirmation link."
       );
     }
 
     try {
       await dependencies.recordDelivery(token, "succeeded");
     } catch (error) {
-      // Consumption is already terminal. Recording is operational telemetry and
-      // must never invite a second contact activation.
-      console.error("Newsletter confirmation success recording failed", error);
+      console.error(
+        "Newsletter confirmation success recording failed",
+        error
+      );
     }
+
     try {
       await dependencies.sendWelcomeEmail(email);
     } catch (error) {
-      // The consent-critical contact operation succeeded. A missing welcome
-      // email must not turn the single-use token into a reactivation capability.
-      console.error("Newsletter welcome email failed", error);
+      console.error(
+        "Newsletter welcome email failed",
+        error
+      );
     }
 
-    return confirmationPage(
-      "Your newsletter signup is confirmed",
+    return redirectWithMessage(
+      "success",
       "You are on the list. Look for a welcome email and the next monthly edition."
     );
   }
