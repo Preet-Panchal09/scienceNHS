@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import { ExternalLink, Quote, UserRoundPlus } from "lucide-react";
 import { Footer } from "@/components/footer";
@@ -130,6 +131,8 @@ function SpotlightsComingSoonCard() {
 }
 
 export default async function ShowcasesPage() {
+  await connection();
+
   const [clubInfo, allShowcases] = await Promise.all([
     loadClubInfo(),
     loadShowcases(),
