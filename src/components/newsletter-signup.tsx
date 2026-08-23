@@ -1,6 +1,6 @@
 "use client";
 
-import { SubmitEvent, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Mail, X } from "lucide-react";
 import { DIALOG_FOCUSABLE_SELECTOR, focusTrapTargetIndex } from "@/lib/newsletter-popup";
