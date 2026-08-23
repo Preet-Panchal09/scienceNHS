@@ -283,7 +283,7 @@ export function NewsletterPopup() {
               One month of science, in one thoughtful read.
             </h2>
             <p id={descriptionId} className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Get the month's new story, student and alumni spotlights, and the event to know about—sent at the start of each month.
+              Get the month@apos;s new story, student and alumni spotlights, and the event to know about—sent at the start of each month.
             </p>
             <div className="mt-7 border-t border-border pt-6">
               <NewsletterSignup onSuccess={complete} />
