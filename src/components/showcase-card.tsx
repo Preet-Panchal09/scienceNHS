@@ -20,21 +20,15 @@ export function ShowcaseCard({
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (!open) {
-      document.body.style.overflow = "";
-      return;
-    }
+    if (!open) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
 
     document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
-
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
     };
   }, [open]);
 
@@ -108,7 +102,7 @@ export function ShowcaseCard({
 
       {open && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/80 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[100] overflow-y-auto bg-ink/80 p-4 backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${showcase.name} showcase`}
@@ -116,52 +110,54 @@ export function ShowcaseCard({
             if (event.target === event.currentTarget) setOpen(false);
           }}
         >
-          <div className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden border border-border bg-paper shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="absolute right-4 top-4 z-30 flex h-10 w-10 items-center justify-center border border-border bg-paper/90 text-xl text-ink backdrop-blur-sm transition-colors hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              aria-label="Close showcase"
-            >
-              ×
-            </button>
+          <div className="mx-auto flex min-h-full w-full max-w-6xl items-center justify-center py-4 sm:py-6">
+            <div className="relative flex max-h-none w-full flex-col overflow-hidden border border-border bg-paper shadow-2xl">
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                className="absolute right-4 top-4 z-30 flex h-10 w-10 items-center justify-center border border-border bg-paper/90 text-xl text-ink backdrop-blur-sm transition-colors hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                aria-label="Close showcase"
+              >
+                ×
+              </button>
 
-            <div className="relative aspect-[16/9] max-h-[55vh] w-full bg-black">
-              <Image
-                src={showcase.photo}
-                alt={`Portrait of ${showcase.name}`}
-                fill
-                priority
-                sizes="(max-width: 768px) 100vw, 1152px"
-                className="object-contain"
-                style={{ objectPosition: showcase.photoPosition ?? "center" }}
-              />
-            </div>
-
-            <div className="overflow-y-auto p-6 sm:p-10">
-              <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-6">
-                <div>
-                  <p className="eyebrow mb-2 text-[0.65rem] text-primary">{showcase.group}</p>
-                  <h2 className="display text-3xl text-ink sm:text-4xl">{showcase.name}</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">{showcase.currentPath}</p>
-                </div>
-                <p className="eyebrow text-[0.65rem] text-primary">{showcase.classYear}</p>
+              <div className="relative aspect-[16/9] w-full bg-black">
+                <Image
+                  src={showcase.photo}
+                  alt={`Portrait of ${showcase.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 1152px"
+                  className="object-contain"
+                  style={{ objectPosition: showcase.photoPosition ?? "center" }}
+                />
               </div>
 
-              <div className="grid gap-8 md:grid-cols-[1fr_18rem]">
-                <div>
-                  <blockquote className="relative pl-7 font-serif text-xl leading-relaxed text-ink sm:text-2xl">
-                    <span aria-hidden="true" className="absolute left-0 top-[-0.25rem] text-4xl leading-none text-primary">“</span>
-                    {showcase.quote}
-                  </blockquote>
-                  <div className="mt-8 border-t border-border pt-8">
-                    <p className="eyebrow mb-3 text-[0.6rem] text-muted-foreground">Their story</p>
-                    <p className="text-base leading-7 text-muted-foreground">{showcase.contribution}</p>
+              <div className="p-6 sm:p-10">
+                <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-6">
+                  <div>
+                    <p className="eyebrow mb-2 text-[0.65rem] text-primary">{showcase.group}</p>
+                    <h2 className="display text-3xl text-ink sm:text-4xl">{showcase.name}</h2>
+                    <p className="mt-1 text-sm text-muted-foreground">{showcase.currentPath}</p>
                   </div>
+                  <p className="eyebrow text-[0.65rem] text-primary">{showcase.classYear}</p>
                 </div>
-                <div className="h-fit border-l border-border pl-6">
-                  <p className="eyebrow mb-2 text-[0.6rem] text-muted-foreground">Focus</p>
-                  <p className="font-medium text-ink">{showcase.focus}</p>
+
+                <div className="grid gap-8 md:grid-cols-[1fr_18rem]">
+                  <div>
+                    <blockquote className="relative pl-7 font-serif text-xl leading-relaxed text-ink sm:text-2xl">
+                      <span aria-hidden="true" className="absolute left-0 top-[-0.25rem] text-4xl leading-none text-primary">“</span>
+                      {showcase.quote}
+                    </blockquote>
+                    <div className="mt-8 border-t border-border pt-8">
+                      <p className="eyebrow mb-3 text-[0.6rem] text-muted-foreground">Their story</p>
+                      <p className="text-base leading-7 text-muted-foreground">{showcase.contribution}</p>
+                    </div>
+                  </div>
+                  <div className="h-fit border-l border-border pl-6">
+                    <p className="eyebrow mb-2 text-[0.6rem] text-muted-foreground">Focus</p>
+                    <p className="font-medium text-ink">{showcase.focus}</p>
+                  </div>
                 </div>
               </div>
             </div>
