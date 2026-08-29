@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import { ExternalLink, Quote, UserRoundPlus } from "lucide-react";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
-import type { Showcase } from "@/data/types";
 import { loadClubInfo, loadShowcases } from "@/lib/content";
 import { getVisibleShowcases } from "@/lib/showcases";
 import { showcaseNominationUrl } from "@/lib/site";
-import { ShowcaseCard } from "@components/showcase-card";
+import { ShowcaseCard } from "@/components/showcase-card";
 
 export const metadata: Metadata = {
   title: "Student & Alumni Spotlights",
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   description:
     "Meet Center Grove Science NHS students and alumni, and learn how science, service, and chapter experiences have shaped their paths.",
 };
+
+export const instant = false;
 
 function SpotlightsComingSoonCard() {
   return (
@@ -76,6 +78,8 @@ function SpotlightsComingSoonCard() {
 }
 
 export default async function ShowcasesPage() {
+  await connection();
+
   const [clubInfo, allShowcases] = await Promise.all([
     loadClubInfo(),
     loadShowcases(),
