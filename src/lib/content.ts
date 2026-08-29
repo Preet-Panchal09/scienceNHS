@@ -102,7 +102,36 @@ async function readJournalEntries(): Promise<JournalEntry[]> {
 async function readShowcases(): Promise<Showcase[]> {
   const { data, error } = await getSupabaseClient().from("showcases").select("id, status, published_at, data").order("sort_order");
   if (error) throw queryError("showcases", error.message);
-  return parseContentRows(data, "showcases").map((row, index) => parseShowcaseRow(row, rowSource("showcases", row, "id", index)));
+
+  return parseContentRows(data, "showcases").map((row, index) => {
+    const source = rowSource("showcases", row, "id", index);
+    const showcase = parseShowcaseRow(row, source);
+    const rawData = typeof row.data === "object" && row.data !== null && !Array.isArray(row.data)
+      ? row.data as Record<string, unknown>
+      : {};
+    const rawGallery = rawData.gallery;
+
+    if (rawGallery === undefined) return showcase;
+    if (!Array.isArray(rawGallery)) {
+      throw new ContentValidationError(source, ["row.data.gallery must be an array"]);
+    }
+
+    const gallery = rawGallery.map((image, galleryIndex) => {
+      if (typeof image !== "string" || image.trim().length === 0) {
+        throw new ContentValidationError(source, [
+          `row.data.gallery[${galleryIndex}] must be a non-empty string`,
+        ]);
+      }
+      if (!image.startsWith("/photos/") || /[?#]/.test(image)) {
+        throw new ContentValidationError(source, [
+          `row.data.gallery[${galleryIndex}] must be a safe root-relative photo path`,
+        ]);
+      }
+      return image;
+    });
+
+    return { ...showcase, gallery };
+  });
 }
 
 async function loadEventsCached(): Promise<Event[]> {
