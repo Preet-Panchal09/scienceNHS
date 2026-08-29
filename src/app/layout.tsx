@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLdScript } from "@/components/json-ld";
+import { GalleryScrollLock } from "@/components/gallery-scroll-lock";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { NewsletterPopup } from "@/components/newsletter-signup";
 import { siteUrl } from "@/lib/site";
@@ -69,6 +70,7 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <ScrollReveal />
         </Suspense>
+        <GalleryScrollLock />
         <NewsletterPopup />
         {process.env.VERCEL ? <Analytics /> : null}
         {process.env.VERCEL ? <SpeedInsights /> : null}
