@@ -137,7 +137,18 @@ export interface Event {
   };
 }
 
-export type EventSummary = Pick<Event, "id" | "title" | "category" | "date" | "time" | "descriptions" | "location" | "featured" | "primaryImage">;
+export type EventSummary = Pick<
+  Event,
+  | "id"
+  | "title"
+  | "category"
+  | "date"
+  | "time"
+  | "descriptions"
+  | "location"
+  | "featured"
+  | "primaryImage"
+>;
 
 export type BlogStatus = "published" | "draft";
 export type BlogCategory = "Chapter News" | "Science & Service" | "Member Voices";
@@ -162,21 +173,43 @@ export interface BlogPost {
   body: BlogBodyBlock[];
 }
 
-export interface BlogSummary extends Pick<BlogPost, "slug" | "title" | "category" | "publishedAt" | "author" | "excerpt" | "coverImage" | "coverAlt"> {
+export interface BlogSummary
+  extends Pick<
+    BlogPost,
+    | "slug"
+    | "title"
+    | "category"
+    | "publishedAt"
+    | "author"
+    | "excerpt"
+    | "coverImage"
+    | "coverAlt"
+  > {
   readingTime: number;
 }
 
-export type JournalCategory = "Mini Investigations" | "Science Explained" | "Visual Sciences" | "Opinions & Reflections";
+export type JournalCategory =
+  | "Mini Investigations"
+  | "Science Explained"
+  | "Visual Sciences"
+  | "Opinions & Reflections";
 export type JournalStatus = "published" | "draft";
 
 export interface JournalEntry {
+  /** Operational field for a stable public URL: /journal/[slug]. */
   slug: string;
+  /** Operational field used to keep drafts private. */
   status: JournalStatus;
   title: string;
+  /** Use YYYY-MM-DD. */
   publishedAt: string;
+  /** `/journals/<encoded exact title>/main.<image extension>` */
   coverImageHref: string;
+  /** One or two sentences used on journal cards. */
   shortSummary: string;
+  /** Four or five sentences shown in the journal lightbox. */
   longSummary: string;
+  /** `/journals/<encoded exact title>/info.pdf` */
   pdfHref: string;
   category: JournalCategory;
 }
