@@ -151,7 +151,7 @@ export function ShowcaseCard({
                     </blockquote>
                     <div className="mt-8 border-t border-border pt-8">
                       <p className="eyebrow mb-3 text-[0.6rem] text-muted-foreground">Their story</p>
-                      <p className="text-base leading-7 text-muted-foreground">{showcase.contribution}</p>
+                      <p className="whitespace-pre-line text-base leading-7 text-muted-foreground">{showcase.contribution}</p>
                     </div>
                   </div>
                   <div className="h-fit border-l border-border pl-6">
