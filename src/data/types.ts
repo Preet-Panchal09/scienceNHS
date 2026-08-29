@@ -15,27 +15,43 @@ export type EventCategory = "Outreach" | "Internal" | "Community" | "Fundraiser"
 export type EventStatus = "published" | "draft";
 
 export interface EventDate {
+  /**
+   * Use the label exactly as it should appear on event cards.
+   * Examples: "FEB", "Sep", "October".
+   */
   month: string;
+  /** Day of the month, written as text so leading zeroes can be preserved if needed. */
   day: string;
+  /** Four-digit calendar year. */
   year: number;
 }
 
 export interface EventTime {
+  /** Required. The time shown on event cards and the home page. */
   display: string;
+  /** Optional. Used on detail pages when a start/end range should be shown. */
   start?: string;
+  /** Optional. Used with start to render a time range. */
   end?: string;
+  /** Optional. Human-readable duration, such as "3 hours". */
   duration?: string;
 }
 
 export interface EventLocation {
+  /** Required. Short venue name shown throughout the site. */
   name: string;
+  /** Optional. Street address shown on event detail pages. */
   address?: string;
 }
 
 export interface EventDescriptions {
+  /** Required. Short card/home-page description. */
   short: string;
+  /** Optional. Detail-page hero summary. Falls back to short when omitted. */
   summary?: string;
+  /** Optional. Detail-page "Why we did it" copy. */
   purpose?: string;
+  /** Optional. Detail-page "What participants did" copy. */
   details?: string;
 }
 
@@ -74,17 +90,29 @@ export interface EventQuote {
 }
 
 export interface Event {
+  /** Required. This is the public URL slug: /events/[id]. Keep it stable. */
   id: string;
+  /** Required. Main event name shown on cards, pages, metadata, and links. */
   title: string;
+  /** Required. Use "draft" to keep an event hidden while content is incomplete. */
   status: EventStatus;
+  /** Required. The broad filter/color category used by the site. */
   category: EventCategory;
+  /** Optional. Human-readable school year, usually copied from the photo folder suffix. */
   schoolYear?: string;
+  /** Required for published events. Draft events may leave this as null. */
   date: EventDate | null;
+  /** Required for published events. */
   time: EventTime;
+  /** Required for published events. */
   location: EventLocation;
+  /** Required for published events. */
   descriptions: EventDescriptions;
+  /** Required. Main image used on cards and event detail hero sections. */
   primaryImage: string;
+  /** Required. Set true to mark an event as featured in data. */
   featured: boolean;
+  /** Optional. Specific participant groups shown on detail pages. */
   participants?: string[];
   capacity?: number;
   organizers?: string[];
@@ -161,6 +189,7 @@ export type ShowcaseStatus = "published" | "draft";
 export interface Showcase {
   id: string;
   status: ShowcaseStatus;
+  /** Public date the spotlight was published. Use YYYY-MM-DD. */
   publishedAt: string;
   name: string;
   group: ShowcaseGroup;
@@ -170,7 +199,7 @@ export interface Showcase {
   quote: string;
   contribution: string;
   photo: string;
-  /** Optional additional images shown in the showcase lightbox. */
+  /** Optional additional spotlight images shown in the gallery/lightbox. */
   gallery?: string[];
   photoPosition?: string;
 }
@@ -198,14 +227,36 @@ export interface ClubInfo {
   email: string;
   instagram: string;
   logoPath: string;
-  contact: { sponsorName: string; sponsorEmail: string; sponsorLocation: string };
+  contact: {
+    sponsorName: string;
+    sponsorEmail: string;
+    sponsorLocation: string;
+  };
   leadershipYear: string;
   copyrightYear: string;
   navigation: readonly { href: string; label: string }[];
   eventColors: Record<EventCategory, { bg: string; text: string }>;
 }
 
-export interface SiteStat { value: string; label: string; }
-export interface LeadershipMember { role: string; name: string; grade: string; image: string; }
-export interface MissionPillar { icon: string; title: string; description: string; }
-export interface SupportArea { title: string; description: string; }
+export interface SiteStat {
+  value: string;
+  label: string;
+}
+
+export interface LeadershipMember {
+  role: string;
+  name: string;
+  grade: string;
+  image: string;
+}
+
+export interface MissionPillar {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface SupportArea {
+  title: string;
+  description: string;
+}
