@@ -408,6 +408,60 @@
       "originalBytes": 2581247,
       "optimizedBytes": 726130,
       "optimizedSha256": "faa7209367ee2841e5f84798f6b093f6e6923ac3347fcf52268220f97b333217"
+    },
+    "public/photos/showcases/chinmay-karyekar-26/1.jpg": {
+      "configVersion": 1,
+      "originalBytes": 3125606,
+      "optimizedBytes": 758891,
+      "optimizedSha256": "b768e0a0ff9056803d1274110ffc53487a780950459e5a4c09b3e62a6eb0af1c"
+    },
+    "public/photos/showcases/chinmay-karyekar-26/2.jpeg": {
+      "configVersion": 1,
+      "originalBytes": 740910,
+      "optimizedBytes": 490083,
+      "optimizedSha256": "145a50e28f057b67420a1f73f88aa360afd4cf93dc0fa0919feedaa51609eb36"
+    },
+    "public/photos/showcases/chinmay-karyekar-26/3.jpg": {
+      "configVersion": 1,
+      "originalBytes": 656076,
+      "optimizedBytes": 300367,
+      "optimizedSha256": "1bd75e99a2ac02b911fae99ec0f6f7150da014073fe9815b37f871765ea5170d"
+    },
+    "public/photos/showcases/chinmay-karyekar-26/4.jpg": {
+      "configVersion": 1,
+      "originalBytes": 4146188,
+      "optimizedBytes": 1033961,
+      "optimizedSha256": "3513d683adfea5bf6c2dab217c0edb0a8da30407aab1a5a0162e9e85c7fd9ecc"
+    },
+    "public/photos/showcases/ethan-zhang-26/1.jpeg": {
+      "configVersion": 1,
+      "originalBytes": 2886975,
+      "optimizedBytes": 639942,
+      "optimizedSha256": "314db556da2dceee8e9c18a6293bd7c62f01bcb4d775e00c5ccdf261d24a1cf7"
+    },
+    "public/photos/showcases/ethan-zhang-26/2.jpeg": {
+      "configVersion": 1,
+      "originalBytes": 1410812,
+      "optimizedBytes": 811730,
+      "optimizedSha256": "b1dff33180d596b21cd208c8525a2c67cbed0698faa958878d1f518c8b57a7e6"
+    },
+    "public/photos/showcases/ethan-zhang-26/3.jpeg": {
+      "configVersion": 1,
+      "originalBytes": 763139,
+      "optimizedBytes": 519077,
+      "optimizedSha256": "89a42306159098b7dd082d31c395760b6cccfc899d5e5cb327903bdc344dd6d8"
+    },
+    "public/photos/showcases/ethan-zhang-26/4.jpeg": {
+      "configVersion": 1,
+      "originalBytes": 3774893,
+      "optimizedBytes": 848329,
+      "optimizedSha256": "554f98642306bfa074a1ef42599acad52b2b4529f245271b77ef285227dea99a"
+    },
+    "public/photos/showcases/ethan-zhang-26/5.jpg": {
+      "configVersion": 1,
+      "originalBytes": 13564418,
+      "optimizedBytes": 738021,
+      "optimizedSha256": "08dc83cb45867b6ab04f91e8a585832513591e21676d1362213f1ea9863fc2c7"
     }
   }
 }
