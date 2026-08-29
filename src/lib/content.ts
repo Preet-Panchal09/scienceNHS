@@ -106,14 +106,20 @@ async function readShowcases(): Promise<Showcase[]> {
   return parseContentRows(data, "showcases").map((row, index) => {
     const source = rowSource("showcases", row, "id", index);
     const showcase = parseShowcaseRow(row, source);
-    const rawData = typeof row.data === "object" && row.data !== null && !Array.isArray(row.data)
-      ? row.data as Record<string, unknown>
-      : {};
+    const rowRecord = row as Record<string, unknown>;
+    const rawData =
+      typeof rowRecord.data === "object" &&
+      rowRecord.data !== null &&
+      !Array.isArray(rowRecord.data)
+        ? (rowRecord.data as Record<string, unknown>)
+        : {};
     const rawGallery = rawData.gallery;
 
     if (rawGallery === undefined) return showcase;
     if (!Array.isArray(rawGallery)) {
-      throw new ContentValidationError(source, ["row.data.gallery must be an array"]);
+      throw new ContentValidationError(source, [
+        "row.data.gallery must be an array",
+      ]);
     }
 
     const gallery = rawGallery.map((image, galleryIndex) => {
