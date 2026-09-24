@@ -81,7 +81,7 @@ async function HomePageContent() {
 
             <div className="image-frame relative min-h-[52svh] overflow-hidden border-x-0 border-b-0 lg:min-h-full lg:border-y-0 lg:border-r-0">
               <ImageWithSkeleton
-                src="/photos/events/Earth_Day_Planting-24-25/1.jpg"
+                src="public/photos/events/Egg_Drop-25-26/IMG_6890.JPG"
                 alt="Science NHS members working together at a Center Grove event"
                 fill
                 preload
