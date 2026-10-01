@@ -41,8 +41,10 @@ test("blog summaries omit article bodies from client payloads", () => {
   assert.equal("body" in summary, false);
 });
 
-test("blog dates use the shared September school-year boundary", () => {
-  assert.equal(getBlogSchoolYear(post({ publishedAt: "2026-08-31" })), 2025);
+test("blog dates use the shared August school-year boundary", () => {
+  assert.equal(getBlogSchoolYear(post({ publishedAt: "2026-07-31" })), 2025);
+  assert.equal(getBlogSchoolYear(post({ publishedAt: "2026-08-01" })), 2026);
+  assert.equal(getBlogSchoolYear(post({ publishedAt: "2026-08-31" })), 2026);
   assert.equal(getBlogSchoolYear(post({ publishedAt: "2026-09-01" })), 2026);
   assert.equal(
     formatBlogDate(post({ publishedAt: "2026-09-01" })),

@@ -42,9 +42,11 @@ test("Indianapolis midnight controls site day and month boundaries", () => {
   assert.equal(getMonthKeyInTimeZone(atMidnight), "2026-09");
 });
 
-test("all archives use the September 1 school-year boundary", () => {
-  assert.equal(SCHOOL_YEAR_START_MONTH, 9);
-  assert.equal(getSchoolYearStartForDateOnly("2026-08-31"), 2025);
+test("all archives use the August 1 school-year boundary", () => {
+  assert.equal(SCHOOL_YEAR_START_MONTH, 8);
+  assert.equal(getSchoolYearStartForDateOnly("2026-07-31"), 2025);
+  assert.equal(getSchoolYearStartForDateOnly("2026-08-01"), 2026);
+  assert.equal(getSchoolYearStartForDateOnly("2026-08-31"), 2026);
   assert.equal(getSchoolYearStartForDateOnly("2026-09-01"), 2026);
   assert.equal(formatSchoolYear(2026), "2026-27");
   assert.equal(getSchoolYearStartForDateOnly("2026-02-30"), null);

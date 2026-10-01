@@ -20,8 +20,8 @@ are date-only values: do not convert them through browser-local midnight or UTC
 timestamps. Use `src/lib/dates.ts` for parsing, formatting, current-day, and
 current-month boundaries.
 
-The chapter school year begins on September 1. August 31, 2026 belongs to the
-2025-26 archive; September 1, 2026 begins the 2026-27 archive. Events and blog
+The chapter school year begins on August 1. July 31, 2026 belongs to the
+2025-26 archive; August 1, 2026 begins the 2026-27 archive. Events and blog
 posts use this same rule.
 
 ```mermaid

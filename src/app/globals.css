@@ -291,9 +291,13 @@ main:focus {
 
 /* Content enters quietly as it reaches the reading viewport. */
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-reveal-ready .section-reveal {
+  .scroll-reveal-ready .section-reveal:not(.is-revealed) {
     animation: none;
     opacity: 0;
+  }
+
+  .scroll-reveal-ready .section-reveal.is-revealed {
+    opacity: 1;
   }
 }
 

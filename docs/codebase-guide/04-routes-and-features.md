@@ -36,7 +36,7 @@ and provides today's date in the club's Indiana timezone.
 
 The Client Component:
 
-1. derives a school year beginning in September;
+1. derives a school year beginning in August;
 2. sorts available school years newest first;
 3. sorts events inside each year by date;
 4. divides each year into Upcoming and Past using the server-provided date;

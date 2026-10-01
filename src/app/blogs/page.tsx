@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { loadClubInfo, loadPublishedBlogs } from "@/lib/content";
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
     "Monthly stories, chapter updates, and reflections from Center Grove Science NHS.",
 };
 
+export const instant = false;
+
 export default async function BlogsPage() {
+  await connection();
+
   const [clubInfo, publishedBlogs] = await Promise.all([
     loadClubInfo(),
     loadPublishedBlogs(),
