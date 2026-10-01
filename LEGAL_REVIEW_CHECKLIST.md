@@ -1,6 +1,6 @@
 # Legal and privacy launch checklist
 
-The public policies in `src/app/legal` describe the site as it exists on August 10,
+The public policies in `src/app/legal` describe the site as it exists on September 30,
 2026. They reduce ambiguity, but they are not a substitute for approval by Center
 Grove Community School Corporation or advice from an Indiana attorney.
 
@@ -31,7 +31,17 @@ Grove Community School Corporation or advice from an Indiana attorney.
 - Have a qualified reviewer check the Terms of Use, Privacy Notice, and
   Accessibility Statement for the chapter's exact status and Indiana requirements.
 
-## Before accepting any donation
+## Before linking an Amazon wishlist or similar in-kind registry
+
+- Confirm a faculty sponsor or other authorized adult owns and monitors the list.
+- Confirm the ship-to address and recipients are appropriate under school policy.
+- Prefer a shareable list URL without extra tracking parameters when possible.
+- Keep site copy limited to in-kind supplies: do not describe wishlist purchases as
+  cash donations processed by the chapter website, and do not claim tax deductibility.
+- State clearly that checkout happens on Amazon under Amazon's terms and privacy policy.
+- Re-check the Support page, Terms of Use, and Privacy Notice when the list URL changes.
+
+## Before accepting any cash or online donation
 
 - Obtain written school or district approval for the recipient account,
   fundraising campaign, payment processor, and public solicitation language.
