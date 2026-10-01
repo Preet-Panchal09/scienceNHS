@@ -291,9 +291,13 @@ main:focus {
 
 /* Content enters quietly as it reaches the reading viewport. */
 @media (prefers-reduced-motion: no-preference) {
-  .scroll-reveal-ready .section-reveal {
+  .scroll-reveal-ready .section-reveal:not(.is-revealed) {
     animation: none;
     opacity: 0;
+  }
+
+  .scroll-reveal-ready .section-reveal.is-revealed {
+    opacity: 1;
   }
 }
 
@@ -701,22 +705,5 @@ main:focus {
   .gallery-viewer__arrow--left {
     right: 4.75rem;
     left: auto;
-  }
-
-  .gallery-viewer__arrow--right {
-    right: 1rem;
-  }
-
-  .gallery-viewer__caption {
-    padding-right: 8rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    transition-duration: 0.001ms !important;
   }
 }
