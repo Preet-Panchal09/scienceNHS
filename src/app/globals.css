@@ -706,4 +706,21 @@ main:focus {
     right: 4.75rem;
     left: auto;
   }
+
+  .gallery-viewer__arrow--right {
+    right: 1rem;
+  }
+
+  .gallery-viewer__caption {
+    padding-right: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
