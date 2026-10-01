@@ -3,7 +3,7 @@ import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { SponsorContactLinks } from "@/components/sponsor-contact-links";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "August 10, 2026";
+const lastUpdated = "September 30, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
@@ -26,14 +26,15 @@ export default async function PrivacyPage() {
             This notice applies to this Center Grove High School Science National
             Honor Society chapter website. It does not govern websites or services
             operated by Center Grove Community School Corporation, SNHS National,
-            Vercel, Resend, Google, or another linked organization.
+            Vercel, Resend, Google, Amazon, or another linked organization.
           </p>
           <p>
             The site is primarily an informational record of chapter activities.
             It has no user accounts, event-registration forms, advertising, or
-            payment processing. It offers an optional monthly newsletter. Journal
-            and Spotlight pages link to separate Google Forms for voluntary
-            submissions and nominations.
+            payment processing. It offers an optional monthly newsletter and may
+            link to an Amazon wishlist for optional in-kind supplies. Journal and
+            Spotlight pages link to separate Google Forms for voluntary submissions
+            and nominations.
           </p>
         </>
       ),
@@ -54,6 +55,13 @@ export default async function PrivacyPage() {
             the form owner, and applicable school systems process the response.
             A Journal form may require Google sign-in. The forms may request the
             project or nomination details needed for editorial review.
+          </p>
+          <p>
+            <strong>Amazon wishlist.</strong> Selecting the support wishlist link
+            opens Amazon outside this website. Amazon processes any account,
+            purchase, shipping, and related information under Amazon&apos;s privacy
+            policy. This chapter site does not receive payment-card details from
+            that purchase flow.
           </p>
           <p>
             <strong>Newsletter signup.</strong> Resend stores the email address you
@@ -226,8 +234,9 @@ export default async function PrivacyPage() {
             also review the{" "}
             <a href="https://www.centergrove.k12.in.us/privacy-policy" target="_blank" rel="noreferrer">Center Grove privacy policy</a>,{" "}
             <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noreferrer">Vercel Web Analytics privacy documentation</a>,{" "}
-            <a href="https://vercel.com/docs/speed-insights/privacy-policy" target="_blank" rel="noreferrer">Vercel Speed Insights privacy documentation</a>, and{" "}
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a>.
+            <a href="https://vercel.com/docs/speed-insights/privacy-policy" target="_blank" rel="noreferrer">Vercel Speed Insights privacy documentation</a>,{" "}
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google Privacy Policy</a>, and{" "}
+            <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=468496" target="_blank" rel="noreferrer">Amazon Privacy Notice</a>.
           </p>
           <p>
             This notice may change with the site&apos;s features or obligations. The
@@ -244,9 +253,9 @@ export default async function PrivacyPage() {
       intro="What this chapter site handles, what it deliberately avoids collecting, and how to raise a privacy or photo concern."
       summary={
         <p>
-          No accounts, ads, payments, or event registration. Personal information
-          is provided only through newsletter signup, advisor email, or separate
-          Google Forms for Journal submissions and Spotlight nominations.
+          No accounts, ads, or on-site payments. Personal information is provided
+          only through newsletter signup, advisor email, or separate Google Forms.
+          An Amazon wishlist link, if offered, is handled on Amazon&apos;s site.
         </p>
       }
       lastUpdated={lastUpdated}
