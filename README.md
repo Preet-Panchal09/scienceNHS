@@ -39,6 +39,18 @@ To publish a scheduled event, follow the maintainer guide's
 The site automatically selects its upcoming presentation from the event date;
 no separate template flag is needed.
 
+To generate `gallery_items` rows for a folder of event photos, run:
+
+```bash
+npm run gallery:event
+```
+
+The interactive command lists folders under `public/photos/events`, reads image
+dimensions, and inserts matching Supabase rows. See the full recipe in
+[Generate event gallery items](docs/codebase-guide/07-maintenance-recipes.md#generate-event-gallery-items).
+Requires `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in
+`.env.local`.
+
 Before committing new or replaced images, run `npm run assets:optimize`. The
 pipeline keeps every public URL and source extension stable, caps unusually
 large dimensions, recompresses JPEG/PNG files, strips embedded metadata, and
