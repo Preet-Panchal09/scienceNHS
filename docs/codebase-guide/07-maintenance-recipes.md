@@ -17,8 +17,9 @@ Preview deployment whenever a change affects public content.
    Required public fields include title, date, time display, location name,
    short description, and primary image.
 7. If the event has a gallery, create ordered `gallery_items` rows using the
-   exact collection key referenced by the event. Every item needs a safe image
-   path and nonempty label.
+   exact collection key referenced by the event. Prefer the automated script in
+   [Generate event gallery items](#generate-event-gallery-items). Every item needs
+   a safe image path and nonempty label.
 8. Add optional detail sections only when real content exists. Empty arrays are
    acceptable but unnecessary.
 9. Preview the row's paths and content, then change status to `published`.
@@ -100,6 +101,84 @@ information instead of an empty photo placeholder.
 
 Do not publish guessed details. Keep the row as a draft until its date, display
 time, location, description, and primary image are real and reviewable.
+
+### Generate event gallery items
+
+After the photos are committed under `public/photos/events/<folder>/`, use the
+interactive generator instead of typing each Supabase row by hand.
+
+**Prerequisites**
+
+- Photos live in a folder under `public/photos/events/` (no spaces in folder or
+  file names; paths must stay root-relative and safe).
+- `main.*` is the primary/cover image and is skipped by default.
+- `.env.local` includes `NEXT_PUBLIC_SUPABASE_URL` and
+  `SUPABASE_SERVICE_ROLE_KEY` (writes require the service role).
+
+**Commands**
+
+```bash
+# Interactive: lists folders and asks which one to use
+npm run gallery:event
+
+# Specific folder, preview only (no Supabase writes)
+npm run gallery:event -- --folder=Morning_Meetings-Graham-Cracker-Houses-25-26 --dry-run
+
+# Replace any existing rows for that collection, then insert
+npm run gallery:event -- --folder=Morning_Meetings-Graham-Cracker-Houses-25-26 --replace
+```
+
+**What the script writes**
+
+Each photo becomes one `gallery_items` row:
+
+| Column | Value |
+| --- | --- |
+| `collection_key` | `event:<folder-name>` |
+| `sort_order` | sequential from `0` (or `--start-order`) |
+| `data.image` | `/photos/events/<folder>/<file>` |
+| `data.label` | humanized folder name plus 1-based index |
+| `data.width` / `data.height` | read from the file with sharp |
+| `data.aspect` | `aspect-[width/height]` |
+| `data.sublabel` | `Event Gallery` |
+
+Example for `public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3812.JPG`:
+
+```json
+{
+  "collection_key": "event:Morning_Meetings-Graham-Cracker-Houses-25-26",
+  "sort_order": 5,
+  "data": {
+    "image": "/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/IMG_3812.JPG",
+    "label": "Morning Meetings Graham Cracker Houses 25 26 6",
+    "width": 1536,
+    "height": 2048,
+    "aspect": "aspect-[1536/2048]",
+    "sublabel": "Event Gallery"
+  }
+}
+```
+
+**After the script runs**
+
+1. Set the matching event’s `gallery_collection` column to the same
+   `event:<folder-name>` key if it is not already linked.
+2. Optionally edit individual labels, captions, or `alt` text in Supabase for
+   better accessibility.
+3. Confirm the event detail page shows the gallery after cache refresh.
+
+**Useful flags**
+
+| Flag | Purpose |
+| --- | --- |
+| `--folder=<name>` | Skip the interactive picker |
+| `--dry-run` | Print rows without writing |
+| `--replace` | Delete existing rows for the collection first |
+| `--include-main` | Also insert `main.*` (normally excluded) |
+| `--start-order=<n>` | First `sort_order` value (default `0`) |
+
+If existing rows already use the target `sort_order` values, the script stops
+unless you pass `--replace` or a higher `--start-order`.
 
 ## Add a blog post
 
