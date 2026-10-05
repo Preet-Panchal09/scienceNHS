@@ -43,6 +43,36 @@
       "optimizedBytes": 383472,
       "optimizedSha256": "a6160d893a596bec4522ea51a8536b6671714056f936a7aa18a4879eabfc59ed"
     },
+    "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4208.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2763964,
+      "optimizedBytes": 548150,
+      "optimizedSha256": "e730b45370f9c90b86aec8205037b4449fb29e865e8ef3b835b39c1171fffcfb"
+    },
+    "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4209.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2454662,
+      "optimizedBytes": 490831,
+      "optimizedSha256": "9cb811764794824ed354e8df7570a5b0c2961621b6c1434a44e16a381e2083f3"
+    },
+    "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4213.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2934581,
+      "optimizedBytes": 597822,
+      "optimizedSha256": "9e4a85a1d02a1977acf3b8c1a272bf0b2b1747d20b80f3e8841008527de0b17f"
+    },
+    "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4214.jpg": {
+      "configVersion": 1,
+      "originalBytes": 3369414,
+      "optimizedBytes": 779082,
+      "optimizedSha256": "a1051e5051ab8cddccb88dfc077fa8be6149b7c13e20be7a8180fbf14c9f305c"
+    },
+    "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4215.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2545820,
+      "optimizedBytes": 583201,
+      "optimizedSha256": "0d6d1ab5ab265ece95b6147f476a6cc486b59d3bf2c2129a7ebd168253b4d691"
+    },
     "public/photos/events/Earth_Day_Cleaning-25-26/2.jpg": {
       "configVersion": 1,
       "originalBytes": 630120,
@@ -181,6 +211,84 @@
       "optimizedBytes": 355241,
       "optimizedSha256": "93723ff23b42c5e9957c5f755b7ca8e88e10b47037d59118a23f21c243e091f6"
     },
+    "public/photos/events/Egg_Drop-26-27/1.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2040173,
+      "optimizedBytes": 540245,
+      "optimizedSha256": "d8a9ca7d2d0814d3087e2c17ca9cdc0f66cf98282a9a45f09d326718a3bd73e5"
+    },
+    "public/photos/events/Egg_Drop-26-27/10.jpg": {
+      "configVersion": 1,
+      "originalBytes": 1963826,
+      "optimizedBytes": 362611,
+      "optimizedSha256": "61791f541b6333baaa6f98e00a772155120f0c4ff6abca5017f00491fdc625a0"
+    },
+    "public/photos/events/Egg_Drop-26-27/11.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2329765,
+      "optimizedBytes": 508208,
+      "optimizedSha256": "32efff65563cdfbf711a0ad2b4605c59f5ecbb704c9ff07ea4cb5e255a1cfc73"
+    },
+    "public/photos/events/Egg_Drop-26-27/12.jpg": {
+      "configVersion": 1,
+      "originalBytes": 1689285,
+      "optimizedBytes": 343491,
+      "optimizedSha256": "5f56bbb8470283bd63f71aeb625d9c091fcd323d5db287a4c002fc00a152cee2"
+    },
+    "public/photos/events/Egg_Drop-26-27/2.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2061224,
+      "optimizedBytes": 545877,
+      "optimizedSha256": "665ed70a6c9874ab8055f75aa668182468bc2a30985d5ee09064e81882e90cea"
+    },
+    "public/photos/events/Egg_Drop-26-27/3.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2037535,
+      "optimizedBytes": 511515,
+      "optimizedSha256": "5624cf619b23d35082fcaf3efdece73fd9691a20367e60047ea927e9c679726b"
+    },
+    "public/photos/events/Egg_Drop-26-27/4.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2072343,
+      "optimizedBytes": 503003,
+      "optimizedSha256": "8c91f96f8d635b968e25519af1d044c8bf4f056016d28b0efb8198a8277cbcb6"
+    },
+    "public/photos/events/Egg_Drop-26-27/5.jpg": {
+      "configVersion": 1,
+      "originalBytes": 1589457,
+      "optimizedBytes": 376247,
+      "optimizedSha256": "02993431c6abe2fe773b0dbafc0ec8e307081cf06bf2bd9e6e17707efac98374"
+    },
+    "public/photos/events/Egg_Drop-26-27/6.jpg": {
+      "configVersion": 1,
+      "originalBytes": 1905491,
+      "optimizedBytes": 491479,
+      "optimizedSha256": "494159b79b52c5758b1fb2b8e3f395f4c8d64e7afc18c49a3d7cc67df1ff6199"
+    },
+    "public/photos/events/Egg_Drop-26-27/7.jpg": {
+      "configVersion": 1,
+      "originalBytes": 1793022,
+      "optimizedBytes": 454171,
+      "optimizedSha256": "ecfc138d718412c7f69b4739ab9b38043b6476262850a56e2a92168931054705"
+    },
+    "public/photos/events/Egg_Drop-26-27/8.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2066301,
+      "optimizedBytes": 463695,
+      "optimizedSha256": "375fb58da295d2a21c58f0cdfefa721e2983f84d9438df5fd14d94dd31368379"
+    },
+    "public/photos/events/Egg_Drop-26-27/9.jpg": {
+      "configVersion": 1,
+      "originalBytes": 4124250,
+      "optimizedBytes": 924777,
+      "optimizedSha256": "456193b94dec8f967d15bb932cfdbca20651bf942992d78b2599e54ff9d387a3"
+    },
+    "public/photos/events/Egg_Drop-26-27/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 2290861,
+      "optimizedBytes": 517719,
+      "optimizedSha256": "8abeaad67ec3c2350fd8b8aa57af76ab50ea0c9a56967bd99b1cc92cd86c266d"
+    },
     "public/photos/events/Elementary_Night-24-25/IMG_5508.JPG": {
       "configVersion": 1,
       "originalBytes": 655893,
@@ -300,6 +408,30 @@
       "originalBytes": 341371,
       "optimizedBytes": 341371,
       "optimizedSha256": "185c4c17de4b2458a6832e105a84ecbd711fd64a7944cea85ec1b3cf711e0dba"
+    },
+    "public/photos/events/Induction_Ceremony-26-27/1.jpg": {
+      "configVersion": 1,
+      "originalBytes": 1810846,
+      "optimizedBytes": 410702,
+      "optimizedSha256": "4bbf99fcb6ec4e1dc21ad7e96aaa799a95148bdec11a456e59d200b53569e3f7"
+    },
+    "public/photos/events/Induction_Ceremony-26-27/2.jpg": {
+      "configVersion": 1,
+      "originalBytes": 1800289,
+      "optimizedBytes": 418990,
+      "optimizedSha256": "46aa0d1b57ab133ff9a7077f88fa89745c9d3983686d41b40d4f232a443cb9b5"
+    },
+    "public/photos/events/Induction_Ceremony-26-27/3.jpg": {
+      "configVersion": 1,
+      "originalBytes": 772848,
+      "optimizedBytes": 455307,
+      "optimizedSha256": "186bdab308567cd5bdc25361827f9fb3af2a41a49f631d41e8886f7027a16868"
+    },
+    "public/photos/events/Induction_Ceremony-26-27/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 701541,
+      "optimizedBytes": 423826,
+      "optimizedSha256": "5840448ebefe01c9c543279904242c0cec904a53cfdf93959f6fa6b408dfee1a"
     },
     "public/photos/events/Morning_Meetings-Graham-Cracker-Houses-25-26/1.jpg": {
       "configVersion": 1,
