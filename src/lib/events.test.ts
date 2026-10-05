@@ -44,8 +44,10 @@ test("parses supported month names and rejects impossible dates", () => {
   );
 });
 
-test("groups dates into September-based school years", () => {
-  assert.equal(getSchoolYear(event({ date: { month: "Aug", day: "31", year: 2026 } })), 2025);
+test("groups dates into August-based school years", () => {
+  assert.equal(getSchoolYear(event({ date: { month: "Jul", day: "31", year: 2026 } })), 2025);
+  assert.equal(getSchoolYear(event({ date: { month: "Aug", day: "1", year: 2026 } })), 2026);
+  assert.equal(getSchoolYear(event({ date: { month: "Aug", day: "31", year: 2026 } })), 2026);
   assert.equal(getSchoolYear(event({ date: { month: "Sep", day: "14", year: 2026 } })), 2026);
   assert.equal(getSchoolYear(event({ date: { month: "Jan", day: "14", year: 2027 } })), 2026);
   assert.equal(formatSchoolYear(2026), "2026-27");

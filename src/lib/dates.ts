@@ -3,8 +3,8 @@ const DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 /** The civil time zone used for all public "today" and monthly boundaries. */
 export const SITE_TIME_ZONE = "America/Indiana/Indianapolis";
 
-/** Center Grove school years begin on September 1. This value is one-based. */
-export const SCHOOL_YEAR_START_MONTH = 9;
+/** Center Grove school years begin on August 1. This value is one-based. */
+export const SCHOOL_YEAR_START_MONTH = 8;
 
 export interface DateOnlyParts {
   year: number;

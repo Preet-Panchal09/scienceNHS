@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { BlogDetail } from "@/components/blog-detail";
 import { Footer } from "@/components/footer";
 import { JsonLdScript } from "@/components/json-ld";
@@ -50,6 +51,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
+  await connection();
+
   const { slug } = await params;
   const [clubInfo, post, publishedBlogs] = await Promise.all([
     loadClubInfo(),

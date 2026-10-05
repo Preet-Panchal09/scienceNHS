@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/app/legal/_components/legal-document";
 import { SponsorContactLinks } from "@/components/sponsor-contact-links";
+import { amazonWishlistUrl } from "@/config/site";
 import { loadClubInfo } from "@/lib/content";
 
-const lastUpdated = "August 10, 2026";
+const lastUpdated = "September 30, 2026";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -187,7 +188,7 @@ export default async function TermsPage() {
       title: "Third-party links and services",
       content: (
         <p>
-          Linked school, Google, email, hosting, partner, or other services are
+          Linked school, Google, Amazon, email, hosting, partner, or other services are
           provided for convenience. The chapter does not control their content,
           availability, security, accessibility, or privacy. Their own terms and
           policies apply.
@@ -196,18 +197,32 @@ export default async function TermsPage() {
     },
     {
       id: "support",
-      title: "Support and future donations",
+      title: "Support, supplies, and future donations",
       content: (
         <>
           <p>
-            The site does not accept donations. Do not email payment-card, bank,
-            or other sensitive financial information.
+            This website does not accept cash donations and does not process payments,
+            store payment-card data, or complete purchase transactions. Do not email
+            payment-card, bank, or other sensitive financial information.
           </p>
           <p>
-            Before giving is enabled, the site must identify the school-approved
-            recipient and processor and provide payment, refund, donor-privacy,
-            and receipt terms. No current representation is made that a future
-            payment will be tax deductible.
+            The Support SNHS page may link to a chapter Amazon wishlist for optional
+            in-kind supplies. Selecting that link opens Amazon. Any purchase is a
+            transaction between you and Amazon (or an Amazon seller) under Amazon&apos;s
+            terms and privacy policy. The chapter does not control Amazon pricing,
+            availability, shipping, returns, or account requirements. Wishlist items
+            may change. No representation is made that a wishlist purchase is tax
+            deductible. The current wishlist is published at{" "}
+            <a href={amazonWishlistUrl} target="_blank" rel="noopener noreferrer">
+              Amazon
+            </a>
+            .
+          </p>
+          <p>
+            Before cash or online payment giving is enabled on this site, the page must
+            identify the school-approved recipient and processor and provide payment,
+            refund, donor-privacy, and receipt terms. No current representation is made
+            that a future payment will be tax deductible.
           </p>
         </>
       ),

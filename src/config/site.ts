@@ -19,3 +19,7 @@ export const eventColors = {
     text: "oklch(0.45 0.12 82)",
   },
 } satisfies ClubInfo["eventColors"];
+
+/** Chapter supply wishlist hosted by Amazon (in-kind items, not on-site payments). */
+export const amazonWishlistUrl =
+  "https://www.amazon.com/hz/wishlist/ls/3LL4986QOWFJ4";
