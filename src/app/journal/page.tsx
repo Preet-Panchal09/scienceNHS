@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { loadClubInfo, loadPublishedJournalEntries } from "@/lib/content";
@@ -13,7 +14,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
 };
 
+export const instant = false;
+
 export default async function JournalPage() {
+  await connection();
+
   const [clubInfo, entries] = await Promise.all([
     loadClubInfo(),
     loadPublishedJournalEntries(),
