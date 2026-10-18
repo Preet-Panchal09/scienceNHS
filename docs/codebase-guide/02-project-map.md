@@ -168,6 +168,7 @@ have been applied:
 | `202608090006_simplify_journal_entries.sql` | Adds explicit Journal content columns and publication constraints |
 | `202608090007_remove_legacy_journal_columns.sql` | Removes superseded Journal JSON and featured columns |
 | `202608100001_add_showcase_published_at.sql` | Adds reliable spotlight publication dates for newsletter ordering |
+| `202610180001_strip_duplicate_json_fields.sql` | Removes column fields duplicated inside JSON `data` payloads |
 | `202608110002_newsletter_rate_limits.sql` | Adds shared atomic newsletter-signup quotas |
 | `202608110003_add_showcase_publication_status.sql` | Adds draft-first spotlight publication status and RLS |
 | `202608110004_newsletter_privacy_cleanup.sql` | Adds scheduled cleanup for expired newsletter privacy records |

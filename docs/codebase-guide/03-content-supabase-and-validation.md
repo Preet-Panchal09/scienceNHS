@@ -63,10 +63,14 @@ Important columns:
 - `id`: primary key and public `/events/[id]` segment;
 - `status`: `draft` or `published`;
 - `category`: filter and color category;
-- `event_date`: sortable database date;
+- `event_date`: sortable database date and the only event calendar date
+  (display month/day/year are derived from this column);
 - `featured`: editorial flag;
 - `gallery_collection`: optional key connecting gallery rows;
-- `data`: JSON object containing the rest of the typed `Event` fields;
+- `data`: JSON object containing display-only typed `Event` fields (title,
+  time, location, descriptions, images, optional detail sections). Do not
+  put `id`, `status`, `category`, `featured`, `date`, or gallery keys in
+  JSON—those live only in columns;
 - `updated_at`: maintained by a database trigger.
 
 Only rows with `status = 'published'` are readable publicly. Application
@@ -80,7 +84,7 @@ Important columns:
 - `status`: `draft` or `published`;
 - `published_at`: sortable publication date;
 - `data`: JSON object containing title, category, author, excerpt, images, and
-  typed body blocks;
+  typed body blocks. Do not put `slug`, `status`, or publication dates in JSON;
 - `updated_at`: trigger-maintained timestamp.
 
 The public policy exposes only published rows.
@@ -111,7 +115,8 @@ Each spotlight has:
 - `sort_order` for website display ordering;
 - `published_at` for newsletter recency;
 - `data` with name, group, class year, focus, path, quote, contribution, and
-  photo information;
+  photo information. Do not put `id`, `status`, `published_at`, or `sort_order`
+  in JSON;
 - `updated_at`.
 
 Only published rows are readable by public clients. The loader also requests
@@ -123,7 +128,8 @@ published row must use a real photo path to replace the empty state.
 ### `gallery_items`
 
 Each row has a composite primary key of `collection_key` and `sort_order`, plus
-a JSON `data` object matching `GalleryItem`.
+a JSON `data` object matching `GalleryItem` display fields only (no collection
+or sort keys inside JSON).
 
 Public access is limited to:
 
@@ -154,16 +160,16 @@ the legacy single `contact` sponsor into a one-item `sponsors` array.
 Database shape and application shape are deliberately not identical. The loader
 owns the translation:
 
-- Event database columns overwrite matching values in the event JSON, so the
-  primary key, publication status, category, and feature flag cannot silently
-  disagree with their indexed columns.
+- Event `id`, `status`, `category`, `featured`, `event_date`, and
+  `gallery_collection` come only from indexed columns. Display date is derived
+  from `event_date`; JSON must not repeat those fields.
 - Event galleries are loaded once, grouped in a `Map`, and attached to their
   owning events rather than queried one event at a time.
 - Blog `slug`, `status`, and `publishedAt` come from indexed columns and the rest
   comes from JSON.
 - Journal entries are constructed entirely from explicit columns.
-- Spotlight `status` and `publishedAt` come from the explicit indexed columns;
-  display-only profile fields come from JSON.
+- Spotlight `id`, `status`, and `publishedAt` come from the explicit indexed
+  columns; display-only profile fields come from JSON.
 
 Each raw reader throws a descriptive error when Supabase returns an error. A
 missing required site document also throws instead of silently substituting
