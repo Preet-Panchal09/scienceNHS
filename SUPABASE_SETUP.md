@@ -49,6 +49,10 @@ Finally, add publication dates for spotlight newsletter ordering:
 
 `supabase/migrations/202608100001_add_showcase_published_at.sql`
 
+Then strip column duplicates out of JSON `data` payloads:
+
+`supabase/migrations/202610180001_strip_duplicate_json_fields.sql`
+
 Then add the shared, atomic newsletter-signup limiter:
 
 `supabase/migrations/202608110002_newsletter_rate_limits.sql`

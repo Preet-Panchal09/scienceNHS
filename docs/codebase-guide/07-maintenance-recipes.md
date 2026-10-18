@@ -12,10 +12,10 @@ Preview deployment whenever a change affects public content.
 3. Commit/deploy the files before expecting production Supabase paths to work.
 4. Create or update the `events` row in Supabase with `status: draft`.
 5. Fill indexed columns: `id`, `category`, `event_date`, `featured`, and optional
-   `gallery_collection`.
-6. Fill the `data` JSON using the `Event` interface in `src/data/types.ts`.
-   Required public fields include title, date, time display, location name,
-   short description, and primary image.
+   `gallery_collection`. `event_date` is the only calendar date for the event.
+6. Fill the `data` JSON with display-only fields (title, time, location,
+   descriptions, primary image, optional detail sections). Do not put `id`,
+   `status`, `category`, `featured`, `date`, or gallery keys in JSON.
 7. If the event has a gallery, create ordered `gallery_items` rows using the
    exact collection key referenced by the event. Every item needs a safe image
    path and nonempty label.
@@ -53,7 +53,6 @@ information instead of an empty photo placeholder.
 ```json
 {
   "title": "Elementary Science Night",
-  "date": { "month": "October", "day": "8", "year": 2026 },
   "time": {
     "display": "6:00–8:00 PM",
     "start": "6:00 PM",
@@ -85,8 +84,9 @@ information instead of an empty photo placeholder.
 }
 ```
 
-4. Make `event_date` and `data.date` describe the same calendar day. The column
-   controls database ordering; the JSON date controls validation and display.
+4. Set `event_date` to the real `YYYY-MM-DD` calendar day. The site derives the
+   display month/day/year from that column; do not also store a `date` object in
+   JSON.
 5. Keep the wording future-facing. For an upcoming event, `purpose` appears
    under “Why we're hosting it,” `details` appears under “What to expect,” and
    `highlights` appears under “What to look forward to.” Optional activities,

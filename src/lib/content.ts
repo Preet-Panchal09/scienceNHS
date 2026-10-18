@@ -51,7 +51,7 @@ async function readGallery(collectionKey: string): Promise<GalleryItem[]> {
 async function readEvents(): Promise<Event[]> {
   const supabase = getSupabaseClient();
   const [eventsResult, galleriesResult] = await Promise.all([
-    supabase.from("events").select("id, status, category, featured, data, gallery_collection").order("event_date", { ascending: true }),
+    supabase.from("events").select("id, status, category, featured, event_date, data, gallery_collection").order("event_date", { ascending: true }),
     supabase.from("gallery_items").select("data, collection_key").like("collection_key", "event:%").order("sort_order"),
   ]);
   if (eventsResult.error) throw queryError("events", eventsResult.error.message);

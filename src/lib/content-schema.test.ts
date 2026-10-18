@@ -21,14 +21,10 @@ const validEventRow = {
   status: "published",
   category: "Outreach",
   featured: true,
+  event_date: "2027-02-14",
   gallery_collection: "event:Speaker_Panel-24-25",
   data: {
-    id: "untrusted-json-id",
-    status: "draft",
-    category: "Internal",
-    featured: false,
     title: "Science Night",
-    date: { month: "Feb", day: "14", year: 2027 },
     time: { display: "5:00 PM" },
     location: { name: "School Gym", address: "123 School Road" },
     descriptions: { short: "Hands-on science outreach." },
@@ -48,6 +44,7 @@ test("event decoding validates nested JSON and trusts operational columns", () =
   assert.equal(event.category, "Outreach");
   assert.equal(event.featured, true);
   assert.equal(event.title, "Science Night");
+  assert.deepEqual(event.date, { month: "Feb", day: "14", year: 2027 });
   assert.equal(galleryCollection, "event:Speaker_Panel-24-25");
   assert.equal(
     parseGalleryRow(
@@ -63,6 +60,66 @@ test("event decoding validates nested JSON and trusts operational columns", () =
       "gallery_items.event:Speaker_Panel-24-25[0]"
     ).collectionKey,
     "event:Speaker_Panel-24-25"
+  );
+});
+
+test("event and blog JSON cannot reintroduce dedicated column fields", () => {
+  assert.throws(
+    () =>
+      parseEventRow(
+        {
+          ...validEventRow,
+          data: {
+            ...validEventRow.data,
+            id: "untrusted-json-id",
+            status: "draft",
+            category: "Internal",
+            featured: false,
+            date: { month: "Feb", day: "14", year: 2027 },
+          },
+        },
+        "events.science-night"
+      ),
+    (error: unknown) => {
+      assert.ok(error instanceof ContentValidationError);
+      assert.match(error.message, /row\.data\.id/);
+      assert.match(error.message, /row\.data\.status/);
+      assert.match(error.message, /row\.data\.category/);
+      assert.match(error.message, /row\.data\.featured/);
+      assert.match(error.message, /row\.data\.date/);
+      return true;
+    }
+  );
+
+  assert.throws(
+    () =>
+      parseBlogRow(
+        {
+          slug: "chapter-notes",
+          status: "published",
+          published_at: "2026-08-01",
+          data: {
+            slug: "wrong",
+            status: "draft",
+            publishedAt: "2026-01-01",
+            title: "Chapter Notes",
+            category: "Chapter News",
+            author: "Science NHS",
+            excerpt: "A month of service.",
+            coverImage: "/photos/blog/cover.jpg",
+            coverAlt: "Members at a service event",
+            body: [{ type: "paragraph", text: "Hello." }],
+          },
+        },
+        "blog_posts.chapter-notes"
+      ),
+    (error: unknown) => {
+      assert.ok(error instanceof ContentValidationError);
+      assert.match(error.message, /row\.data\.slug/);
+      assert.match(error.message, /row\.data\.status/);
+      assert.match(error.message, /row\.data\.publishedAt/);
+      return true;
+    }
   );
 });
 
@@ -99,6 +156,7 @@ test("malformed content reports the source and every invalid field", () => {
           ...validEventRow,
           id: "../private",
           status: "visible",
+          event_date: "2027-02-30",
           data: {
             ...validEventRow.data,
             title: "",
@@ -112,6 +170,7 @@ test("malformed content reports the source and every invalid field", () => {
       assert.equal(error.source, "events.bad-row");
       assert.match(error.message, /row\.id/);
       assert.match(error.message, /row\.status/);
+      assert.match(error.message, /row\.event_date/);
       assert.match(error.message, /row\.data\.title/);
       assert.match(error.message, /row\.data\.primaryImage/);
       return true;

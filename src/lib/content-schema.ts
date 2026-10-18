@@ -33,6 +33,7 @@ import {
   isSafeHttpsUrl,
   isSafeRouteSegment,
 } from "./content-validation.ts";
+import { formatDateOnly, getDateOnlyParts } from "./dates.ts";
 
 export type StoredClubInfo = Omit<
   ClubInfo,
@@ -46,9 +47,46 @@ export interface EventContentRow {
   status: unknown;
   category: unknown;
   featured: unknown;
+  event_date: unknown;
   data: unknown;
   gallery_collection: unknown;
 }
+
+/** Keys that belong on dedicated columns, never inside JSON `data`. */
+const FORBIDDEN_EVENT_DATA_KEYS = [
+  "id",
+  "status",
+  "category",
+  "featured",
+  "date",
+  "event_date",
+  "gallery_collection",
+  "galleryCollection",
+] as const;
+
+const FORBIDDEN_BLOG_DATA_KEYS = [
+  "id",
+  "slug",
+  "status",
+  "published_at",
+  "publishedAt",
+] as const;
+
+const FORBIDDEN_SHOWCASE_DATA_KEYS = [
+  "id",
+  "status",
+  "published_at",
+  "publishedAt",
+  "sort_order",
+  "sortOrder",
+] as const;
+
+const FORBIDDEN_GALLERY_DATA_KEYS = [
+  "collection_key",
+  "collectionKey",
+  "sort_order",
+  "sortOrder",
+] as const;
 
 export interface BlogContentRow {
   slug: unknown;
@@ -327,17 +365,38 @@ function parseGalleryItemValue(
   };
 }
 
-function parseEventDate(value: unknown, path: string, issues: string[]): EventDate | null {
-  if (value === null) return null;
-  const row = objectValue(value, path, issues);
-  const year = row.year;
-  if (!Number.isInteger(year) || (year as number) < 2000 || (year as number) > 2200) {
-    addIssue(issues, `${path}.year`, "a four-digit calendar year", year);
+function rejectForbiddenDataKeys(
+  data: UnknownRecord,
+  path: string,
+  forbidden: readonly string[],
+  issues: string[]
+) {
+  for (const key of forbidden) {
+    if (Object.prototype.hasOwnProperty.call(data, key)) {
+      issues.push(
+        `${path}.${key} must not be set; use the dedicated column instead`
+      );
+    }
+  }
+}
+
+/** Build the display EventDate from the indexed `event_date` column. */
+function eventDateFromColumn(
+  value: unknown,
+  path: string,
+  issues: string[]
+): EventDate | null {
+  if (value === null || value === undefined) return null;
+  const key = dateOnly(value, path, issues);
+  const parts = getDateOnlyParts(key);
+  if (!parts) {
+    if (key) issues.push(`${path} must be a real calendar date`);
+    return null;
   }
   return {
-    month: textValue(row.month, `${path}.month`, issues),
-    day: textValue(row.day, `${path}.day`, issues),
-    year: typeof year === "number" ? year : 0,
+    month: formatDateOnly(key, { month: "short" }),
+    day: String(parts.day),
+    year: parts.year,
   };
 }
 
@@ -444,9 +503,11 @@ export function parseGalleryRow(value: unknown, source: string): {
 } {
   const issues: string[] = [];
   const row = objectValue(value, "row", issues);
+  const data = objectValue(row.data, "row.data", issues);
+  rejectForbiddenDataKeys(data, "row.data", FORBIDDEN_GALLERY_DATA_KEYS, issues);
   const result = {
     collectionKey: textValue(row.collection_key, "row.collection_key", issues),
-    item: parseGalleryItemValue(row.data, "row.data", issues),
+    item: parseGalleryItemValue(data, "row.data", issues),
   };
   if (result.collectionKey && !isSafeGalleryCollectionKey(result.collectionKey)) {
     issues.push("row.collection_key contains unsupported characters");
@@ -461,6 +522,7 @@ export function parseEventRow(value: unknown, source: string): {
   const issues: string[] = [];
   const row = objectValue(value, "row", issues);
   const data = objectValue(row.data, "row.data", issues);
+  rejectForbiddenDataKeys(data, "row.data", FORBIDDEN_EVENT_DATA_KEYS, issues);
   const status = enumValue(row.status, EVENT_STATUSES, "row.status", issues);
   const galleryCollection = nullableText(
     row.gallery_collection,
@@ -488,7 +550,7 @@ export function parseEventRow(value: unknown, source: string): {
     status,
     category: enumValue(row.category, EVENT_CATEGORIES, "row.category", issues),
     schoolYear: optionalText(data.schoolYear, "row.data.schoolYear", issues),
-    date: parseEventDate(data.date, "row.data.date", issues),
+    date: eventDateFromColumn(row.event_date, "row.event_date", issues),
     time: parseEventTime(data.time, "row.data.time", issues),
     location: parseEventLocation(data.location, "row.data.location", issues),
     descriptions: parseEventDescriptions(
@@ -540,7 +602,7 @@ export function parseEventRow(value: unknown, source: string): {
   };
 
   if (status === "published" && event.date === null) {
-    issues.push("row.data.date is required for a published event");
+    issues.push("row.event_date is required for a published event");
   }
 
   // The collection name is validated here but attached after its rows are decoded.
@@ -584,6 +646,7 @@ export function parseBlogRow(value: unknown, source: string): BlogPost {
   const issues: string[] = [];
   const row = objectValue(value, "row", issues);
   const data = objectValue(row.data, "row.data", issues);
+  rejectForbiddenDataKeys(data, "row.data", FORBIDDEN_BLOG_DATA_KEYS, issues);
   const result: BlogPost = {
     slug: routeSegment(row.slug, "row.slug", issues),
     title: textValue(data.title, "row.data.title", issues),
@@ -622,6 +685,7 @@ export function parseShowcaseRow(value: unknown, source: string): Showcase {
   const issues: string[] = [];
   const row = objectValue(value, "row", issues);
   const data = objectValue(row.data, "row.data", issues);
+  rejectForbiddenDataKeys(data, "row.data", FORBIDDEN_SHOWCASE_DATA_KEYS, issues);
   const result: Showcase = {
     id: routeSegment(row.id, "row.id", issues),
     status: enumValue(
