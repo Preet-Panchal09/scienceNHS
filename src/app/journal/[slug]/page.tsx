@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Footer } from "@/components/footer";
 import { JsonLdScript } from "@/components/json-ld";
 import { JournalEntryDetail } from "@/components/journal-entry-detail";
@@ -52,6 +53,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function JournalEntryPage({ params }: PageProps) {
+  await connection();
+
   const { slug } = await params;
   const [clubInfo, entry, entries] = await Promise.all([
     loadClubInfo(),

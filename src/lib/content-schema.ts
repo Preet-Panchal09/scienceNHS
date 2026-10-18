@@ -156,6 +156,8 @@ function optionalText(
   issues: string[]
 ): string | undefined {
   if (value === undefined) return undefined;
+  // CMS rows sometimes store blank placeholders for unused optional fields.
+  if (typeof value === "string" && value.trim().length === 0) return undefined;
   return textValue(value, path, issues);
 }
 
@@ -388,7 +390,7 @@ function parseEventActivity(value: unknown, path: string, issues: string[]): Eve
   return {
     icon: textValue(row.icon, `${path}.icon`, issues),
     name: textValue(row.name, `${path}.name`, issues),
-    concept: textValue(row.concept, `${path}.concept`, issues),
+    concept: optionalText(row.concept, `${path}.concept`, issues),
     grades: textValue(row.grades, `${path}.grades`, issues),
     description: textValue(row.description, `${path}.description`, issues),
     color: optionalText(row.color, `${path}.color`, issues),
