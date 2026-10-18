@@ -18,7 +18,7 @@ export interface EventDate { month: string; day: string; year: number; }
 export interface EventTime { display: string; start?: string; end?: string; duration?: string; }
 export interface EventLocation { name: string; address?: string; }
 export interface EventDescriptions { short: string; summary?: string; purpose?: string; details?: string; }
-export interface EventActivity { icon: string; name: string; concept: string; grades: string; description: string; color?: string; lightColor?: string; textColor?: string; }
+export interface EventActivity { icon: string; name: string; concept?: string; grades: string; description: string; color?: string; lightColor?: string; textColor?: string; }
 export interface EventGoal { icon: string; title: string; desc: string; }
 export interface EventImpact { value: string; label: string; sub?: string; }
 export interface EventTimelineItem { time?: string; label: string; description?: string; }

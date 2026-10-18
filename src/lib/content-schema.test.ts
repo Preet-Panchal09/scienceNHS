@@ -66,6 +66,31 @@ test("event decoding validates nested JSON and trusts operational columns", () =
   );
 });
 
+test("event activities allow blank concept placeholders", () => {
+  const { event } = parseEventRow(
+    {
+      ...validEventRow,
+      data: {
+        ...validEventRow.data,
+        activities: [
+          {
+            icon: "FlaskConical",
+            name: "Opening Speeches",
+            concept: "",
+            grades: "9th-12th",
+            description: "Leadership opens the ceremony.",
+          },
+        ],
+      },
+    },
+    "events.induction-ceremony-26-27"
+  );
+
+  assert.equal(event.activities?.length, 1);
+  assert.equal(event.activities?.[0]?.name, "Opening Speeches");
+  assert.equal(event.activities?.[0]?.concept, undefined);
+});
+
 test("malformed content reports the source and every invalid field", () => {
   assert.throws(
     () =>
