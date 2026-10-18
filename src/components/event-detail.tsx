@@ -438,7 +438,9 @@ export function EventDetail({ event, events, today }: EventDetailProps) {
                         <span className="font-mono text-xs text-muted-foreground tabular-nums">{String(index + 1).padStart(2, "0")}</span>
                         <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
                       </div>
-                      <p className="eyebrow mb-2 text-[0.6rem] text-primary">{activity.concept}</p>
+                      {activity.concept ? (
+                        <p className="eyebrow mb-2 text-[0.6rem] text-primary">{activity.concept}</p>
+                      ) : null}
                       <h3 className="font-serif text-xl leading-snug text-ink">{activity.name}</h3>
                     </div>
                     <p className={`mt-4 text-sm leading-6 text-muted-foreground ${isLead ? "lg:mt-9" : ""}`}>{activity.description}</p>
