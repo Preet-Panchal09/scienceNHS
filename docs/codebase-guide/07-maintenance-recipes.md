@@ -83,7 +83,96 @@ information instead of an empty photo placeholder.
   ]
 }
 ```
-
+```json
+{
+  "time": {
+    "end": "",
+    "start": "",
+    "display": "",
+    "duration": ""
+  },
+  "title": "",
+  "skills": [
+    "",
+    ""
+  ],
+  "ctaText": "Explore more chapter meetings and events where Science NHS members build community through hands-on work.",
+  "location": {
+    "name": "",
+    "address": ""
+  },
+  "timeline": [
+    {
+      "label": "",
+      "description": ""
+    },
+    {
+      "label": "",
+      "description": ""
+    }
+  ],
+  "activities": [
+    {
+      "icon": "",
+      "name": "",
+      "grades": "",
+      "concept": "",
+      "description": ""
+    },
+    {
+      "icon": "",
+      "name": "",
+      "grades": "",
+      "concept": "",
+      "description": ""
+    }
+  ],
+  "highlights": [
+    "",
+    ""
+  ],
+  "organizers": [
+    "Center Grove Science NHS"
+  ],
+  "schoolYear": "",
+  "statistics": [
+    {
+      "sub": "",
+      "label": "",
+      "value": ""
+    },
+    {
+      "sub": "",
+      "label": "",
+      "value": ""
+    }
+  ],
+  "descriptions": {
+    "short": "",
+    "details": "",
+    "purpose": "",
+    "summary": ""
+  },
+  "participants": [
+    ""
+  ],
+  "primaryImage": "/photos/events/",
+  "galleryCaption": "",
+  "lessonsLearned": [
+    "",
+    ""
+  ],
+  "relatedEventIds": [
+    "",
+    "",
+    ""
+  ],
+  "learningObjectives": [
+    "",
+    "",
+    ""]
+}
+```
 4. Set `event_date` to the real `YYYY-MM-DD` calendar day. The site derives the
    display month/day/year from that column; do not also store a `date` object in
    JSON.
