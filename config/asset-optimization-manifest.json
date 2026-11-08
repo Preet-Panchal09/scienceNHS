@@ -43,6 +43,12 @@
       "optimizedBytes": 383472,
       "optimizedSha256": "a6160d893a596bec4522ea51a8536b6671714056f936a7aa18a4879eabfc59ed"
     },
+    "public/photos/blog/october-26-27/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 3285899,
+      "optimizedBytes": 611476,
+      "optimizedSha256": "1e9d7ee7e25a49aaf14c6e4306103a7849147c52a9071ae63042ee1397c606ce"
+    },
     "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4208.jpg": {
       "configVersion": 1,
       "originalBytes": 2763964,
@@ -55,12 +61,6 @@
       "optimizedBytes": 490831,
       "optimizedSha256": "9cb811764794824ed354e8df7570a5b0c2961621b6c1434a44e16a381e2083f3"
     },
-    "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4213.jpg": {
-      "configVersion": 1,
-      "originalBytes": 2934581,
-      "optimizedBytes": 597822,
-      "optimizedSha256": "9e4a85a1d02a1977acf3b8c1a272bf0b2b1747d20b80f3e8841008527de0b17f"
-    },
     "public/photos/events/Beyond_Earth_Spaceship-26-27/IMG_4214.jpg": {
       "configVersion": 1,
       "originalBytes": 3369414,
@@ -72,6 +72,12 @@
       "originalBytes": 2545820,
       "optimizedBytes": 583201,
       "optimizedSha256": "0d6d1ab5ab265ece95b6147f476a6cc486b59d3bf2c2129a7ebd168253b4d691"
+    },
+    "public/photos/events/Beyond_Earth_Spaceship-26-27/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 597822,
+      "optimizedBytes": 597822,
+      "optimizedSha256": "9e4a85a1d02a1977acf3b8c1a272bf0b2b1747d20b80f3e8841008527de0b17f"
     },
     "public/photos/events/Earth_Day_Cleaning-25-26/2.jpg": {
       "configVersion": 1,
