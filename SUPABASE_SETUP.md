@@ -15,9 +15,9 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 
 Public content does not need a secret or service-role key. Newsletter subscribers
 are managed separately in Resend rather than stored in Supabase. The newsletter
-route does use a server-only service-role key for locked-down rate-limit and
-single-use confirmation RPCs; it never exposes that key to browser code or uses
-it for content reads.
+route uses a server-only service-role key for locked-down rate-limit and
+single-use confirmation RPCs. The private content desk uses that same server-only
+key to write content. Neither path exposes the key to browser code.
 
 ## 2. Create the tables and policies
 
@@ -89,8 +89,11 @@ Add these two values to the Production, Preview, and Development environments:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `NEXT_PUBLIC_JOURNAL_SUBMISSION_URL` (the public Google Form URL)
-- `SUPABASE_SERVICE_ROLE_KEY` (server-only; required for newsletter signup)
+- `SUPABASE_SERVICE_ROLE_KEY` (server-only; required for newsletter signup and the content desk)
 - `SUPABASE_CONTENT_WEBHOOK_SECRET` (server-only; at least 32 random characters)
+- `ADMIN_DASHBOARD_PATH` (server-only; required to open the content desk)
+- `ADMIN_PASSWORD` (server-only; the desk password itself)
+- `ADMIN_SESSION_SECRET` (server-only; at least 32 random characters)
 
 Content queries use Next.js Cache Components with a five-minute refresh window.
 They are also tagged by collection so Supabase edits can invalidate only the
@@ -128,6 +131,51 @@ request can claim a pending token. Consumed tokens are terminal even after an
 ambiguous Resend failure, so retry requires a fresh signup and confirmation.
 The daily privacy-cleanup RPC removes expired registry rows along with limiter
 buckets.
+
+## 5. Open the private content desk
+
+The content desk is the editor for every Supabase record the public site reads:
+events, blog posts, journal entries, spotlights, gallery photos, officers, club
+information, statistics, mission pillars, and support areas. It is not linked
+from the public navigation, sitemap, or robots file. Pages send `noindex` and
+the response includes `X-Robots-Tag: noindex, nofollow, noarchive`.
+
+Set these server-only Vercel environment variables for Production, Preview, and
+Development:
+
+| Variable | Value |
+| --- | --- |
+| `ADMIN_DASHBOARD_PATH` | One URL segment, 20–80 characters, lowercase letters, numbers, and hyphens. `openssl rand -hex 16` is a good generator. Do not use a public route name. |
+| `ADMIN_PASSWORD` | The password editors will type, 12–256 characters. Store the password itself. The server hashes both sides with scrypt and compares the digests in constant time. |
+| `ADMIN_SESSION_SECRET` | At least 32 random characters. It signs the HTTP-only session cookie. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Already required for newsletter RPCs. The desk uses it only on the server. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Already required. The desk never sends the service-role key to the browser. |
+
+If any of the three `ADMIN_*` values is missing or too short, every visit to
+the desk path returns the public 404 page.
+
+Open:
+
+```text
+https://your-production-domain.example/<ADMIN_DASHBOARD_PATH>
+```
+
+Bookmark that URL. A wrong password is rejected, waits before answering, and
+after five failures in 15 minutes the server asks the editor to wait. A correct
+password sets an HTTP-only, SameSite=Lax cookie for 12 hours. The cookie is
+Secure in production. Changing `ADMIN_PASSWORD` signs out existing sessions.
+
+Photos and journal PDFs are files in this repository (`public/photos` and
+`public/journals`), not objects in Supabase Storage. The desk asks for those
+paths. It does not upload files, because a Vercel server cannot add files to
+the deployed site.
+
+Drafts stay off the public site. Publishing still has to satisfy the same
+checks the website uses. Saving a record expires the matching content cache so
+the public pages refresh without a new deployment.
+
+The in-memory failure counter is per server instance. The scrypt comparison and
+the delay on every failed attempt still apply on every instance.
 
 ## Content ownership
 

@@ -198,7 +198,7 @@ send a test, and then schedule or send.
 | `RESEND_NEWSLETTER_SEGMENT_ID` | Vercel | Audience Segment for signups and monthly Broadcasts |
 | `NEWSLETTER_FROM` | Vercel | Verified sender; must use `news.centergrovesciencenhs.org` |
 | `NEWSLETTER_CONFIRMATION_SECRET` | Vercel | Random value of at least 32 bytes that signs 24-hour opt-in links |
-| `SUPABASE_SERVICE_ROLE_KEY` | Vercel | Server-only access to the rate-limit and single-use confirmation RPCs |
+| `SUPABASE_SERVICE_ROLE_KEY` | Vercel | Server-only access to the rate-limit and single-use confirmation RPCs, also used by the content desk |
 | `NEWSLETTER_DRAFT_SECRET` | Vercel and local `.env.local` | Bearer secret protecting draft creation |
 | `NEXT_PUBLIC_SITE_URL` | Vercel and local `.env.local` | Must be the canonical production origin for delivery and manual command |
 

@@ -1,7 +1,10 @@
 # Maintenance recipes
 
-These recipes assume you have basic Git and Supabase access. Use drafts and a
-Preview deployment whenever a change affects public content.
+These recipes assume you have basic Git and Supabase access. Editors can make
+the same content changes in the private content desk described in
+`SUPABASE_SETUP.md` instead of editing table rows by hand. Use drafts and a
+Preview deployment whenever a change affects public content. Image files still
+have to be committed under `public/` before a path will load.
 
 ## Add or update an event
 

@@ -716,6 +716,11 @@ main:focus {
   }
 }
 
+body:has([data-content-desk]) [aria-label="Newsletter invitation"],
+body:has([data-content-desk]) .newsletter-modal {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -57,9 +57,21 @@ when it is HTTPS and hosted on `forms.gle` or `docs.google.com`.
 | `RESEND_NEWSLETTER_SEGMENT_ID` | Secret/operational | For newsletter features | Target marketing Segment |
 | `NEWSLETTER_FROM` | Server-only | For newsletter features | Verified sender name and address |
 | `NEWSLETTER_CONFIRMATION_SECRET` | Secret | For newsletter signup | At least 32 random bytes used to sign expiring confirmation links |
-| `SUPABASE_SERVICE_ROLE_KEY` | Secret | For newsletter signup | Calls only the locked-down rate-limit and single-use confirmation RPCs |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret | For newsletter signup and the content desk | Server-only key for locked-down newsletter RPCs and content-desk writes |
 | `NEWSLETTER_DRAFT_SECRET` | Secret | For draft command | Protects the draft endpoint |
 | `CRON_SECRET` | Secret | Fallback only | Accepted if the dedicated draft secret is absent |
+
+### Content desk
+
+| Variable | Visibility | Required | Purpose |
+| --- | --- | --- | --- |
+| `ADMIN_DASHBOARD_PATH` | Secret | To open the desk | Unlisted URL segment, 20–80 lowercase letters, numbers, or hyphens |
+| `ADMIN_PASSWORD` | Secret | To open the desk | Password editors type. Compared with scrypt, not stored as a hash in the env var |
+| `ADMIN_SESSION_SECRET` | Secret | To open the desk | At least 32 random characters. Signs the HTTP-only session cookie |
+
+The desk is `https://<site>/<ADMIN_DASHBOARD_PATH>`. It is omitted from
+navigation, the sitemap, and `robots.txt`, and its responses are `noindex`.
+Setup steps are in `SUPABASE_SETUP.md`.
 
 Despite the `NEXT_PUBLIC_` name, public Supabase values are safe only because
 RLS prevents writes and limits reads. Never add a Supabase service-role key to a
