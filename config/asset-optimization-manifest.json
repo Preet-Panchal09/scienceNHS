@@ -517,6 +517,72 @@
       "optimizedBytes": 353770,
       "optimizedSha256": "70b516a65ae9f827d80cc2499b1f0b85c0e62291630b225000a4a531facf3168"
     },
+    "public/photos/events/Science_Sparks-26-27/IMG_1517.jpg": {
+      "configVersion": 1,
+      "originalBytes": 4244624,
+      "optimizedBytes": 495193,
+      "optimizedSha256": "3b178ff84bdf2d0a5a457b9231078dd2cef32f5e6afdb641d9f94f9c8e2a5806"
+    },
+    "public/photos/events/Science_Sparks-26-27/IMG_1518.jpg": {
+      "configVersion": 1,
+      "originalBytes": 5227175,
+      "optimizedBytes": 713260,
+      "optimizedSha256": "9f4014e99cee1b47d962863518e161ab55927ff19421837a34e6c6391c28deae"
+    },
+    "public/photos/events/Science_Sparks-26-27/IMG_1519.jpg": {
+      "configVersion": 1,
+      "originalBytes": 4247778,
+      "optimizedBytes": 490354,
+      "optimizedSha256": "4c70402f9128a59229fe3c0334c8bd50a4608778547a03098ee905bbdca60d44"
+    },
+    "public/photos/events/Science_Sparks-26-27/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 799897,
+      "optimizedBytes": 799897,
+      "optimizedSha256": "a12bd699ae11f8a3d74e94462e952c1c24a1c4c84833829826746550ebff2341"
+    },
+    "public/photos/events/Speaker_Panel-26-27/IMG_1393.jpg": {
+      "configVersion": 1,
+      "originalBytes": 5782796,
+      "optimizedBytes": 777838,
+      "optimizedSha256": "6db43d3c4e727cf8de6503e0846df1c80e042bd35acb3fe7bc4ddc8e08566dbc"
+    },
+    "public/photos/events/Speaker_Panel-26-27/IMG_1396.jpg": {
+      "configVersion": 1,
+      "originalBytes": 4141965,
+      "optimizedBytes": 455329,
+      "optimizedSha256": "77ea720f5a638d3a12c140ab7efef135fcbc17c6f2be95938ded64f0ca792bca"
+    },
+    "public/photos/events/Speaker_Panel-26-27/IMG_1400.jpg": {
+      "configVersion": 1,
+      "originalBytes": 4346207,
+      "optimizedBytes": 502508,
+      "optimizedSha256": "db95427727dc76690a8296786e1d27663e9ee69495d15740b6b307f2282a7ecb"
+    },
+    "public/photos/events/Speaker_Panel-26-27/IMG_1403.jpg": {
+      "configVersion": 1,
+      "originalBytes": 4358343,
+      "optimizedBytes": 516910,
+      "optimizedSha256": "c481addee6250dc1a7e77b66c0c3ae662d76a1d2d28be263f6b1e7fd7571d380"
+    },
+    "public/photos/events/Speaker_Panel-26-27/IMG_1405.jpg": {
+      "configVersion": 1,
+      "originalBytes": 3173957,
+      "optimizedBytes": 267775,
+      "optimizedSha256": "bf35e4e2576ee941c94df8d99a15684d049422cb6d3a93f88b37c772bc43a5eb"
+    },
+    "public/photos/events/Speaker_Panel-26-27/IMG_1407.jpg": {
+      "configVersion": 1,
+      "originalBytes": 3177951,
+      "optimizedBytes": 260520,
+      "optimizedSha256": "512a594f84aa3a2bd4ee4245f48f420e4c0e553467a4a164d92b8b2fb6b2c6fd"
+    },
+    "public/photos/events/Speaker_Panel-26-27/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 432043,
+      "optimizedBytes": 432043,
+      "optimizedSha256": "929d6f583dfac38c3bed96040ca27e9f566acb9604a7a61f1f9affa158cdcadc"
+    },
     "public/photos/home-gallery/2.JPG": {
       "configVersion": 1,
       "originalBytes": 314805,
