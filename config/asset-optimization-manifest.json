@@ -43,6 +43,12 @@
       "optimizedBytes": 383472,
       "optimizedSha256": "a6160d893a596bec4522ea51a8536b6671714056f936a7aa18a4879eabfc59ed"
     },
+    "public/photos/blog/november-27-27/main.jpg": {
+      "configVersion": 1,
+      "originalBytes": 433589,
+      "optimizedBytes": 234251,
+      "optimizedSha256": "6372095d67922a352346d034db4a8785724c90f71edf9cd8c2ffdd519604f870"
+    },
     "public/photos/blog/october-26-27/main.jpg": {
       "configVersion": 1,
       "originalBytes": 3285899,
