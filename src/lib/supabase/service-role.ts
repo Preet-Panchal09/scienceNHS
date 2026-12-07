@@ -5,8 +5,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 let client: SupabaseClient | undefined;
 
 /**
- * Administrative client reserved for narrow server-only operations whose RPCs
- * are not exposed to public Supabase roles. Never import this from UI code.
+ * Server-only client for work the public key cannot do: newsletter rate-limit
+ * and confirmation RPCs, and the private content desk. Never import this from
+ * UI code, and never expose the key to the browser.
  */
 export function getSupabaseServiceRoleClient(): SupabaseClient {
   if (client) return client;
@@ -15,7 +16,7 @@ export function getSupabaseServiceRoleClient(): SupabaseClient {
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !serviceRoleKey) {
     throw new Error(
-      "Newsletter server operations require a Supabase URL and SUPABASE_SERVICE_ROLE_KEY."
+      "Server operations require a Supabase URL and SUPABASE_SERVICE_ROLE_KEY."
     );
   }
 

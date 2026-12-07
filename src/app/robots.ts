@@ -7,6 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
+    // The private content desk is noindex and is intentionally absent here.
+    // Publishing its path in this file would advertise the unlisted URL.
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

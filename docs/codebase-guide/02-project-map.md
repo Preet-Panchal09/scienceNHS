@@ -57,6 +57,7 @@ Generated or local-only folders should not be treated as source code:
 | `/api/newsletter/draft` | `src/app/api/newsletter/draft/route.ts` | Authenticated monthly Broadcast draft generation |
 | `/sitemap.xml` | `src/app/sitemap.ts` | Static and published dynamic URLs for search engines |
 | `/robots.txt` | `src/app/robots.ts` | Crawler rules and sitemap location |
+| `/<ADMIN_DASHBOARD_PATH>` | `src/app/[desk]/` | Private content desk. Unlisted, noindex, and absent unless the server env is configured |
 
 ## `src/lib`: behavior and service layer
 
